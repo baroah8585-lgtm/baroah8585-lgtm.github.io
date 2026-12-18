@@ -1,0 +1,18 @@
+{
+ "rev": "1",
+ "area": "homepage",
+ "title": "홈페이지에 쇼츠 구역 추가 (영상 1개)",
+ "summary": "'진료 이야기' 구역 뒤에 '쇼츠' 구역을 추가합니다.\n영상: 고양이 응급상황 첫번째 (송파바로동물병원 유튜브 쇼츠)\n카드를 누르면 새 창에서 유튜브가 열립니다.",
+ "created": "2026-12-18T14:30:00Z",
+ "notes": [
+  "영상 재생창·썸네일은 넣지 않음(구글로 가는 요청이 생기지 않도록)",
+  "영상이 일부 공개 또는 공개 상태여야 방문자가 볼 수 있음",
+  "미리보기 1번: PC, 2번: 모바일"
+ ],
+ "action": {
+  "type": "homepage-merge",
+  "repo": "baroah8585-lgtm/baroah8585-lgtm.github.io",
+  "branch": "shorts-section",
+  "commit": "origin/shorts-section"
+ }
+}
