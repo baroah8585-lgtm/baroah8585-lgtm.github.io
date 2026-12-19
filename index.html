@@ -979,4 +979,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
  }
 }
 </script>
+<script id="go-js">/* ?go=구역 으로 들어오면 그 구역으로 이동 (광고 링크용, 주소는 바꾸지 않음) */
+(()=>{const g=new URLSearchParams(location.search).get('go');if(!['checkup','centers','visit'].includes(g))return;const move=()=>{const el=document.getElementById(g);if(el)el.scrollIntoView({behavior:'instant'})};move();addEventListener('load',move);})();
+</script>
 </body></html>
