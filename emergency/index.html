@@ -386,7 +386,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
 .gal img{pointer-events:none}
 .gal-bar{height:3px;border-radius:3px;background:var(--line);margin-top:14px;position:relative;overflow:hidden}
 .gal-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--acc);border-radius:3px}
-.pg-head{padding:clamp(40px,6vw,84px) 0 0}.pg-head h1{font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.18}.crumb{font-size:14px;color:var(--mute);margin:0 0 18px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}.pg-sec{padding:clamp(28px,4vw,56px) 0}.pg-sec h2{margin-bottom:14px}.pg-sec p{max-width:760px}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute)}.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.pg-head{padding:clamp(40px,6vw,84px) 0 0}.pg-head h1{font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.18}.crumb{font-size:14px;color:var(--mute);margin:0 0 18px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}.pg-sec{padding:clamp(28px,4vw,56px) 0}.pg-sec h2{margin-bottom:14px}.pg-sec p{max-width:760px}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute)}.nb{white-space:nowrap}.more .btn:not(.pri){background:var(--card);border:1px solid var(--line)}.warn{margin:16px 0 0;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--acc);max-width:760px}.warn b{display:block;margin-bottom:4px}.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 </style>
 </head>
 <body data-sub="">
@@ -406,11 +406,12 @@ body.editing .rv{opacity:1!important;transform:none!important}
  <p class="crumb"><a href="/">홈</a> › 응급진료</p>
  <p class="kicker">응급진료</p>
  <h1>연중무휴 진료, 밤에는 야간 응급진료</h1>
- <p class="lead">아이가 갑자기 아프면 먼저 전화로 문의해 주세요. 진료시간과 오시는 길을 한곳에 모았습니다.</p>
+ <p class="lead">아이가 갑자기 아프면 먼저 전화로 문의해 주세요.</p>
 </div></section>
 <section class="pg-sec"><div class="wrap">
  <h2>위급하다고 생각되면 먼저 전화해 주세요</h2>
- <p>송파바로동물병원은 연중무휴로 진료하고, 밤에는 야간 응급진료를 합니다. 일반진료는 09:00–21:00(점심시간 13:00–14:00), 야간응급진료는 21:00–09:00입니다. 단, <b>일요일 21:00부터 월요일 09:00까지는 입원 관리와 예약 진료만</b> 합니다.</p>
+ <p>송파바로동물병원은 연중무휴로 진료하고, 밤에는 야간 응급진료를 합니다. 정확한 진료시간은 아래 표에서 확인하세요.</p>
+ <div class="warn"><b>일요일 밤에는 먼저 전화로 문의해 주세요</b>일요일 21:00부터 월요일 09:00까지는 <span class="nb">입원 관리</span>와 예약 진료만 합니다.</div>
  <div class="more"><a class="btn pri" href="tel:024008575">응급 문의 전화 02-400-8575</a><a class="btn" href="https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EB%B0%94%EB%A1%9C%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90">네이버 지도 길찾기</a></div>
  <p class="notice">주소: 서울 송파구 새말로 125, 1층 (어은회관, 문정동 85) · 건물 주차장 무료 이용</p>
 </div></section>
@@ -422,8 +423,8 @@ body.editing .rv{opacity:1!important;transform:none!important}
    <div>
     <table>
      <tbody><tr><th>진료</th><td>연중무휴</td></tr>
-     <tr><th>일반진료</th><td><span>09:00 – 21:00</span><small>점심시간 13:00 – 14:00</small></td></tr>
-     <tr><th>야간응급진료</th><td><span>21:00 – 09:00</span><small>일요일 21:00 ~ 월요일 09:00은 입원 관리·예약 진료만</small></td></tr>
+     <tr><th>일반진료</th><td><span>09:00 – 21:00</span><small>점심시간 <span class="nb">13:00 – 14:00</span></small></td></tr>
+     <tr><th>야간응급진료</th><td><span>21:00 – 09:00</span><small><span class="nb">일요일 21:00 ~ 월요일 09:00</span>은 <span class="nb">입원 관리</span>·예약 진료만</small></td></tr>
      <tr><th>전화</th><td>02-400-8575</td></tr>
      <tr><th>주소</th><td><span>서울 송파구 새말로 125, 1층 (어은회관)</span><small>지번 문정동 85 · 건물 주차장 무료 이용</small></td></tr>
     </tbody></table>
@@ -452,7 +453,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
  </div>
 <section class="pg-sec"><div class="wrap faq">
  <h2>자주 묻는 질문</h2>
- <details><summary>밤에도 진료하나요?</summary><p>네, 연중무휴로 야간 응급진료(21:00–09:00)를 합니다. 일요일 21:00부터 월요일 09:00까지는 입원 관리와 예약 진료만 하니, 이 시간에는 먼저 전화로 문의해 주세요.</p></details>
+ <details><summary>밤에도 진료하나요?</summary><p>네, 연중무휴로 야간 응급진료(<span class="nb">21:00–09:00</span>)를 합니다. 일요일 21:00부터 월요일 09:00까지는 <span class="nb">입원 관리</span>와 예약 진료만 하니, 이 시간에는 먼저 전화로 문의해 주세요.</p></details>
  <details><summary>주차할 수 있나요?</summary><p>건물 주차장을 무료로 이용하실 수 있습니다.</p></details>
  <details><summary>어디에 있나요?</summary><p>서울 송파구 새말로 125, 1층 (어은회관)입니다. 지번 주소는 문정동 85입니다.</p></details>
  <div class="more"><a class="btn pri" href="tel:024008575">전화 02-400-8575</a><a class="btn" href="/checkup/">건강검진 안내</a><a class="btn" href="/">홈으로</a></div>
