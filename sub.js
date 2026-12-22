@@ -4,7 +4,7 @@
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.08});
  for(const el of document.querySelectorAll('.ck-card,.dr,.ph-shots figure,.ck-head h2,.faq h2')){el.classList.add('rv');io.observe(el)}
  const head=document.querySelector('.pg-head .ph-media'),copy=document.querySelector('.pg-head>.wrap'),
-  shots=[...document.querySelectorAll('.ph-shots img')],eqbs=[...document.querySelectorAll('.eqb')],bands=[...document.querySelectorAll('.dz')];
+  shots=[...document.querySelectorAll('.ph-shots img')],eqbs=[...document.querySelectorAll('.eqb')],bands=[...document.querySelectorAll('.dz')],labs=[...document.querySelectorAll('.lab')];
  let y=scrollY,raf=0;
  const move=(el,x,yy,s)=>{el.style.transform=`translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0)`+(s?` scale(${s.toFixed(4)})`:'')};
  // y는 실제 스크롤을 부드럽게 따라간다. 모든 움직임을 y 기준으로 계산해 함께 미끄러지듯 멈춘다.
@@ -18,6 +18,7 @@
   for(const im of shots){const c=at(im.parentElement);if(c!==null)move(im,0,c*-28,1.14)}
   for(const b of bands){const c=at(b);if(c===null)continue;
    move(b.querySelector('img'),0,c*-120*k,1.06+Math.min(Math.abs(c),1)*.08);move(b.querySelector('p'),0,c*46*k)}
+  for(const b of labs){const c=at(b);if(c!==null)for(const li of b.querySelectorAll('li'))move(li,0,c*li.dataset.d*k)}
   raf=y===scrollY?0:requestAnimationFrame(frame)};
  const req=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();

@@ -54,3 +54,14 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .dz p{margin:0;color:#fff;font-weight:800;font-size:clamp(26px,4vw,48px);line-height:1.3;letter-spacing:-.03em;max-width:17em;text-wrap:balance;word-break:keep-all;will-change:transform}
 .dz p small{display:block;margin-top:12px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.dz img,.dz p,.pg-head>.wrap{transform:none!important;opacity:1!important}}
+
+/* 검사 장비 진열: 어두운 배경에 네 대, 앞뒤 깊이에 따라 움직임이 다르다 */
+.lab{position:relative;overflow:hidden;color:#fff;background:radial-gradient(70% 60% at 50% 62%,#2b4d7d 0%,#14294c 48%,#0b1b36 100%);padding:72px 0 56px}
+.lab h2{margin:0;text-align:center;color:#fff;font-size:clamp(28px,3.6vw,46px);line-height:1.3;letter-spacing:-.03em;word-break:keep-all}
+.lab ul{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:.9fr 1.35fr 1fr .72fr;gap:28px;align-items:end}
+.lab li{display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform}
+.lab li img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.45))}
+.lab li b{margin-top:22px;font-size:15px;line-height:1.4}
+.lab li span{font-size:13px;color:#a9c4e6;line-height:1.4}
+@media(max-width:700px){.lab{padding:52px 0 40px}.lab ul{grid-template-columns:1fr 1fr;gap:34px 20px;margin-top:36px}.lab li img{width:auto;max-width:100%;height:150px;object-fit:contain}}
+@media(prefers-reduced-motion:reduce){.lab li{transform:none!important}}
