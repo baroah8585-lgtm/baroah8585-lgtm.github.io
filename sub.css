@@ -31,9 +31,10 @@
 .faq summary span{display:block;font-weight:400;color:#5b6b82;padding-left:1.1em}
 .faq details ul{margin:8px 0 4px;padding-left:22px;line-height:1.8}
 footer nav a{display:inline-flex;align-items:center;min-height:44px}
-.ph-band{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(440px,70vh,640px);display:flex;align-items:flex-end;background:#0b1b36;color:#fff;padding:0 0 36px}
-.ph-band>.wrap{width:100%}
-.ph-band .ph-media img{object-position:80% center}
-.ph-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,27,54,0) 35%,rgba(11,27,54,.92) 85%)}
+.ph-band{overflow:hidden;background:#0b1b36;color:#fff;padding:56px 0}
+.ph-band>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .ph-band h2{color:#fff}.ph-band p{color:#d5deeb}.ph-band .kicker{color:#9fcbf5;font-weight:700}
-@media(prefers-reduced-motion:reduce){.ph-band .ph-media{transform:none!important}}
+.eqb-shot{margin:0 auto;width:100%;max-width:440px;background:#fff;border-radius:24px;overflow:hidden;will-change:transform}
+.eqb-shot img{display:block;width:100%;height:auto}
+@media(max-width:700px){.ph-band>.wrap{grid-template-columns:1fr}.eqb-shot{max-width:320px}}
+@media(prefers-reduced-motion:reduce){.eqb-shot{transform:none!important}}
