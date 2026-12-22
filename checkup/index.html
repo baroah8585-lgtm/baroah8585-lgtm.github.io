@@ -387,6 +387,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
 .gal-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--acc);border-radius:3px}
 .pg-head{padding:clamp(40px,6vw,84px) 0 0}.pg-head h1{font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.18}.crumb{font-size:14px;color:var(--mute);margin:0 0 18px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}.pg-sec{padding:clamp(28px,4vw,56px) 0}.pg-sec h2{margin-bottom:14px}.pg-sec p{max-width:760px}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute)}.nb{white-space:nowrap}.more .btn:not(.pri){background:var(--card);border:1px solid var(--line)}.warn{margin:16px 0 0;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--acc);max-width:760px}.warn b{display:block;margin-bottom:4px}.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 </style>
+<link rel="stylesheet" href="/sub.css">
 </head>
 <body data-sub="">
 
@@ -401,12 +402,13 @@ body.editing .rv{opacity:1!important;transform:none!important}
 </header>
 
 <main id="top">
-<section class="pg-head"><div class="wrap">
+<section class="pg-head"><div class="ph-media" aria-hidden="true"><img src="/img/echo.webp" alt="" fetchpriority="high"></div><div class="wrap">
  <p class="crumb"><a href="/">홈</a> › 건강검진</p>
  <p class="kicker">건강검진</p>
  <h1>강아지·고양이 건강검진</h1>
  <p class="lead">강아지와 고양이의 나이에 맞춘 3단계 검진입니다. 예약제로 진행하며, 비용은 아이의 체중과 상태에 따라 전화로 안내해 드립니다.</p>
 </div></section>
+<div class="wrap ph-shots"><figure><img src="/img/reception.webp" alt="접수 데스크" loading="lazy" width="1200" height="720"><figcaption>접수 데스크</figcaption></figure><figure><img src="/img/lab.webp" alt="검사실" loading="lazy" width="1200" height="720"><figcaption>검사실</figcaption></figure><figure><img src="/img/consult.webp" alt="상담 진료실" loading="lazy" width="1200" height="720"><figcaption>상담 진료실</figcaption></figure></div>
 <section class="pg-sec" id="checkup">
  <div class="wrap">
   <div class="ck-head">
@@ -491,4 +493,5 @@ body.editing .rv{opacity:1!important;transform:none!important}
 <script>
 for(const t of document.querySelectorAll('.ck-tabs button'))t.addEventListener('click',()=>{for(const b of document.querySelectorAll('.ck-tabs button'))b.setAttribute('aria-selected',String(b===t));for(const p of document.querySelectorAll('[data-panel]'))p.hidden=p.dataset.panel!==t.dataset.sp});
 </script>
+<script src="/sub.js" defer></script>
 </body></html>

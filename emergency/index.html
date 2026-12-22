@@ -387,6 +387,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
 .gal-bar i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--acc);border-radius:3px}
 .pg-head{padding:clamp(40px,6vw,84px) 0 0}.pg-head h1{font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.18}.crumb{font-size:14px;color:var(--mute);margin:0 0 18px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}.pg-sec{padding:clamp(28px,4vw,56px) 0}.pg-sec h2{margin-bottom:14px}.pg-sec p{max-width:760px}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute)}.nb{white-space:nowrap}.more .btn:not(.pri){background:var(--card);border:1px solid var(--line)}.warn{margin:16px 0 0;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--acc);max-width:760px}.warn b{display:block;margin-bottom:4px}.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 </style>
+<link rel="stylesheet" href="/sub.css">
 </head>
 <body data-sub="">
 
@@ -401,12 +402,13 @@ body.editing .rv{opacity:1!important;transform:none!important}
 </header>
 
 <main id="top">
-<section class="pg-head"><div class="wrap">
+<section class="pg-head"><div class="ph-media" aria-hidden="true"><img src="/img/exterior.webp" alt="" fetchpriority="high"></div><div class="wrap">
  <p class="crumb"><a href="/">홈</a> › 응급진료</p>
  <p class="kicker">응급진료</p>
  <h1>연중무휴 진료, 밤에는 야간 응급진료</h1>
  <p class="lead">아이가 갑자기 아프면 먼저 전화로 문의해 주세요.</p>
 </div></section>
+<div class="wrap ph-shots"><figure><img src="/img/lobby.webp" alt="대기 공간" loading="lazy" width="1200" height="720"><figcaption>대기 공간</figcaption></figure><figure><img src="/img/icu.webp" alt="산소 공급 집중치료 케이지" loading="lazy" width="1200" height="720"><figcaption>산소 공급 집중치료 케이지</figcaption></figure><figure><img src="/img/treat.webp" alt="처치실" loading="lazy" width="1200" height="720"><figcaption>처치실</figcaption></figure></div>
 <section class="pg-sec"><div class="wrap">
  <h2>위급하다고 생각되면 먼저 전화해 주세요</h2>
  <p>송파바로동물병원은 연중무휴로 진료하고, 밤에는 야간 응급진료를 합니다. 정확한 진료시간은 아래 표에서 확인하세요.</p>
@@ -476,4 +478,5 @@ body.editing .rv{opacity:1!important;transform:none!important}
 <div class="mbar">
  <a class="call" href="tel:024008575"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>전화하기</a>
  <a href="https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EB%B0%94%EB%A1%9C%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90">길찾기</a>
+<script src="/sub.js" defer></script>
 </body></html>
