@@ -3,7 +3,7 @@
  if(reduce.matches)return;
  document.documentElement.classList.add('px-on');
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.08});
- for(const el of document.querySelectorAll('.ck-card,.ph-shots figure,.ck-head h2,.faq h2')){el.classList.add('rv');io.observe(el)}
+ for(const el of document.querySelectorAll('.ck-card,.dr,.ph-shots figure,.ck-head h2,.faq h2')){el.classList.add('rv');io.observe(el)}
  const head=document.querySelector('.pg-head .ph-media'),shots=[...document.querySelectorAll('.ph-shots img')];
  let busy=false;
  const frame=()=>{busy=false;const vh=innerHeight,k=innerWidth<860?.55:1;
