@@ -45,3 +45,12 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .pg-head .lead,.pg-head p,.pg-sec .lead,.ck-hl,.ck-card li span,.dr li,.dr-focus,.warn,.ck-foot p,.faq summary,figcaption,.px-band p.body{text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
 .pg-sec p,.faq p,.warn{text-wrap:pretty}
 .pg-head .lead,.pg-sec>.wrap>.lead,.ck-head .lead,.faq>.lead{max-width:36em}
+
+/* 깊이 띠: 사진은 천천히, 문장은 반대로 살짝 움직인다 */
+.dz{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(380px,68vh,580px);display:flex;align-items:flex-end;background:#0b1b36;padding:0 0 48px}
+.dz img{position:absolute;left:0;top:-16%;width:100%;height:132%;object-fit:cover;z-index:-2;will-change:transform}
+.dz::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,27,54,.1) 30%,rgba(11,27,54,.88))}
+.dz>.wrap{width:100%}
+.dz p{margin:0;color:#fff;font-weight:800;font-size:clamp(26px,4vw,48px);line-height:1.3;letter-spacing:-.03em;max-width:17em;text-wrap:balance;word-break:keep-all;will-change:transform}
+.dz p small{display:block;margin-top:12px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.dz img,.dz p,.pg-head>.wrap{transform:none!important;opacity:1!important}}
