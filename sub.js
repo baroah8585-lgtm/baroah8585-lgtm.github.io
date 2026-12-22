@@ -8,7 +8,7 @@
  let busy=false;
  const frame=()=>{busy=false;const vh=innerHeight,k=innerWidth<860?.55:1;
   if(head)head.style.transform=`translate3d(0,${(Math.min(scrollY,700)*.22*k).toFixed(1)}px,0)`;
-  for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+  for(const im of shots){if(im.closest(".product"))continue;const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
    im.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)/vh*-28).toFixed(1)}px,0) scale(1.14)`}};
  const req=()=>{if(!busy){busy=true;requestAnimationFrame(frame)}};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
