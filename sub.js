@@ -8,7 +8,9 @@
  let busy=false;
  const frame=()=>{busy=false;const vh=innerHeight,k=innerWidth<860?.55:1;
   if(head)head.style.transform=`translate3d(0,${(Math.min(scrollY,700)*.22*k).toFixed(1)}px,0)`;
-  for(const m of document.querySelectorAll('.eqb-shot')){const r=m.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;m.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)/vh*60*k).toFixed(1)}px,0)`}
+  for(const band of document.querySelectorAll('.eqb')){const r=band.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const c=(r.top+r.height/2-vh/2)/vh;
+   band.querySelector('.eqb-shot').style.transform=`translate3d(0,${(c*170*k).toFixed(1)}px,0)`;
+   band.querySelector('.eqb-word').style.transform=`translate3d(${(c*-200*k).toFixed(1)}px,0,0)`}
   for(const im of shots){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
    im.style.transform=`translate3d(0,${((r.top+r.height/2-vh/2)/vh*-28).toFixed(1)}px,0) scale(1.14)`}};
  const req=()=>{if(!busy){busy=true;requestAnimationFrame(frame)}};
