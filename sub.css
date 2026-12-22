@@ -40,3 +40,8 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .eqb-shot img{display:block;width:100%;height:auto}
 @media(max-width:700px){.ph-band{min-height:680px;align-items:flex-start}.ph-band>.wrap{align-self:flex-start;padding-top:48px}.eqb-shot{width:150vw;max-width:640px;right:auto;left:50%;margin-left:max(-75vw,-320px);top:200px}}
 @media(prefers-reduced-motion:reduce){.eqb-shot{transform:none!important}}
+
+/* 줄바꿈: 짧은 글은 줄 길이를 고르게, 긴 글은 마지막 줄에 한 단어만 남지 않게. 낱말 중간에서는 끊지 않는다 */
+.pg-head .lead,.pg-head p,.pg-sec .lead,.ck-hl,.ck-card li span,.dr li,.dr-focus,.warn,.ck-foot p,.faq summary,figcaption,.px-band p.body{text-wrap:balance;word-break:keep-all;overflow-wrap:break-word}
+.pg-sec p,.faq p,.warn{text-wrap:pretty}
+.pg-head .lead,.pg-sec>.wrap>.lead,.ck-head .lead,.faq>.lead{max-width:36em}
