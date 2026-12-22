@@ -37,16 +37,18 @@ def changed(before):
     if not before or set(before) == {'0'}:
         return urls()
     files = set(git('diff', '--name-only', before, 'HEAD').split('\n'))
-    if f'{KEY}.txt' in files:  # 처음 설치할 때는 전체를 한 번 알린다
+    if files & {f'{KEY}.txt', '.github/scripts/search_notify.py'}:  # 설치하거나 고친 때는 전체를 한 번 알린다
         return urls()
     return [u for u in urls() if path_of(u) in files]
 
 
 def wait_live(targets):
+    # 확인용 키 파일이 게시되기 전에 보내면 네이버가 거절한다
+    pairs = [(u, path_of(u)) for u in targets] + [(f'https://{HOST}/{KEY}.txt', f'{KEY}.txt')]
     for _ in range(40):
         try:
             if all(urllib.request.urlopen(urllib.request.Request(u + f'?t={time.time()}', headers=UA), timeout=20).read()
-                   == open(path_of(u), 'rb').read() for u in targets):
+                   == open(p, 'rb').read() for u, p in pairs):
                 return True
         except OSError:
             pass
