@@ -18,7 +18,8 @@
   for(const im of shots){const c=at(im.parentElement);if(c!==null)move(im,0,c*-28,1.14)}
   for(const b of bands){const c=at(b);if(c===null)continue;
    move(b.querySelector('img'),0,c*-120*k,1.06+Math.min(Math.abs(c),1)*.08);move(b.querySelector('p'),0,c*46*k)}
-  for(const b of labs){const c=at(b);if(c!==null)for(const li of b.querySelectorAll('li'))move(li,0,c*li.dataset.d*k)}
+  for(const b of labs){const c=at(b);if(c===null)continue;const m=innerWidth<=800;
+   move(b.querySelector('.lab-img'),0,c*(m?-24:-70),m?0:1.02+Math.min(Math.abs(c),1)*.03);move(b.querySelector('.lab-copy'),0,c*(m?20:90))}
   raf=y===scrollY?0:requestAnimationFrame(frame)};
  const req=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();

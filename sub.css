@@ -55,24 +55,16 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .dz p small{display:block;margin-top:12px;font-size:15px;font-weight:500;letter-spacing:0;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.dz img,.dz p,.pg-head>.wrap{transform:none!important;opacity:1!important}}
 
-/* 검사 장비 진열: 어두운 스튜디오에 앞뒤로 세우고, 가까운 장비일수록 더 많이 움직인다 */
-.lab{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:0;background:linear-gradient(180deg,#141b26 0%,#232d3b 52%,#3a4555 68%,#18202c 69%,#0c1119 100%)}
-.lab-beam{position:absolute;inset:-20% -10%;z-index:-1;pointer-events:none;background:linear-gradient(118deg,transparent 30%,rgba(214,228,255,.11) 36%,transparent 41%,transparent 46%,rgba(214,228,255,.07) 49%,transparent 54%),radial-gradient(38% 34% at 70% 46%,rgba(188,208,240,.28),transparent 70%)}
-.lab>.wrap{position:relative;min-height:660px}
-.lab-copy{position:relative;z-index:6;padding-top:190px;max-width:40%}
-.lab-tag{display:inline-block;margin:0 0 26px;padding:7px 15px;border:1px solid #8d7a57;border-radius:99px;color:#d9c59a;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.lab h2{margin:0;color:#fff;font-size:clamp(34px,4.6vw,60px);line-height:1.25;letter-spacing:-.04em;word-break:keep-all}
-.lab-copy p{color:#c9d3e2;word-break:keep-all}
-.lab-copy .lab-names{font-size:13px;color:#8d9bb0;line-height:1.7}
-.lab ul{list-style:none;margin:0;padding:0}
-.lab li{position:absolute;will-change:transform}
-.lab li img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
-.lab li .rf{position:absolute;left:0;top:96%;transform:scaleY(-1);opacity:.2;filter:blur(1px);-webkit-mask-image:linear-gradient(transparent 55%,#000);mask-image:linear-gradient(transparent 55%,#000)}
-.lab .nx{left:66%;top:100px;width:29%;z-index:1}
-.lab .bg{left:42%;top:200px;width:20%;z-index:2}
-.lab .vc{left:76%;top:370px;width:22%;z-index:3}
-.lab .fl{left:55%;top:390px;width:15%;z-index:4}
-@media(max-width:800px){.lab>.wrap{min-height:0;padding-bottom:40px}.lab-copy{max-width:none;padding-top:52px}
- .lab ul{position:relative;height:118vw;max-height:560px;margin-top:8px}
- .lab .nx{left:40%;top:0;width:58%}.lab .bg{left:2%;top:13%;width:42%}.lab .vc{left:53%;top:52%;width:46%}.lab .fl{left:18%;top:56%;width:31%}}
-@media(prefers-reduced-motion:reduce){.lab li{transform:none!important}}
+/* 검사 장비: 사진 배경과 글이 서로 다른 속도로 움직인다 */
+.lab{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#161d29;height:clamp(500px,56.25vw,760px);display:flex;align-items:center}
+.lab-img{position:absolute;left:0;right:0;top:-7%;height:114%;z-index:-1;will-change:transform}
+.lab-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.lab>.wrap{width:100%}
+.lab-copy{max-width:42%;will-change:transform}
+.lab-tag{display:inline-block;margin:0 0 24px;padding:7px 15px;border:1px solid #8d7a57;border-radius:99px;color:#d9c59a;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.lab h2{margin:0;color:#fff;font-size:clamp(32px,4.6vw,60px);line-height:1.25;letter-spacing:-.04em;word-break:keep-all}
+.lab-copy p{color:#d3dbe8;word-break:keep-all}
+.lab-note{position:absolute;right:14px;bottom:8px;margin:0;font-size:11px;color:rgba(255,255,255,.55)}
+@media(max-width:800px){.lab{height:auto;flex-direction:column;align-items:stretch;padding:48px 0 0}.lab>.wrap{order:-1}.lab-copy{max-width:none}
+ .lab-img{display:block;position:relative;top:0;height:auto;margin-top:20px}.lab-img img{height:auto}}
+@media(prefers-reduced-motion:reduce){.lab-img,.lab-copy{transform:none!important}}
