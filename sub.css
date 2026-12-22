@@ -15,4 +15,4 @@
 .px-on .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.ph-media,.ph-shots img{transform:none!important}}
 .ph-shots figure.product{background:#fff;border:1px solid #e3e9f1}
-.ph-shots figure.product img{object-fit:contain;transform:none!important;padding:8px 8px 40px}
+.ph-shots figure.product img{object-fit:cover;transform:none!important}
