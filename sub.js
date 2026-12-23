@@ -24,7 +24,7 @@
   // 치과 카드: 두 열이 서로 다른 속도로, 아이콘은 카드보다 조금 더 늦게 (translate 는 등장 효과의 transform 과 겹치지 않는다)
   signs.forEach((b,i)=>{const c=at(b.parentElement);if(c!==null)b.style.translate=`0 ${(c*(i%2?64:20)*k).toFixed(1)}px`});
   for(const b of steps){const c=at(b);if(c===null)continue;b.style.translate=`0 ${(c*26*k).toFixed(1)}px`;b.querySelector('span').style.translate=`0 ${(c*-14*k).toFixed(1)}px`}
-  for(const f of dshots){const c=at(f);if(c===null)continue;const t=Math.max(-1,Math.min(1,c));move(f.firstElementChild,0,t*f.offsetHeight*-.032,1.07)}
+  for(const f of dshots){const c=at(f);if(c===null)continue;const t=Math.max(-1,Math.min(1,c));move(f.firstElementChild,0,t*f.offsetHeight*-.055)}
   raf=y===scrollY?0:requestAnimationFrame(frame)};
  const req=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
