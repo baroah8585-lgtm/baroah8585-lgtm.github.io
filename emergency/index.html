@@ -390,6 +390,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
 .pg-head{padding:clamp(40px,6vw,84px) 0 0}.pg-head h1{font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.18}.crumb{font-size:14px;color:var(--mute);margin:0 0 18px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}.pg-sec{padding:clamp(28px,4vw,56px) 0}.pg-sec h2{margin-bottom:14px}.pg-sec p{max-width:760px}.faq details{border-top:1px solid var(--line);padding:16px 0}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mute)}.nb{white-space:nowrap}.more .btn:not(.pri){background:var(--card);border:1px solid var(--line)}.warn{margin:16px 0 0;padding:16px 18px;border-radius:12px;background:var(--soft);border-left:4px solid var(--acc);max-width:760px}.warn b{display:block;margin-bottom:4px}.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 </style>
 <link rel="stylesheet" href="/sub.css">
+<style>.pg-head .ph-media{top:0;height:100%}.pg-head .ph-media img{width:min(72%,1040px);margin-left:auto;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.pg-head::before{background:linear-gradient(180deg,rgba(11,27,54,.12),rgba(11,27,54,.5))}@media(max-width:860px){.pg-head{min-height:560px}.pg-head .ph-media img{width:100%;margin-left:0;height:62%;object-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}}.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}.pg-sec .em-addr{margin:16px 0;font-size:15px;line-height:1.65;word-break:keep-all}.two-up .btn{align-self:flex-start;margin-top:auto;border:1px solid var(--line)}@media(max-width:860px){.two-up{grid-template-columns:minmax(0,1fr)}}</style>
 </head>
 <body data-sub="">
 
@@ -404,7 +405,7 @@ body.editing .rv{opacity:1!important;transform:none!important}
 </header>
 
 <main id="top">
-<section class="pg-head"><div class="ph-media" aria-hidden="true"><img src="/img/story.webp" alt="" fetchpriority="high"></div><div class="wrap">
+<section class="pg-head"><div class="ph-media" aria-hidden="true"><img src="/img/treat.webp" alt="" fetchpriority="high"></div><div class="wrap">
  <p class="crumb"><a href="/">홈</a> › 응급진료</p>
  <p class="kicker">응급진료</p>
  <h1>연중무휴 진료, 밤에는 야간 응급진료</h1>
@@ -414,9 +415,10 @@ body.editing .rv{opacity:1!important;transform:none!important}
 <section class="pg-sec"><div class="wrap">
  <h2>위급하다고 생각되면 먼저 전화해 주세요</h2>
  <p>송파바로동물병원은 연중무휴로 진료하고, 밤에는 야간 응급진료를 합니다. 정확한 진료시간은 아래 표에서 확인하세요.</p>
- <div class="warn"><b>일요일 밤에는 먼저 전화로 문의해 주세요</b>일요일 21:00부터 월요일 09:00까지는 <span class="nb">입원 관리</span>와 예약 진료만 합니다.</div>
- <div class="more"><a class="btn pri" href="tel:024008575">응급 문의 전화 02-400-8575</a><a class="btn" href="https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EB%B0%94%EB%A1%9C%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90">네이버 지도 길찾기</a></div>
- <p class="notice">주소: 서울 송파구 새말로 125, 1층 (어은회관, 문정동 85) · 건물 주차장 무료 이용</p>
+ <div class="ck-grid two-up">
+  <article class="ck-card"><div class="ck-top"><b>일요일 밤에는 먼저 전화로 문의해 주세요</b></div><p class="ck-hl">일요일 21:00부터 월요일 09:00까지는 <span class="nb">입원 관리</span>와 예약 진료만 합니다.</p></article>
+  <article class="ck-card"><div class="ck-top"><b>오시는 길</b></div><p class="em-addr">서울 송파구 새말로 125, 1층 (어은회관, 문정동 85)<br>건물 주차장 무료 이용</p><a class="btn" href="https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EB%B0%94%EB%A1%9C%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90">네이버 지도 길찾기</a></article>
+ </div>
 </div></section>
 <div class="wrap ph-shots two"><figure><img src="/img/icu.webp" alt="산소 공급 집중치료 케이지" loading="lazy" width="1200" height="720"><figcaption>산소 공급 집중치료 케이지</figcaption></figure><figure><img src="/img/lobby.webp" alt="대기 공간" loading="lazy" width="1200" height="720"><figcaption>대기 공간</figcaption></figure></div>
 
@@ -438,7 +440,6 @@ body.editing .rv{opacity:1!important;transform:none!important}
      <a href="https://www.instagram.com/baroanimalhospital/"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>이번 달 근무표 (인스타그램)</a>
     </div>
     <p class="notice"><span>진료비는 수의사법에 따라 병원 내부와 홈페이지에 함께 게시합니다.</span> <a href="/#fees">진료비 안내 보기 →</a></p>
-    <p class="notice"><a href="/emergency/">응급 진료 안내 보기 →</a></p>
    </div>
    <img src="/img/exterior.webp" data-img="ext" alt="송파바로동물병원 건물 외관 야경" loading="lazy">
   </div>
