@@ -87,7 +87,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .mnb-in .dir{margin:12px 0 26px}
 .mnb-in a[aria-current]{background:var(--navy);color:#fff}
 @media(max-width:980px){.gnb{display:none}.mnb{display:block}html:has(.mnb[open]){overflow:hidden}}
-@media(max-width:480px){.hd .tel{width:44px;padding:0}.hd .tel span{display:none}}
+@media(max-width:520px){.hd .tel{width:44px;padding:0}.hd .tel span{display:none}}
 @media(max-width:380px){.hd{gap:7px}.logo{gap:7px}.logo .lg{width:34px;height:34px}.logo small{font-size:10.5px}.mnb summary{gap:5px;padding:0 10px}}
 @media(max-width:340px){.hd .tel{display:none}}
 
@@ -112,7 +112,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .hero .sub{max-width:33em;margin:20px 0 0;color:#d5deeb;font-size:var(--t5);text-wrap:pretty}
 .hero .btns{margin-top:30px}
 .hours{padding:var(--pad);border-radius:var(--r);background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
-.hours h3{display:flex;align-items:center;justify-content:space-between}
+.hours h2{display:flex;align-items:center;justify-content:space-between;font-size:var(--t4);line-height:1.3}
 .hours em{padding:3px 11px;border-radius:999px;background:var(--navy);color:#fff;font-style:normal;font-size:var(--t8);font-weight:700;letter-spacing:0}
 .hours dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:14px 0 0}
 .hours dt{color:var(--mute)}.hours dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
@@ -140,7 +140,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .centers,.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:var(--top)}
 .ctr,.tr{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .ctr>img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.ctr>div{display:flex;flex-direction:column;flex:1;padding:var(--pad)}
+.ctr>div{position:relative;z-index:1;background:var(--card);box-shadow:0 0 0 2px var(--card);display:flex;flex-direction:column;flex:1;padding:var(--pad)}
 .ctr h3{font-size:var(--t3)}
 .ctr p{margin:10px 0 16px;color:var(--mute);font-size:var(--t7)}
 .ctr .tags{margin-top:auto}
@@ -162,7 +162,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--top)}
 .doc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .doc>img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:center 20%}
-.doc>div{padding:var(--pad)}
+.doc>div{position:relative;z-index:1;padding:var(--pad);background:var(--card);box-shadow:0 0 0 2px var(--card)}
 .role{margin:0;color:var(--acc);font-weight:700;font-size:var(--t8)}
 .doc h3,.dr h3{margin-top:2px;font-size:var(--t3)}
 .doc h3 small{margin-left:6px;color:var(--mute);font-size:var(--t6);font-weight:500}
@@ -203,7 +203,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .eqi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
 .eqi.fit img{object-fit:contain;padding:14px}
 .eq>div:last-child{padding:16px 20px 20px}
-.eq h3,.eq h4{font-size:var(--t4)}
+.eq h3{font-size:var(--t4)}
 .eq small{display:block;margin-top:3px;color:var(--acc);font-weight:700;font-size:var(--t8)}
 .eq p{margin:8px 0 0;color:var(--mute);font-size:var(--t7);line-height:1.6}
 .eq-all.fold{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--top)}
@@ -217,6 +217,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 /* 병원 공간 사진 */
 .arrows{display:flex;gap:8px}
 .arrows button{display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--line2);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.arrows button[hidden]{display:none}
 .arrows button:hover{border-color:var(--acc);color:var(--acc)}
 .gal{display:flex;gap:var(--gap);margin-top:var(--top);padding-bottom:12px;overflow-x:auto;scrollbar-width:none;cursor:grab}
 .gal::-webkit-scrollbar{display:none}
@@ -280,6 +281,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 table{width:100%;border-collapse:collapse}
 th,td{padding:14px 2px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{width:34%;color:var(--mute);font-weight:500}td{font-weight:700}
+td .num{display:inline-block;margin:-8px 0;padding:8px 0}
 td small{display:block;margin-top:2px;color:var(--mute);font-weight:400;font-size:var(--t8)}
 .soft th,.soft td,.soft .rows>li,.soft .faq details{border-color:#d6dee8}
 
@@ -443,6 +445,7 @@ body:not(.sub) .back,body.sub #feebox>summary,body.sub #pvbox>summary{display:no
 
 /* 스크롤할 때 나타나는 움직임 */
 .pimg{will-change:transform;transform:scale(1.14)}
+@media(max-width:860px){.doc>.pimg,.ctr>.pimg{transform:none!important;will-change:auto}}
 .px-on .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 .px-on .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ph-media,.ph-shots img,.pimg,.px-band-text,.px-bg img,.px-layer,.px-band-media,.px-years,.hero .px-copy,.hero .hours,.dz>img,.dz p,.eqb-shot,.pg-head>.wrap{transform:none!important;opacity:1!important}}
