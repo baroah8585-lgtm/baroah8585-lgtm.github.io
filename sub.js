@@ -5,7 +5,7 @@
  for(const el of document.querySelectorAll('.ck-card,.dr,.ph-shots figure,.ck-head h2,.faq h2,.dt-sign,.dt-step,.dt-eq')){el.classList.add('rv');io.observe(el)}
  const head=document.querySelector('.pg-head .ph-media'),copy=document.querySelector('.pg-head>.wrap'),
   shots=[...document.querySelectorAll('.ph-shots img')],eqbs=[...document.querySelectorAll('.eqb')],bands=[...document.querySelectorAll('.dz')],labs=[...document.querySelectorAll('.lab')],
-  signs=[...document.querySelectorAll('.dt-sign')],steps=[...document.querySelectorAll('.dt-step')],dbands=[...document.querySelectorAll('.dt-band')];
+  signs=[...document.querySelectorAll('.dt-sign')],steps=[...document.querySelectorAll('.dt-step')];
  let y=scrollY,raf=0;
  const move=(el,x,yy,s)=>{el.style.transform=`translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0)`+(s?` scale(${s.toFixed(4)})`:'')};
  // y는 실제 스크롤을 부드럽게 따라간다. 모든 움직임을 y 기준으로 계산해 함께 미끄러지듯 멈춘다.
@@ -24,9 +24,6 @@
   // 치과 카드: 두 열이 서로 다른 속도로, 아이콘은 카드보다 조금 더 늦게 (translate 는 등장 효과의 transform 과 겹치지 않는다)
   signs.forEach((b,i)=>{const c=at(b.parentElement);if(c!==null)b.style.translate=`0 ${(c*(i%2?64:20)*k).toFixed(1)}px`});
   for(const b of steps){const c=at(b);if(c===null)continue;b.style.translate=`0 ${(c*26*k).toFixed(1)}px`;b.querySelector('span').style.translate=`0 ${(c*-14*k).toFixed(1)}px`}
-  // 장비 띠: 글과 장비마다 다른 속도(data-speed)로 움직인다
-  for(const b of dbands){const c=at(b);if(c===null)continue;const s=Math.max(-1,Math.min(1,c))*k;
-   for(const el of b.querySelectorAll('[data-speed]'))el.style.translate=`0 ${(s*el.dataset.speed*(innerWidth<900?.4:1)).toFixed(1)}px`}
   raf=y===scrollY?0:requestAnimationFrame(frame)};
  const req=()=>{if(!raf)raf=requestAnimationFrame(frame)};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
