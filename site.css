@@ -107,9 +107,10 @@ br.m{display:none}
 .qk .dir a{min-height:84px;padding:16px 20px}
 .qk .dir b{font-size:var(--t4)}
 @media(max-width:860px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}.qk .dir a{min-height:78px;padding:12px 16px}}
-/* 칸이 9개나 10개일 때 빈칸이 남지 않게 */
+/* 칸이 6개(증상 고르기), 9개, 10개, 11개일 때 빈칸이 남지 않게 */
 @media(min-width:861px){.dir:has(>li:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:861px){.dir:has(>li:nth-child(10):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:861px){#find .dir:has(>li:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.dir>li:nth-child(11):last-child{grid-column:span 2}}
 @media(max-width:860px){.dir>li:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* 홈 첫 화면 */
@@ -319,6 +320,7 @@ td small{display:block;margin-top:2px;color:var(--mute);font-weight:400;font-siz
 /* 안내문: 일반 안내는 가는 줄로만 나누고, 급한 신호는 남색 판에 쓴다. 왼쪽에 색 줄을 세운 상자는 쓰지 않는다. */
 .warn{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 32px;margin:24px 0 0;padding:20px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);color:var(--mute);text-wrap:pretty}
 .warn:first-child{margin-top:0}
+.warn:not(.urgent)+.warn:not(.urgent){margin-top:0;border-top:0}
 .warn b{color:var(--ink);font-size:var(--t4);font-weight:800;line-height:1.45;letter-spacing:-.02em}
 .warn.urgent{padding:var(--pad);border:0;border-radius:var(--r);background:var(--navy);color:#d5deeb}
 .warn.urgent b{color:#fff}
