@@ -257,6 +257,7 @@ br.m{display:none}
 .ck-card ul{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .ck-card li{display:flex;gap:8px;font-size:var(--t7);line-height:1.55}
 .ck-card li svg{width:18px;height:18px;margin-top:3px;color:var(--acc);stroke-width:2.4}
+.ck-card li b{display:block;font-weight:700}
 .ck-card .btn{align-self:flex-start;margin-top:16px}
 .ck-card.wide ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .ck-card.prem{border-color:var(--navy);background:var(--navy);color:#fff}
