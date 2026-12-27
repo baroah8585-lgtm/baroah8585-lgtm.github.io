@@ -5,64 +5,45 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>반려동물 다이어트 급여 계산기</title>
-<meta name="claude:search" content="강아지와 고양이의 다이어트 급여량을 계산하는 한국어 웹 앱. 체중을 넣고 아홉 단계 체형 그림(BCS)에서 하나를 고른 뒤 사료, 화식, 간식을 넣으면 한 끼에 몇 g을 줄지 알려 준다. 짙은 옥색 바탕에 저울과 밥그릇 그림, 큰 숫자로 결과를 보여 주고 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 평가한다. 췌장염이나 신부전이 있으면 처방식 성분을 기준으로 본다. 급여표 보내기와 체중 기록 그래프가 있다. 펫 칼로리 계산기, 사료 급여량 계산기.">
+<meta name="claude:search" content="강아지와 고양이의 다이어트 급여량을 계산하는 한국어 웹 앱. 체중을 넣고 아홉 단계 체형 그림(BCS)에서 하나를 고른 뒤 사료, 화식, 간식을 넣으면 한 끼에 몇 g을 줄지 알려 준다. 민트, 버터, 살구, 분홍, 하늘, 라벤더의 파스텔 톤 아이콘과 저울에 올린 밥그릇 그림, 큰 숫자로 결과를 보여 주고 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 평가한다. 췌장염이나 신부전이 있으면 처방식 성분을 기준으로 본다. 급여표 보내기와 체중 기록 그래프가 있다. 펫 칼로리 계산기, 사료 급여량 계산기.">
 <meta name="description" content="체중과 체형, 먹는 것을 넣으면 강아지와 고양이에게 한 끼 몇 g을 줄지 알려 드려요. 사료, 화식, 간식 칼로리를 함께 계산합니다.">
 <meta property="og:title" content="반려동물 다이어트 급여 계산기">
 <meta property="og:description" content="한 끼에 몇 g을 줘야 할까요? 체중과 체형, 먹는 것을 넣으면 g으로 알려 드려요.">
-<meta name="theme-color" content="#0c443b">
+<meta name="theme-color" content="#cdeee1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="급여 계산기">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
-/* 위에는 언제나 답(한 끼 몇 g), 아래에는 네 개 탭, 가운데에는 흰 구획을 세로로 쌓는다. 720px 이상에서는 탭이 위로 올라간다. */
+/* 파스텔 톤 아이콘 스타일. 차가운 색(민트, 하늘, 라벤더)은 몸과 숫자, 따뜻한 색(버터, 살구, 분홍)은 먹는 것에 쓴다. 파스텔은 바탕과 그림에만 쓰고 글자는 언제나 짙은 색이다.
+   위에는 언제나 답(한 끼 몇 g), 아래에는 네 개 탭, 가운데에는 흰 구획을 세로로 쌓는다. 720px 이상에서는 탭이 위로 올라간다. */
 :root{
-  --bg:#e6edea; --surface:#ffffff; --sunken:#f0f4f2;
-  --ink:#15221e; --muted:#54665f; --line:#d5dfda; --line2:#82958e;
-  --accent:#0a6b5c; --accent-ink:#ffffff; --accent-soft:#d9eee8;
-  --good:#1f6f44; --good-soft:#dff1e6;
-  --warn:#8a5200; --warn-soft:#fbecd0;
-  --bad:#b0362b; --bad-soft:#f9e0dc;
-  --deep:#0c443b; --on:#ffffff; --on2:#c3ded6; --undo:#8fe0cf;
-  --s1:#db551d; --s2:#b79b10; --s3:#9088f0; --s4:#d15d9a;
-  --n1:#2660b8; --n2:#d0487a; --n3:#9a86ea; --n0:#c9d3cf;
-  --fig:#8ea298; --fig2:#64796e; --fig3:#4a6458; --mark:#1f5f54;
+  color-scheme:only light;   /* 휴대폰이 어두운 화면이어도 늘 밝은 파스텔로 보인다 */
+  --bg:#ebf5f1; --surface:#ffffff; --sunken:#f1f8f5; --head:#cdeee1;
+  --ink:#213b35; --muted:#51665e; --hold:#687a73; --line:#dce9e4; --line2:#7f978e;
+  --accent:#14614f; --edge:#3a957c; --key:#a6e2ce; --lip:#6fc8ab; --key-ink:#0e3f34; --soft:#dff4eb; --soft-lip:#bce3d5; --undo:#a6e2ce;
+  --good:#1b6842; --good-soft:#d6f2e0; --warn:#785000; --warn-soft:#ffefc2; --bad:#a43040; --bad-soft:#ffe0e3; --info-soft:#e2f0fc;
+  --t-mint:#d8f3ea; --m-mint:#80cdb3; --d-mint:#14614f; --t-sky:#dcedfc; --m-sky:#71c1ef; --d-sky:#1c5782; --t-lav:#e9e3fb; --m-lav:#a388d2; --d-lav:#573d92;
+  --t-butter:#fff0c4; --m-butter:#e1ae3a; --d-butter:#6e4a00; --t-coral:#ffe1d8; --m-coral:#f07e79; --d-coral:#93342b; --t-pink:#ffe1ea; --m-pink:#ee8fb0; --d-pink:#942d59; --t-leaf:#dcf2d3; --m-leaf:#729f3a; --m-berry:#b3485f; --d-leaf:#2d611f;
+  --n1:#71c1ef; --n2:#a388d2; --n3:#7ccc8e; --n0:#d3dfda; --plot:#8067c4;
+  --plate:#8ccdf6; --stand:#b8e0fb; --cup:#ffffff; --cup2:#dcebe6;
   --display:"Gowun Dodum","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#0a100e; --surface:#15201d; --sunken:#1d2b27;
-    --ink:#e5eeea; --muted:#9db0a9; --line:#2b3935; --line2:#6b8078;
-    --accent:#52c4ae; --accent-ink:#06211c; --accent-soft:#1a3f38;
-    --good:#6fcf97; --good-soft:#173324;
-    --warn:#f0b659; --warn-soft:#3a2c10;
-    --bad:#f08a7e; --bad-soft:#3d1c18;
-    --n1:#3570cf; --n2:#de5587; --n3:#9f8bec; --n0:#43544e;
-    --deep:#0f3f37; --undo:#0a5f52; --fig:#83998e; --fig2:#54695f; --fig3:#33473e; --mark:#52c4ae;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0a100e; --surface:#15201d; --sunken:#1d2b27;
-  --ink:#e5eeea; --muted:#9db0a9; --line:#2b3935; --line2:#6b8078;
-  --accent:#52c4ae; --accent-ink:#06211c; --accent-soft:#1a3f38;
-  --good:#6fcf97; --good-soft:#173324;
-  --warn:#f0b659; --warn-soft:#3a2c10;
-  --bad:#f08a7e; --bad-soft:#3d1c18;
-  --n1:#3570cf; --n2:#de5587; --n3:#9f8bec; --n0:#43544e;
-  --deep:#0f3f37; --undo:#0a5f52; --fig:#83998e; --fig2:#54695f; --fig3:#33473e; --mark:#52c4ae;
-}
+/* 색 묶음: --t 옅은 바탕, --m 표시색, --d 그 바탕 위의 글자 */
+.h-mint{--t:var(--t-mint);--m:var(--m-mint);--d:var(--d-mint)} .h-sky{--t:var(--t-sky);--m:var(--m-sky);--d:var(--d-sky)} .h-lav{--t:var(--t-lav);--m:var(--m-lav);--d:var(--d-lav)}
+.h-butter{--t:var(--t-butter);--m:var(--m-butter);--d:var(--d-butter)} .h-coral{--t:var(--t-coral);--m:var(--m-coral);--d:var(--d-coral)} .h-pink{--t:var(--t-pink);--m:var(--m-pink);--d:var(--d-pink)} .h-leaf{--t:var(--t-leaf);--m:var(--m-leaf);--d:var(--d-leaf)} .h-berry{--t:var(--t-pink);--m:var(--m-berry);--d:var(--d-pink)}
+.f-dog{--fig:#7ccbb1;--fig2:#4fa68b;--fig3:#2c6a58;--fig4:#a9e2cf;--mark:#6a4dc4;--paper:#fff} .f-cat{--fig:#ffb18a;--fig2:#ea8d60;--fig3:#a14f29;--fig4:#ffd5bd;--mark:#6a4dc4;--paper:#fff}
+
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding:88px 0 96px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;padding-bottom:64px}
+html{-webkit-text-size-adjust:100%;scroll-padding:92px 0 104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;padding-bottom:76px}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0}
-h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance}
-h1{font-size:16px;line-height:1.3}
-h2{font-size:22px;line-height:1.3}
-h3{font-size:17px;font-weight:600}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;display:flex;align-items:center}
+h1{font-size:15px;line-height:1.3;gap:7px}
+h2{font-size:23px;line-height:1.3;gap:10px}
+h3{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;-webkit-tap-highlight-color:transparent}
 a{color:var(--accent)}
@@ -73,84 +54,102 @@ sup{font-size:13px;line-height:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sub{color:var(--muted);font-size:15px}
 
+/* 아이콘 */
+.pi{width:28px;height:28px;flex:none}
+.pi *{fill:currentColor} .pi .q{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.pi .y{color:#ffd978}.pi .Y{color:#f5bd4f}.pi .o{color:#ffbd97}.pi .O{color:#f79a69}.pi .r{color:#fba79e}.pi .R{color:#e9807a}.pi .p{color:#ffbfd1}.pi .P{color:#f596b4}
+.pi .s{color:#b0dffc}.pi .S{color:#74bdf0}.pi .m{color:#ade8d5}.pi .M{color:#6dcdb0}.pi .l{color:#d3c7f8}.pi .L{color:#a996e8}.pi .n{color:#eccda4}.pi .N{color:#cb9d69}
+.pi .g{color:#bfe6a8}.pi .G{color:#8bc977}.pi .J{color:#6aae5f}.pi .f{color:#ffd9cf}.pi .F{color:#f5b7a8}.pi .v{color:#dd9590}.pi .V{color:#c47772}.pi .a{color:#dba3c6}.pi .A{color:#c184ac}.pi .b{color:#a5b0ea}.pi .B{color:#8592dc}
+.pi .w{color:#fff}.pi .W{color:#d6e2e9}.pi .U{color:#c2d2db}.pi .c{color:#fff0d0}.pi .k{color:#4b5d66}
+h2 .pi{width:38px;height:38px;margin-block:-4px} h1 .pi{width:32px;height:32px} h3 .pi{width:28px;height:28px}
+.tile{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--t);flex:none} .tile .pi{width:32px;height:32px}
+
 /* 머리글, 답 줄, 탭 */
-header{background:var(--deep);color:var(--on)}
-header .col{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;min-height:56px}
-.petb{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 16px;border:1px solid rgb(255 255 255/.4);border-radius:22px;font-weight:600;white-space:nowrap;max-width:46%}
-.petb span{overflow:hidden;text-overflow:ellipsis}
+header{background:var(--head)}
+header .col{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px 6px;min-height:58px}
+.petb{display:flex;flex:none;align-items:center;gap:6px;height:44px;padding:0 10px 0 6px;border-radius:22px;background:var(--surface);font-weight:600;white-space:nowrap;max-width:46%}
+.petb span{overflow:hidden;text-overflow:ellipsis} .petb .pi{width:32px;height:32px}
 .chev{width:20px;height:20px;flex:none}
-.ans{display:block;width:100%;position:sticky;top:0;z-index:5;background:var(--deep);color:var(--on);padding:8px 16px 12px;box-shadow:0 1px 0 rgb(255 255 255/.12)}
-.ans .col{display:grid;gap:1px}
-.ans .a1{font-size:18px;line-height:1.35;font-weight:500}
-.ans .a1 b{font-size:25px;font-weight:600}
-.ans .a2{font-size:14px;color:var(--on2)}
-header :focus-visible,.ans:focus-visible,.hero :focus-visible,.start :focus-visible{outline-color:#fff}
+.ans{display:block;width:100%;position:sticky;top:0;z-index:5;background:var(--head);padding:6px 16px 14px;border-radius:0 0 26px 26px}
+.ans .col{display:grid;gap:2px}
+.ans .a1{font-size:18px;line-height:1.35;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.ans .a1>span{display:inline-flex;align-items:center;gap:5px} .ans .a1 .pi{width:26px;height:26px}
+.ans .a1 b{font-size:26px;font-weight:600;line-height:1.3} .ans .a1 i{font-style:normal}
+.ans .a2{font-size:14px;color:var(--muted)}
 .ans:focus-visible{outline-offset:-4px}
-nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav .col{display:grid;grid-template-columns:repeat(4,1fr)}
-nav button{height:62px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;line-height:1.2;color:var(--muted)}
-nav svg{width:24px;height:24px}
-nav button[aria-current]{color:var(--accent);font-weight:600}
-nav button:focus-visible{outline-offset:-4px}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .col{display:grid;grid-template-columns:repeat(4,1fr);padding-inline:6px}
+nav button{height:72px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;line-height:1.2;color:var(--muted)}
+nav .pi{box-sizing:content-box;width:30px;height:30px;padding:3px 15px;border-radius:18px}
+nav button[aria-current]{color:var(--ink);font-weight:600} nav button[aria-current] .pi{background:var(--t)}
+nav button:focus-visible{outline-offset:-4px;border-radius:20px}
 .isstart nav,.isstart .ans,.isplan .ans{display:none}
-.isstart{background:var(--deep)} .isstart footer,.isstart footer a{color:var(--on2)}
+.isstart header{background:none}
 @media (pointer:coarse) and (max-width:719px){body.typing nav{display:none}}
 
 /* 구획 */
-main{max-width:720px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-section{background:var(--surface);padding:24px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
-.last{padding-block:16px}
-footer{padding:20px 16px 28px;font-size:14px;color:var(--muted);display:grid;gap:8px}
+main{max-width:720px;margin-inline:auto;padding-top:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.isplan main,.isstart main{padding-top:0}
+section{background:var(--surface);border-radius:28px;padding:22px 16px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+.last{background:none;border-radius:0;padding-block:8px 10px}
+footer{padding:16px 16px 28px;font-size:14px;color:var(--muted);display:grid;gap:8px}
 
 /* 입력 */
-.fld{display:grid;gap:6px;align-content:start}
+.fld{display:grid;gap:7px;align-content:start}
 .lab{font-size:15px;font-weight:500}
 .hint{font-size:14px;color:var(--muted)}
-.ctl{display:flex;align-items:center;min-height:50px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);overflow:hidden}
+.ctl{display:flex;align-items:center;min-height:52px;border:1.5px solid var(--line2);border-radius:16px;background:var(--surface);overflow:hidden}
 .ctl:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.ctl input,.ctl select{flex:1;width:100%;min-height:48px;border:0;background:transparent;padding:0 12px;outline:0;border-radius:0}
-.ctl input::placeholder{color:var(--muted);opacity:.75}
+.ctl input,.ctl select{flex:1;width:100%;min-height:49px;border:0;background:transparent;padding:0 13px;outline:0;border-radius:0}
+.ctl input::placeholder{color:var(--hold);opacity:1}
 .ctl input[data-n]{font-size:18px;font-weight:500}
 .ctl select{flex:none;width:auto;padding:0 6px;border-left:1px solid var(--line)}
+.ctl>.pi{margin:0 -4px 0 12px}
 .unit{padding:0 14px 0 0;color:var(--muted);white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ga{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px 10px}
 .ga .unit{padding-right:10px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface)}
-.seg button{min-height:48px;padding:4px 6px;text-align:center;line-height:1.25;border-left:1px solid var(--line)}
-.seg button:first-child{border-left:0}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.seg button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg button{min-height:50px;padding:5px 6px;border:2px solid var(--line);border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.25}
+.seg button[aria-pressed="true"]{background:var(--soft);border-color:var(--edge);font-weight:600}
+.seg .pi{width:32px;height:32px}
+.up .seg button{flex-direction:column;gap:5px;padding:10px 4px 9px} .up .seg .pi{width:36px;height:36px}
+.bw{display:flex;justify-content:center} .seg .bw .pi{width:21px;height:21px;margin-inline:-2px}
 .q4 .seg{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
-.q4 .seg button:nth-child(odd){border-left:0}
-.q4 .seg button:nth-child(n+3){border-top:1px solid var(--line)}
-@media(min-width:560px){.q4 .seg{grid-template-columns:repeat(4,minmax(0,1fr))}.q4 .seg button:nth-child(3){border-left:1px solid var(--line)}.q4 .seg button:nth-child(n+3){border-top:0}}
-.stp{display:grid;grid-template-columns:50px minmax(56px,1fr) 50px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface)}
-.stp button{min-height:48px;font-size:24px;line-height:1;text-align:center;color:var(--accent)}
-.stp button:focus-visible{outline-offset:-4px}
-.stp input{width:100%;border:0;border-inline:1px solid var(--line);background:transparent;text-align:center;font-size:18px;font-weight:600;padding:0 2px;outline-offset:-3px;border-radius:0}
-.stp output{display:grid;place-items:center;border-inline:1px solid var(--line);font-size:18px;font-weight:600}
-input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+@media(min-width:560px){.q4 .seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stp{display:grid;grid-template-columns:46px minmax(44px,1fr) 46px;align-items:center;padding:3px;border:1.5px solid var(--line2);border-radius:18px;background:var(--surface)}
+.stp button{height:44px;border-radius:14px;font-size:24px;line-height:1;text-align:center;color:var(--key-ink);background:var(--key)}
+.stp input,.stp output{width:100%;height:44px;border:0;background:transparent;display:grid;place-items:center;text-align:center;font-size:19px;font-weight:600;padding:0 2px;border-radius:8px}
+/* 비율 조절 막대: 왼쪽은 --a, 오른쪽은 --b 색 */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:0;background:none;cursor:pointer;--x:calc(17px + (100% - 34px)*var(--v,.5));--tr:linear-gradient(90deg,var(--a) var(--x),var(--b) var(--x))}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:var(--tr)}
+input[type=range]::-moz-range-track{height:18px;border-radius:9px;background:var(--tr)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-8px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
 
 /* 버튼 */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 18px;border-radius:14px;font-weight:600;font-size:17px;text-align:center;line-height:1.3;border:1px solid var(--accent);color:var(--accent);background:var(--surface)}
-.btn.pri{background:var(--accent);color:var(--accent-ink)}
-.btn[disabled]{opacity:.45;cursor:default}
-.btn svg{width:20px;height:20px;flex:none}
+.btn{--f:var(--soft);--u:var(--soft-lip);display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:8px 16px;margin-bottom:3px;border-radius:18px;font-weight:600;font-size:17px;text-align:center;line-height:1.3;color:var(--accent);background:var(--f);box-shadow:0 3px 0 var(--u)}
+.btn.pri{--f:var(--key);--u:var(--lip);color:var(--key-ink)}
+.btn.add{margin:0;border:2px dashed var(--m);background:none;box-shadow:none;color:var(--d)} .btn.add:hover{background:var(--t)} .btn.add:active{transform:none;box-shadow:none}
+.btn:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 var(--u)}
+.btn[disabled]{background:var(--sunken);box-shadow:inset 0 0 0 2px var(--line);color:var(--muted);cursor:default}
+.btn svg{width:20px;height:20px;flex:none} .btn .pi{width:30px;height:30px;margin-block:-3px}
 .txt{color:var(--accent);font-weight:600;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
-.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--muted);flex:none}
-.ico svg{width:20px;height:20px}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:var(--muted);flex:none}
+.ico>svg{width:20px;height:20px}
 .ico:hover{color:var(--bad);background:var(--sunken)}
 
 /* 알림 글 */
-.note{background:var(--sunken);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.5}
+.note{background:var(--sunken);border-radius:18px;padding:12px 14px;font-size:15px;line-height:1.5}
 .note.warn{background:var(--warn-soft)} .note.bad{background:var(--bad-soft)} .note.good{background:var(--good-soft)}
-.note .txt{display:inline;min-height:0;padding:0}
-.pill{display:inline-block;font-size:14px;font-weight:600;line-height:1.3;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.info{background:var(--sunken);color:var(--muted)}
+.note.i{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-left:12px} .note.i .pi{margin-top:-2px}
+.note .txt{display:inline-block;min-height:0;padding:11px 0;margin:-11px 0}
+.pill{display:inline-block;font-size:14px;font-weight:600;line-height:1.3;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.info{background:var(--info-soft);color:var(--ink)}
 .pill svg{display:inline-block;width:14px;height:14px;margin:0 4px 0 -2px;vertical-align:-2px}
-.eg{background:var(--warn-soft);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
-.eg .txt{color:var(--ink);white-space:nowrap}
+.eg{margin-inline:10px;background:var(--warn-soft);border-radius:18px;padding:2px 12px 2px 12px;display:flex;align-items:center;gap:8px;font-size:15px}
+.eg .pi{width:26px;height:26px} .eg .txt{margin-left:auto;color:var(--ink);white-space:nowrap}
+.hero .eg{margin-inline:0}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;list-style:none}
 details summary::-webkit-details-marker{display:none}
 details summary .chev{transition:transform .15s}
@@ -159,27 +158,26 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .db ul{padding-left:20px;display:grid;gap:6px}
 
 /* 첫 화면 */
-.start{background:var(--deep);color:var(--on);min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px);align-content:center;gap:22px;padding-block:28px 40px}
-.start h2{font-size:clamp(34px,10vw,48px);line-height:1.18}
-.start p{color:var(--on2);font-size:17px;max-width:30em}
-.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.who button{color:#15221e;border-radius:20px;padding:22px 10px 16px;display:grid;justify-items:center;gap:12px;font-size:20px;font-weight:600}
+.start{background:none;border-radius:0;min-height:calc(100vh - 58px);min-height:calc(100dvh - 58px);align-content:center;gap:18px;padding-block:8px 28px}
+.start{text-align:center;justify-items:center} .start>*{width:100%} .start .bowl{--head:var(--bg);width:min(270px,66vw,34vh);margin-bottom:-4px} .start h2{display:block;font-size:clamp(34px,10vw,48px);line-height:1.2}
+.start p{color:var(--muted);font-size:17px;max-width:30em;text-wrap:balance}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:4px}
+.who button{background:var(--t);color:var(--ink);border-radius:30px;padding:24px 12px 18px;display:grid;justify-items:center;gap:14px;font-size:21px;font-weight:600;box-shadow:0 4px 0 color-mix(in srgb,var(--m) 50%,var(--t))}
+.who button:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--m) 50%,var(--t))}
 .who svg{width:100%;max-width:230px}
-.who .d{background:#e0e9e4;--fig:#3b5c4e;--fig2:#29463c;--fig3:#223b32} .who .c{background:#f4e0d6;--fig:#d1673e;--fig2:#b35131;--fig3:#9e462f;--fig4:#e38765}
-.who .d:hover{background:#eef4f1} .who .c:hover{background:#fbeee7}
-.start .txt{color:var(--on);justify-self:center}
+.start .txt{width:auto}
 
 /* 체형 */
-.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0 1px}
-.strip .bd{font-size:14px;font-weight:600;text-align:center;border-bottom:3px solid;padding-bottom:3px;margin:0 2px 6px;white-space:nowrap}
-.bd.good{color:var(--good)} .bd.warn{color:var(--warn)} .bd.bad{color:var(--bad)}
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 1px}
+.strip .bd{font-size:14px;font-weight:600;text-align:center;border-radius:11px;padding:4px 0;margin:0 2px;white-space:nowrap}
+.bd.good{color:var(--good);background:var(--good-soft)} .bd.warn{color:var(--warn);background:var(--warn-soft)} .bd.bad{color:var(--bad);background:var(--bad-soft)}
 .strip label{position:relative;cursor:pointer}
 .strip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.strip .c{display:grid;justify-items:center;gap:4px;padding:8px 2px 6px;border-radius:10px;font-size:16px;line-height:1.2;--paper:var(--surface)}
+.strip .c{display:grid;justify-items:center;gap:4px;padding:8px 0 5px;border:2px solid transparent;border-radius:14px;font-size:16px;line-height:1.2}
 .strip svg{width:100%;max-width:40px}
-.strip input:checked+.c{background:var(--accent);color:var(--accent-ink);font-weight:600;--fig:var(--accent-ink);--fig2:color-mix(in srgb,var(--accent-ink) 65%,var(--accent));--fig3:color-mix(in srgb,var(--accent-ink) 35%,var(--accent));--paper:var(--accent)}
+.strip input:checked+.c{background:var(--soft);border-color:var(--edge);font-weight:600}
 .strip input:focus-visible+.c{outline:3px solid var(--accent);outline-offset:2px}
-.bcsd{background:var(--sunken);border-radius:16px;padding:16px;display:grid;gap:14px;--paper:var(--sunken)}
+.bcsd{background:var(--sunken);border-radius:24px;padding:16px;display:grid;gap:14px}
 .figs{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:12px;align-items:end;max-width:400px;width:100%;margin-inline:auto}
 .figs figure{display:grid;gap:4px;justify-items:center}
 .figs svg{width:100%}
@@ -191,51 +189,55 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .bcsd dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px}
 .bcsd dt{color:var(--muted);font-size:15px}
 .tbl{display:grid}
-.tbl button{display:grid;grid-template-columns:30px 92px minmax(0,1fr);gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;--paper:var(--surface)}
-.tbl button[aria-pressed="true"]{background:var(--accent-soft);--paper:var(--accent-soft)}
+.tbl button{display:grid;grid-template-columns:30px 92px minmax(0,1fr);gap:10px;align-items:center;padding:10px 6px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.tbl button[aria-pressed="true"]{background:var(--soft);border-radius:16px;border-color:transparent}
 .tbl b{font-size:20px;text-align:center}
 
 /* 목표 */
 .goal{font-family:var(--display);font-size:26px;line-height:1.3}
 
 /* 먹는 것 */
-.item{border:1px solid var(--line2);border-radius:16px;overflow:hidden}
-.item.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.ih{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:2px 12px;align-items:center;padding:14px;min-height:64px}
-.ih .nm{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.ih .sb{grid-column:1;font-size:14px;color:var(--muted)}
-.ih .rt{grid-area:1/2/3/3;text-align:right;font-size:14px;color:var(--muted);line-height:1.3}
+.item{border:2px solid var(--t);border-radius:22px;background:var(--t);overflow:hidden}
+.item.on{border-color:var(--m);background:var(--surface)}
+.ih{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto 20px;gap:2px 12px;align-items:center;padding:11px 12px;min-height:68px}
+.ih .tile{grid-area:1/1/3/2;background:var(--surface)} .on .ih .tile{background:var(--t)}
+.ih .nm{grid-column:2;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ih .sb{grid-column:2;font-size:14px;color:var(--muted)}
+.ih .rt{grid-area:1/3/3/4;text-align:right;font-size:14px;color:var(--muted);line-height:1.3}
 .ih .rt b{display:block;font-size:20px;color:var(--ink);font-weight:600}
-.ih .chev{grid-area:1/3/3/4;color:var(--muted);transition:transform .15s}
+.ih .chev{grid-area:1/4/3/5;color:var(--muted);transition:transform .15s}
 .ih[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.ih:focus-visible{outline-offset:-4px;border-radius:16px}
+.ih:focus-visible{outline-offset:-4px;border-radius:20px}
 .ib{padding:4px 14px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .res{display:grid;gap:10px}
 .res:empty{display:none}
 .res .r1{font-size:18px} .res .r1 b{font-weight:600}
 .fin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.fin .del{padding:0 18px;border:1px solid var(--line2);border-radius:14px;color:var(--bad);font-weight:600}
-.ing{border-top:1px solid var(--line);padding:10px 0 12px;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px 8px}
-.ing .in b{font-weight:600} .ing .in small{color:var(--muted);font-size:14px;white-space:nowrap}
+.fin .del{min-height:54px;margin-bottom:3px;padding:0 18px;border-radius:18px;background:var(--bad-soft);color:var(--bad);font-weight:600}
+.ing{border-top:1px solid var(--line);padding:10px 0 12px;display:grid;grid-template-columns:36px minmax(0,1fr) 44px;align-items:center;gap:4px 10px} .ing:first-child{border-top:0}
+.ing>.pi{width:36px;height:36px}
+.ing .in{line-height:1.35} .ing .in b{font-weight:600} .ing .in small{display:block;color:var(--muted);font-size:14px}
 .ing .il{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ing .mini{flex:0 0 100px} .ing .amt{flex:1 1 104px} .ing .rk{flex:0 0 72px;white-space:nowrap;text-align:right;font-size:15px;font-weight:500}
+.ing .mini{flex:0 0 116px} .ing .mini .seg{gap:4px} .ing .mini button{padding:5px 2px;border-radius:14px} .ing .amt{flex:1 1 96px} .ing .rk{flex:0 0 68px;white-space:nowrap;text-align:right;font-size:15px;font-weight:500}
 .ing .cus{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px} .ing .cus.c3{grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 8px} .cus.c3 .hint{grid-column:1/-1}
 
 /* 급여표 */
-.hero{background:var(--deep);color:var(--on);gap:14px;padding-top:14px}
-.hero .bowl{width:100%;max-width:300px;margin-inline:auto}
-.hero p{color:var(--on2)}
-.hr{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgb(255 255 255/.18)}
-.hr i{width:16px;height:16px;border-radius:5px}
-.hr .n{line-height:1.35;overflow-wrap:anywhere} .hr .n small{display:block;font-size:14px;color:var(--on2)}
-.hr b{font-size:46px;font-weight:600;line-height:1;letter-spacing:-.02em;white-space:nowrap} .hr b small{font-size:20px;letter-spacing:0;margin-left:3px}
-.hero .btn{background:#fff;color:#0c443b;border-color:#fff}
+.hero{background:var(--head);border-radius:0 0 30px 30px;gap:12px;padding-top:6px}
+.hero .bowl{width:100%;max-width:292px;margin-inline:auto}
+.hero .btn{--f:var(--surface)}
+.give{background:var(--surface);border-radius:24px;padding:2px 14px}
+.hr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)} .hr:first-child{border-top:0}
+.hr .tile{box-shadow:inset 0 0 0 3px var(--m)} .hr .tile .pi{width:30px;height:30px}
+.hr .n{line-height:1.35;overflow-wrap:anywhere} .hr .n small{display:block;font-size:14px;color:var(--muted)}
+.hr .g{text-align:right;font-size:14px;line-height:1.2;color:var(--muted);white-space:nowrap} .hr b{display:block;font-size:42px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--ink)} .hr b small{font-size:20px;letter-spacing:0;margin-left:3px}
+.hr.t b{font-size:28px} .hr.t .tile{box-shadow:none}
+.fact{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px} .fact span{display:inline-flex;align-items:center;gap:5px} .fact .pi{width:22px;height:22px}
 .po{display:none}
-@media(min-width:620px){.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:10px;align-items:center}
+@media(min-width:620px){.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}}
+.tr{display:grid;grid-template-columns:46px minmax(0,1fr) 156px;gap:10px 12px;align-items:center}
 .tr .n{line-height:1.35;overflow-wrap:anywhere} .tr .n small{display:block;font-size:14px;color:var(--muted)}
-.meter{height:12px;border-radius:6px;background:var(--accent-soft);overflow:hidden}
-.meter i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.meter{height:16px;border-radius:8px;background:var(--t-pink);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:8px;background:var(--m-pink)}
 .meter.over{background:var(--bad-soft)} .meter.over i{background:var(--bad)}
 .sl{display:grid;gap:0} .sl .ends{display:flex;justify-content:space-between;gap:16px;font-size:15px;line-height:1.35} .sl .ends span{flex:1} .sl .ends span:last-child:not(:first-child){text-align:right} .sl .ends b{display:block;font-size:20px;font-weight:600;white-space:nowrap}
 .btns{display:grid;gap:10px}
@@ -243,13 +245,13 @@ details[open]>summary .chev{transform:rotate(180deg)}
 /* 영양소 비율 */
 .bal{display:grid;gap:16px}
 .hh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
-.nb{display:grid;grid-template-columns:minmax(116px,148px) minmax(0,1fr);gap:18px;align-items:center}
-.nb svg{width:100%} .nb text{fill:var(--ink);font-family:var(--body)}
-.nl div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);line-height:1.25} .nl div:first-child{border-top:0}
-.nl i{width:14px;height:14px;border-radius:4px} .nl small{display:block;font-size:14px;color:var(--muted)} .nl b{font-size:23px;font-weight:600;letter-spacing:-.01em}
+.nb{display:grid;grid-template-columns:minmax(112px,140px) minmax(0,1fr);gap:16px;align-items:center}
+.nb svg:not(.pi){width:100%} .nb text{fill:var(--ink);font-family:var(--body)}
+.nl div{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);line-height:1.25} .nl div:first-child{border-top:0}
+.nl i{width:38px;height:38px;border-radius:13px;display:grid;place-items:center} .nl i .pi{width:28px;height:28px} .nl small{display:block;font-size:14px;color:var(--muted)} .nl b{font-size:22px;font-weight:600;letter-spacing:-.01em}
 .nrs{display:grid;gap:16px} .nr{display:grid;gap:8px;align-content:start;border-top:1px solid var(--line);padding-top:14px;break-inside:avoid}
-.rb{position:relative;height:10px;margin:4px 0;border-radius:5px;background:var(--line)}
-.rb i{position:absolute;inset-block:0;border-radius:5px;background:color-mix(in srgb,var(--accent) 52%,var(--surface))}
+.rb{position:relative;height:14px;margin:4px 0;border-radius:7px;background:var(--line)}
+.rb i{position:absolute;inset-block:0;border-radius:7px;background:var(--m-mint)}
 .rb u{position:absolute;inset-block:-5px;width:6px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
 @media(min-width:620px){.nb{grid-template-columns:180px minmax(0,340px);gap:36px}}
 @media(min-width:480px){.btns:has(>:nth-child(2)){grid-template-columns:1fr 1fr}}
@@ -258,56 +260,62 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .cw{position:relative}
 #chart{width:100%;height:200px;touch-action:pan-y;border-radius:8px}
 #chart text{font-size:13px;fill:var(--muted)} #chart .v{font-size:15px;font-weight:600;fill:var(--ink)} #chart .g{stroke:var(--surface);stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
-.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.35;white-space:nowrap;transform:translateX(-50%)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--surface);border-radius:12px;padding:6px 11px;font-size:14px;line-height:1.35;white-space:nowrap;transform:translateX(-50%)}
 .tip b{display:block;font-size:16px}
-.lg{display:grid} .lg div{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:52px;font-variant-numeric:tabular-nums} .lg b{font-weight:600}
+.lg{display:grid} .lg div{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:52px;font-variant-numeric:tabular-nums} .lg div:first-child{border-top:0} .lg b{font-weight:600}
 
 /* 아래에서 올라오는 창 */
-dialog{border:0;padding:0;color:var(--ink);background:var(--surface);width:100%;max-width:560px;max-height:90vh;max-height:90dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:hidden}
+dialog{border:0;padding:0;color:var(--ink);background:var(--surface);width:100%;max-width:560px;max-height:90vh;max-height:90dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog.tall{height:90vh;height:90dvh}
-dialog::backdrop{background:rgb(4 18 15/.6)}
-@media(min-width:600px){dialog{margin:auto;border-radius:20px}dialog.tall{height:min(90vh,760px)}}
-.sh{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px 16px}
-.sq{padding:4px 16px 10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+dialog::backdrop{background:rgb(20 58 49/.5)}
+@media(min-width:600px){dialog{margin:auto;border-radius:28px}dialog.tall{height:min(90vh,760px)}}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 4px 16px}
+.sq{padding:6px 16px 12px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
 .chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 15px;border:1px solid var(--line2);border-radius:22px;white-space:nowrap;font-size:15px}
+.chip{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:22px;white-space:nowrap;font-size:15px}
 .chip small{color:var(--muted);font-size:13px;margin-left:5px}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600} .chip[aria-pressed="true"] small{color:inherit}
-.chip[disabled]{opacity:.5;cursor:default}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--edge);font-weight:600} .chip[aria-pressed="true"] small{color:inherit}
 .list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 12px}
-.cr{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);min-height:64px}
+.cr{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:66px}
 .cr:first-child,.lh+.cr{border-top:0}
 .lh{font-size:15px;color:var(--muted);padding:14px 0 2px}
 .cr .n{line-height:1.35} .cr small{display:block;font-size:14px;color:var(--muted)} .cr .k{text-align:right;font-weight:600;line-height:1.3} .cr .k small{font-weight:400}
-.ig{padding:14px 0 0} .ig h3{font-size:15px;color:var(--muted);margin-bottom:8px} .ig div{display:flex;flex-wrap:wrap;gap:8px}
+.ig{padding:16px 0 0} .ig h3{font-size:15px;color:var(--muted);margin-bottom:8px} .ig div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(96px,28vw),1fr));gap:8px}
+.pk1{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-height:104px;padding:10px 5px 8px;border:2px solid transparent;border-radius:20px;background:var(--sunken);font-size:14px;line-height:1.3;text-align:center}
+.pk1 .pi{width:44px;height:44px;margin-bottom:2px} .pk1 small{color:var(--muted);font-size:13px}
+.pk1[aria-pressed="true"]{background:var(--soft);border-color:var(--edge);font-weight:600} .pk1[aria-pressed="true"] small{color:inherit}
+.pk1 span span{display:inline-block} .pk1 .on{position:absolute;top:6px;right:6px;width:22px;height:22px;margin:0;display:none} .pk1[aria-pressed="true"] .on{display:block}
+.pk1[disabled]{background:none;border-color:var(--line);color:var(--muted);cursor:default} .pk1[disabled]>.pi{opacity:.45}
 .ft{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:6px;justify-items:center}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;border-top:1px solid var(--line)} .pr:first-child{border-top:0}
-.pr .pk{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;line-height:1.35;--paper:var(--surface)} .pr small{display:block;font-size:14px;color:var(--muted)}
-.pr .pk[aria-pressed="true"]{--fig:var(--accent)}
-#toast{position:fixed;z-index:9;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--surface);border-radius:14px;padding:4px 8px 4px 18px;min-height:52px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;box-shadow:0 6px 24px rgb(0 0 0/.3)}
-#toast:empty{min-height:0;padding:0;box-shadow:none;background:none}
+.pr .pk{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;line-height:1.35} .pr small{display:block;font-size:14px;color:var(--muted)}
+.pr .fg{background:var(--t);border-radius:18px;padding:9px 10px} .pr .fg svg{width:100%}
+#toast{position:fixed;z-index:9;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--surface);border-radius:18px;padding:4px 8px 4px 18px;min-height:52px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4}
+#toast:empty{min-height:0;padding:0;background:none}
 #toast button{color:var(--undo);font-weight:600;min-height:44px;padding:0 10px;white-space:nowrap}
-.paste{width:100%;min-height:180px;border:1px solid var(--line2);border-radius:12px;padding:12px;font:inherit;background:var(--surface);color:var(--ink)}
+.paste{width:100%;min-height:180px;border:1.5px solid var(--line2);border-radius:16px;padding:12px;font:inherit;background:var(--surface);color:var(--ink)}
 
 @media(min-width:720px){
   body{padding-bottom:0}
-  nav{position:sticky;inset:0 0 auto;border-top:0;border-bottom:1px solid var(--line)}
-  nav button{height:54px;grid-auto-flow:column;align-items:center;justify-content:center;gap:8px;font-size:16px}
-  .ans{top:54px}
-  html{scroll-padding:150px 0 40px}
-  section{padding:28px 28px}
-  .eg{padding-inline:28px} footer,header .col,.ans .col{padding-inline:28px} .ans{padding-inline:0}
+  nav{position:sticky;inset:0 0 auto;border-radius:0;box-shadow:none;background:var(--head)}
+  nav button{height:60px;grid-auto-flow:column;align-items:center;justify-content:center;gap:0;font-size:16px;margin:2px 4px;border-radius:20px}
+  nav .pi{padding:3px 9px} nav button[aria-current]{background:var(--surface)} nav button[aria-current] .pi{background:none}
+  .ans{top:64px}
+  html{scroll-padding:160px 0 40px}
+  section{padding:26px 28px 28px}
+  .hero{padding-top:14px} .last{padding-block:8px 12px}
+  .eg{margin-inline:0} footer,header .col,.ans .col{padding-inline:28px} .ans{padding-inline:0}
   #toast{bottom:28px}
 }
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   nav,.ans,.petb,.noprint,#toast,.eg,.stp,.meter,footer p+p{display:none!important}
-  body{background:#fff;padding:0;zoom:.78} header{padding:0!important} footer{padding-block:4px} main{gap:0} .hero .bowl{max-width:180px} .bal{gap:12px} .nb{grid-template-columns:140px minmax(0,340px)} .nl div{padding:4px 0} .nrs{grid-template-columns:1fr 1fr;gap:12px 28px}
-  section,header,.hero{background:#fff!important;color:#000!important;padding:10px 0} header .col,footer{padding-inline:0}
-  .hero p,.hr small,.sub,footer{color:#333!important} .hr{border-color:#999} .hr i,.nl i,.rb,.rb i,.rb u{print-color-adjust:exact;-webkit-print-color-adjust:exact} .po{display:block}
+  body{background:#fff;padding:0;zoom:.78} header{padding:0!important} footer{padding-block:4px} main{gap:0;padding:0} .hero .bowl{--head:#fff;--cup:#e9f3ef;--cup2:#cfe0d9;max-width:180px} .bal{gap:12px} .nb{grid-template-columns:140px minmax(0,340px)} .nl div{padding:4px 0} .nrs{grid-template-columns:1fr 1fr;gap:12px 28px}
+  section,header,.hero{background:#fff!important;color:#000!important;padding:10px 0;border-radius:0} header .col,footer{padding-inline:0} .give{padding-inline:0}
+  .hr small,.sub,footer{color:#333!important} .hr{border-color:#999} .pi,.tile,.bowl,.nb,.nl i,.rb,.rb i,.rb u,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact} .po{display:block}
 }
 </style>
 </head>
@@ -509,12 +517,14 @@ function setLog(p,d,w){ const e = p.log.find(x=>x.d===d); if(!num(w)) p.log = p.
 
 const svg = (b,d,x='') => `<svg ${x} viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="${b?'none':'currentColor'}" ${b?`stroke="currentColor" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"`:''}/></svg>`;
 const I = {
-  chev: svg(2,'M6 9l6 6 6-6','class="chev"'), x: svg(2,'M6 6l12 12M18 6L6 18'), plus: svg(2.4,'M12 5v14M5 12h14'), check: svg(2.6,'M5 12.5l4.500 4.500L19 7.500'),
-  pet:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="5.600" cy="11" rx="2" ry="2.700"/><ellipse cx="9.700" cy="6.600" rx="2.100" ry="2.900"/><ellipse cx="14.300" cy="6.600" rx="2.100" ry="2.900"/><ellipse cx="18.400" cy="11" rx="2" ry="2.700"/><path d="M12 11.500c3 0 5.600 3 5.600 5.700 0 1.900-1.400 2.900-2.900 2.900-1.100 0-1.800-.5-2.700-.5s-1.600.5-2.700.5c-1.500 0-2.900-1-2.900-2.900 0-2.700 2.600-5.700 5.600-5.700Z"/></svg>',
-  eat:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.500 12h19c0 4-2.700 7.500-6 7.500h-7c-3.300 0-6-3.500-6-7.500Z"/><path d="M5.500 10.500C6.500 7.300 9 5.500 12 5.500s5.500 1.800 6.500 5Z" opacity=".55"/></svg>',
-  plan:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="3" rx="1.500"/><path fill-rule="evenodd" d="M6 9h12l2.300 9.200a1.200 1.200 0 0 1-1.200 1.500H4.900a1.200 1.200 0 0 1-1.200-1.500L6 9Zm3.200 4.200v3.300h5.600v-3.300H9.200Z"/></svg>',
-  log: svg(2.4,'M4 6l5 5.500 4-2.500 7 8.500M20 12v5.500h-5.500')
+  chev: svg(2,'M6 9l6 6 6-6','class="chev"'), x: svg(2,'M6 6l12 12M18 6L6 18'), plus: svg(2.4,'M12 5v14M5 12h14')
 };
+/* 파스텔 아이콘: 그림은 figures.js의 PET_ICONS, 색은 CSS의 .pi. 늘 글자와 함께 쓰므로 화면 읽기 프로그램에는 숨긴다. */
+const pic = (k,c='') => window.PET_ICONS?.[k] ? `<svg class="pi ${c}" viewBox="0 0 32 32" aria-hidden="true">${window.PET_ICONS[k]}</svg>` : '';
+const tile = (k,h='') => `<span class="tile ${h}">${pic(k)}</span>`;
+const KIND = {사료:'bag',화식:'pot',간식:'treat',foods:'bag',recipes:'pot',treats:'treat'}, NPIC = {단백질:'steak',지방:'drop',탄수화물:'rice',인:'phos'};
+const HUE = {foods:['butter','lav','leaf'],recipes:['coral','sky','berry'],treats:['pink']}, hue = (k,i) => HUE[k][i%HUE[k].length];   // 같은 종류가 여러 개면 다른 색을 써서 그릇 그림과 짝을 맞춘다
+const IPIC = {chb:'breast',cht:'breast',chl:'leg',turkey:'breast',beef:'steak',hanu:'steak',beefg:'mince',horse:'lean',deer:'lean',roo:'lean',rabbit:'lean',chliv:'liver',bliv:'liver',heart:'organ',white:'fish',dryp:'dryfish',tuna:'can',swp:'sweet',pot:'potato',kabo:'pumpkin',blue:'berry',cott:'cheese',soil:'caps'}, ipic = id => pic(IPIC[id]||id);   // 나머지는 재료 id와 아이콘 이름이 같다
 
 /* ---------- 입력 부품 ---------- */
 function inp(path,label,o={}){
@@ -522,11 +532,11 @@ function inp(path,label,o={}){
   return `<label class="fld ${o.cls||''}" for="${id}"><span class="${o.hide?'vh':'lab'}">${label}</span><span class="ctl"><input id="${id}" data-p="${path}" type="${o.date?'date':'text'}" ${n?'data-n inputmode="decimal"':''} ${o.date?`max="${today()}"`:'autocomplete="off" enterkeyhint="next"'} maxlength="${o.text?40:8}" value="${esc(get(path))}" placeholder="${esc(o.ph||'')}">${o.unit?`<span class="unit">${o.unit}</span>`:''}${o.after||''}</span>${o.hint?`<span class="hint">${o.hint}</span>`:''}</label>`;
 }
 function seg(path,label,opts,o={}){
-  return `<div class="fld ${o.cls||''}"><span class="${o.hide?'vh':'lab'}">${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-set="${path}" data-v="${v}" aria-pressed="${String(get(path))===String(v)}">${l}</button>`).join('')}</div>${o.hint?`<span class="hint">${o.hint}</span>`:''}</div>`;
+  return `<div class="fld ${o.cls||''}"><span class="${o.hide?'vh':'lab'}">${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v,l,ic])=>`<button type="button" data-set="${path}" data-v="${v}" aria-pressed="${String(get(path))===String(v)}">${ic||''}${l}</button>`).join('')}</div>${o.hint?`<span class="hint">${o.hint}</span>`:''}</div>`;
 }
 const stp = (path,label) => `<div class="stp"><button type="button" data-act="step:${path}:-1" aria-label="${label} 줄이기">−</button><input data-p="${path}" data-n inputmode="decimal" type="text" autocomplete="off" maxlength="6" aria-label="${label}" value="${esc(get(path))}"><button type="button" data-act="step:${path}:1" aria-label="${label} 늘리기">+</button></div>`;
 const det = (id,title,body) => `<details id="${id}" ${UI.det[id]?'open':''}><summary>${title}${I.chev}</summary><div class="db">${body}</div></details>`;
-const note = (t,c='') => `<p class="note ${c}">${t}</p>`;
+const note = (t,c='') => c ? `<div class="note i ${c}">${pic(c)}<p>${t}</p></div>` : `<p class="note">${t}</p>`;
 const gaFields = (p,ash,moist) => `<div class="ga">${inp(`${p}.p`,'조단백',{unit:'%'})}${inp(`${p}.f`,'조지방',{unit:'%'})}${inp(`${p}.fi`,'조섬유',{unit:'%'})}${inp(`${p}.ash`,'조회분',{unit:'%',ph:ash})}${inp(`${p}.moist`,'수분',{unit:'%',ph:moist})}${inp(`${p}.ph`,'인',{unit:'%',ph:'선택'})}</div>`;
 const nutDet = (p,x) => det(`d-nut-${x.id}`,has(x.p)?'성분 보기':'성분도 넣기',`<p class="sub">${x.source?'목록에 있는 성분이에요. 포장지와 다르면 고쳐 주세요.':'포장지의 등록 성분을 넣으면 급여표에서 단백질, 지방, 탄수화물 비율을 볼 수 있어요.'}</p>${gaFields(p,'','')}`);
 
@@ -586,8 +596,8 @@ function planCalc(){
   const treats = S.treats.map((t,i)=>({t,i,name:t.name||(S.treats.length>1?`간식 ${i+1}`:'간식'),c:treatCalc(t)}));
   const treatK = treats.reduce((s,x)=>s+x.c.daily,0), mainK = Math.max(0,T-treatK);
   const src = [
-    ...S.foods.map((f,i)=>({kind:'사료',it:f,name:foodName(f,i),perG:foodPerG(f),raw:f.share,path:`foods.${i}.share`})),
-    ...S.recipes.map((r,i)=>({kind:'화식',it:r,name:recipeName(r,i),perG:recipeCalc(r).perG,raw:r.share,path:`recipes.${i}.share`}))
+    ...S.foods.map((f,i)=>({kind:'사료',hue:hue('foods',i),it:f,name:foodName(f,i),perG:foodPerG(f),raw:f.share,path:`foods.${i}.share`})),
+    ...S.recipes.map((r,i)=>({kind:'화식',hue:hue('recipes',i),it:r,name:recipeName(r,i),perG:recipeCalc(r).perG,raw:r.share,path:`recipes.${i}.share`}))
   ].filter(s=>s.perG>0);
   const pp = pcts(src.map(s=>s.raw));
   src.forEach((s,i)=>{ s.pct = pp[i]; s.kcal = mainK*s.pct/100; s.g = s.kcal/s.perG; });
@@ -735,32 +745,34 @@ function rangeBar(r){
 const FIG = window.PET_FIGS;
 const shape = (d,c) => `<path fill="var(--${c})" d="${d}"/>`;
 const strokes = (d,w,c,o=1) => d ? `<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>` : '';
-const figSvg = (w,h,body) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
+const figSvg = (sp,w,h,body) => `<svg class="f-${sp}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${body}</svg>`;
 function heroFig(sp){
   if(!FIG) return ''; const g = FIG.hero[sp];
-  return figSvg(...g.box,shape(g.f,'fig2')+shape(g.b,'fig')+shape(g.l,'fig3')+(g.p?shape(g.p,'fig4'):''));
+  return figSvg(sp,...g.box,shape(g.f,'fig2')+shape(g.b,'fig')+shape(g.l,'fig3')+(g.p?shape(g.p,'fig4'):''));
 }
 function sideFig(sp,n,mark){
   if(!FIG) return ''; const g = FIG.side[sp], i = n-1, [x,y] = g.e[i], dog = sp==='dog';
   const ear = dog ? '' : `M${x-54} ${y-72}L${x-4} ${y-127}L${x-5} ${y-46}L${x-46} ${y-52}Z`;
   const face = dog ? strokes('M-141 4C-134 43-105 85-84 86C-60 87-59 27-66-21',12,'fig3')+shape('M71 17C80 18 92 21 99 28C105 33 104 40 98 46C88 46 76 36 71 17Z','fig3') : '';
-  return figSvg(...g.box,`${shape(g.f[i]+ear,'fig2')}${shape(g.b[i],'fig')}${strokes(g.l[i],11,'fig3')}${strokes(g.r[i],12,'paper',i?.6:.9)}<g transform="translate(${x} ${y})">${face}<circle r="11" fill="var(--fig3)"/></g>${mark?strokes(g.m[i],26,'mark'):''}`);
+  return figSvg(sp,...g.box,`${shape(g.f[i]+ear,'fig2')}${shape(g.b[i],'fig')}${strokes(g.l[i],11,'fig3')}${strokes(g.r[i],12,'paper',i?.6:.9)}<g transform="translate(${x} ${y})">${face}<circle r="11" fill="var(--fig3)"/></g>${mark?strokes(g.m[i],26,'mark'):''}`);
 }
 function topFig(sp,n,mark){
   if(!FIG) return ''; const g = FIG.top[sp], i = n-1, dog = sp==='dog', rib = [.95,.7,.34][i];
   const face = dog ? strokes('M224 118C216 158 218 206 232 240M386 118C394 158 392 206 378 240',11,'fig3')+shape('M282 14C282 6 328 6 328 14C328 26 316 34 305 34C294 34 282 26 282 14Z','fig3') : '';
-  return figSvg(610,1530,`${shape(g.b[i],'fig')}${face}${rib?strokes(dog?'M305 415V960M184 470H426M184 540H426M201 610H409':'M305 420V990M186 475H424M187 545H423M207 615H403',17,'paper',rib):''}${mark?strokes(g.m[i],26,'mark'):''}`);
+  return figSvg(sp,610,1530,`${shape(g.b[i],'fig')}${face}${rib?strokes(dog?'M305 415V960M184 470H426M184 540H426M201 610H409':'M305 420V990M186 475H424M187 545H423M207 615H403',17,'paper',rib):''}${mark?strokes(g.m[i],26,'mark'):''}`);
 }
-function bowl(src,per){
+function bowl(src,per,txt){   // 사료는 동그란 알갱이, 화식은 네모난 조각으로 그려서 색을 몰라도 구분된다
   const sum = src.reduce((s,a)=>s+a.g,0)||1; let x = 92;
-  const parts = src.map((s,i)=>{ const w = 136*s.g/sum, r = `<rect x="${x}" y="12" width="${w}" height="64" fill="var(--s${i%4+1})"/>${i?`<rect x="${x-1}" y="12" width="2" height="64" fill="var(--deep)"/>`:''}`; x += w; return r; }).join('');
-  const dots = [[118,58],[132,46],[146,36],[163,31],[180,36],[196,46],[208,60],[126,68],[142,57],[158,48],[174,52],[190,62],[151,67],[171,66]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4"/>`).join('');
+  const at = [[115,64],[124,53],[135,43],[147,35],[160,31],[173,35],[185,43],[196,53],[205,64],[136,60],[148,50],[160,45],[172,50],[184,60],[160,60],[148,66],[172,66]], cube = ['#fff3d9','#8bc977','#f5bd4f'];
+  const parts = src.map((s,i)=>{ const a = x, b = x += 136*s.g/sum, bits = at.filter(p=>p[0]>a+4&&p[0]<b-4);
+    return `<g class="h-${s.hue}"><rect x="${a}" y="12" width="${b-a}" height="66" fill="var(--m)"/>${bits.map(([u,v],j)=>s.kind==='화식' ? `<rect x="${u-3.8}" y="${v-3.8}" width="7.600" height="7.600" rx="2.300" fill="${cube[j%3]}" transform="rotate(${j*41%80} ${u} ${v})"/>` : `<circle cx="${u}" cy="${v}" r="4.600" fill="#fff" opacity="${j%2?.38:.62}"/>`).join('')}</g>${i?`<rect x="${a-1.5}" y="12" width="3" height="66" fill="var(--head)"/>`:''}`; }).join('');
   const total = src.reduce((s,a)=>s+(+(a.g/per).toFixed(a.g/per<10?1:0)),0);
-  return `<svg class="bowl" viewBox="60 14 200 134" aria-hidden="true"><defs><clipPath id="mound"><path d="M96 74 C 104 44, 132 22, 160 22 C 190 22, 216 44, 224 74 Z"/></clipPath></defs>
-    ${src.length?`<g clip-path="url(#mound)">${parts}<g fill="#fff" opacity=".2">${dots}</g></g>`:''}
-    <path d="M82 68 H238 C 238 92, 222 112, 203 112 H117 C 98 112, 82 92, 82 68 Z" fill="#f3f7f5"/><path d="M200 112 C 220 111, 238 92, 238 68 H222 C 222 92, 212 108, 192 112 Z" fill="#cfded8"/><path d="M82 68 H238 V73 H82.500 Z" fill="#fff"/>
-    <rect x="74" y="114" width="172" height="7" rx="3.500" fill="#9fc7bc"/><path d="M92 121 H228 L240 142 C 241 145, 239 147, 236 147 H84 C 81 147, 79 145, 80 142 Z" fill="#6fa598"/><rect x="124" y="125.500" width="72" height="17" rx="4" fill="#062a24"/>
-    <text x="160" y="138.500" text-anchor="middle" font-size="13" font-weight="600" fill="#d8fff3" style="font-family:var(--body)">${src.length?`${fmt(total,1)} g`:'0 g'}</text></svg>`;
+  return `<svg class="bowl" viewBox="60 14 200 136" aria-hidden="true"><defs><clipPath id="mound"><path d="M98 76C98 44 126 21 160 21S222 44 222 76Z"/></clipPath></defs>
+    ${src.length?`<g clip-path="url(#mound)">${parts}</g>`:''}
+    <path d="M80 72H240C240 96 224 114 204 114H116C96 114 80 96 80 72Z" fill="var(--cup)"/><path d="M196 114H204C224 114 240 96 240 72H226C226 94 214 110 196 114Z" fill="var(--cup2)"/><rect x="75" y="67" width="170" height="11" rx="5.500" fill="var(--cup)"/><path d="M80 77.500H240" stroke="var(--cup2)" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(144 80)">${pic('paw').replace('class="pi "','class="pi" width="32" height="32"')}</g>
+    <rect x="72" y="115" width="176" height="9" rx="4.500" fill="var(--plate)"/><path d="M88 124H232L241 142C242.500 146 240 149 236 149H84C80 149 77.500 146 79 142Z" fill="var(--stand)"/><rect x="121" y="128" width="78" height="17" rx="6" fill="#fff"/>
+    <text x="160" y="141.500" text-anchor="middle" font-size="14" font-weight="600" fill="#213b35" style="font-family:var(--body)">${txt||`${fmt(total,1)} g`}</text></svg>`;
 }
 
 /* ---------- 값이 바뀔 때마다 다시 쓰는 부분 ---------- */
@@ -768,10 +780,10 @@ const nutCheck = (n,perG) => n && Math.abs(n.k/perG-1)>.35 ? note(`성분으로 
 const OUT = {
   ans(){
     const pl = planCalc();
-    if(!pl) return `<span class="a1">${num(S.pet.weight)?'체형을 골라 주세요':'체중을 넣어 주세요'}</span><span class="a2">한 끼에 몇 g인지 여기에 나와요</span>`;
-    if(!pl.src.length) return `<span class="a1">하루 <b>${fmt(pl.T)}</b> kcal</span><span class="a2">먹는 것을 넣으면 g으로 바꿔 드려요</span>`;
+    if(!pl) return `<span class="a1">${num(S.pet.weight)?`${pic('tape')}체형을 골라 주세요`:`${pic('scale')}체중을 넣어 주세요`}</span><span class="a2">한 끼에 몇 g인지 여기에 나와요</span>`;
+    if(!pl.src.length) return `<span class="a1">${pic('bowl')}<span>하루 <b>${fmt(pl.T)}</b> kcal</span></span><span class="a2">먹는 것을 넣으면 g으로 바꿔 드려요</span>`;
     const solo = k => pl.src.filter(s=>s.kind===k).length===1, short = s => solo(s.kind) ? s.kind : s.name.length>9 ? s.name.slice(0,8)+'…' : s.name;
-    return `<span class="a1">한 끼 ${pl.src.map(s=>`${esc(short(s))} <b>${fg(s.g/pl.meals)}</b>g`).join(' + ')}</span><span class="a2">하루 ${pl.meals}번, 모두 ${fmt(pl.T)} kcal${pl.treatK?` (간식 ${fmt(pl.treatK)} 포함)`:''}</span>`;
+    return `<span class="a1">한 끼 ${pl.src.map((s,i)=>`<span>${i?'+ ':''}${pic(KIND[s.kind])}<span>${esc(short(s))} <b>${fg(s.g/pl.meals)}</b>g</span></span>`).join(' ')}</span><span class="a2">하루 ${pl.meals}번, 모두 ${fmt(pl.T)} kcal${pl.treatK?` (간식 ${fmt(pl.treatK)} 포함)`:''}</span>`;
   },
   bcsd(){
     const n = +S.pet.bcs, sp = S.pet.species;
@@ -834,11 +846,11 @@ const OUT = {
   },
   hero(){
     const pl = planCalc();
-    if(!pl) return `${bowl([],1)}<p>체중과 체형을 먼저 넣어 주세요.</p><button type="button" class="btn" data-act="tab:pet">체중과 체형 넣기</button>`;
-    if(!pl.src.length) return `${bowl([],1)}<p>하루 ${fmt(pl.T)} kcal예요. 사료나 화식을 넣으면 한 끼 양이 g으로 나와요.</p><button type="button" class="btn" data-act="tab:eat">먹는 것 넣기</button>`;
-    const tr = pl.treats.filter(x=>x.c.daily>0).map(x=>`${esc(x.name)} ${amtText(x.t)}`);
-    return `<div class="hg">${bowl(pl.src,pl.meals)}<div>${pl.src.map((s,i)=>`<div class="hr"><i style="background:var(--s${i%4+1})"></i><span class="n">${esc(s.name)}<small>하루 ${fg(s.g)}g, ${fmt(s.kcal)} kcal</small></span><b>${fg(s.g/pl.meals)}<small>g</small></b></div>`).join('')}</div></div>
-      <p>하루 ${pl.meals}번, 주방저울로 재서 주세요. ${tr.length?`간식은 하루에 ${tr.join(', ')}까지예요. `:''}모두 더해 ${fmt(pl.T)}\u00a0kcal예요.</p>`;
+    if(!pl) return `${bowl([],1)}<p>체중과 체형을 먼저 넣어 주세요.</p><button type="button" class="btn" data-act="tab:pet">${pic('scale')}체중과 체형 넣기</button>`;
+    if(!pl.src.length) return `${bowl([],1)}<p>하루 ${fmt(pl.T)} kcal예요. 사료나 화식을 넣으면 한 끼 양이 g으로 나와요.</p><button type="button" class="btn" data-act="tab:eat">${pic('bag')}먹는 것 넣기</button>`;
+    const line = (cls,k,name,sub,when,n,u) => `<div class="hr ${cls}">${tile(k)}<span class="n">${esc(name)}<small>${sub}</small></span><span class="g">${when} <b>${n}<small>${u}</small></b></span></div>`;
+    return `<div class="hg">${bowl(pl.src,pl.meals)}<div class="give">${pl.src.map(s=>line('h-'+s.hue,KIND[s.kind],s.name,`하루 ${fg(s.g)}g, ${fmt(s.kcal)} kcal`,'한 끼',fg(s.g/pl.meals),'g')).join('')}${pl.treats.filter(x=>x.c.daily>0).map(x=>line('t h-pink','treat',x.name,`${fmt(x.c.daily,1)} kcal`,'하루',fmt(num(x.t.amt),1),`${x.t.amtUnit==='ea'?'개':'g'}까지`)).join('')}</div></div>
+      <p class="fact"><span>${pic('clock')}하루 ${pl.meals}번</span> <span>${pic('scale')}주방저울로 재기</span> <span>${pic('calc')}모두 ${fmt(pl.T)}\u00a0kcal</span></p>`;
   },
   tk(i){ const t = S.treats[i], c = treatCalc(t); return !c.known||c.missing ? `<button type="button" class="txt" data-act="edit:${t.id}">칼로리 넣기</button>` : `하루 ${amtText(t)}, ${fmt(c.daily,1)} kcal`; },
   lim(){
@@ -852,11 +864,11 @@ const OUT = {
     const b = balance(pl), q = S.pet.cond, miss = b.miss.slice(0,3), ask = miss.map(x=>`<button type="button" class="btn noprint" data-act="nut:${x.id}">${esc(x.name)} 성분 넣기</button>`).join('');
     if(!b.K) return `<p>포장지의 등록 성분을 넣으면 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 알려 드려요.</p>${ask}`;
     const pc = pct100([...b.s,b.T-b.K]), a = b.K/b.T>=.8 ? assess(pl,b) : null, day = v => fmt(v,v<9.95?1:0);
-    const fig = `<div class="nb">${donut(b,pc)}<div class="nl">${[b.p,b.f,b.c].map((v,i)=>`<div><i style="background:var(--n${i+1})"></i><span>${NN[i]}${b.miss.length?'':`<small>하루 ${day(v)}g</small>`}</span><b>${pc[i]}%</b></div>`).join('')}${pc[3]?`<div><i style="background:var(--n0)"></i><span>성분 모름</span><b>${pc[3]}%</b></div>`:''}</div></div>`;
+    const fig = `<div class="nb">${donut(b,pc)}<div class="nl">${[b.p,b.f,b.c].map((v,i)=>`<div><i style="background:var(--n${i+1})">${pic(NPIC[NN[i]])}</i><span>${NN[i]}${b.miss.length?'':`<small>하루 ${day(v)}g</small>`}</span><b>${pc[i]}%</b></div>`).join('')}${pc[3]?`<div><i style="background:var(--n0)"></i><span>성분 모름</span><b>${pc[3]}%</b></div>`:''}</div></div>`;
     if(!a) return `${fig}<p>${esc(miss[0].name)}의 성분을 넣으면 알맞은지 알려 드려요.</p>${ask}`;
     const pill = r => `<span class="pill ${r.t}">${r.t==='good'?MK.good:r.up?MK.up:r.down?MK.down:''}${r.l}</span>`;
     return `<div style="display:grid;gap:6px"><p class="goal">${a.head}</p><p>${a.sub}</p></div>${q && q!=='panc' && pl.pc.mode!=='maintain' ? ckdNote() : ''}${a.rx?`<button type="button" class="btn noprint" data-act="rxlist">${a.rx} 찾아보기</button>`:''}${fig}
-      <div class="nrs">${a.rows.map(r=>`<div class="nr"><div class="hh"><h3>${r.name}</h3>${pill(r)}</div>${rangeBar(r)}<p class="sub">${r.txt}</p></div>`).join('')}</div>
+      <div class="nrs">${a.rows.map(r=>`<div class="nr"><div class="hh"><h3>${pic(NPIC[r.name])}${r.name}</h3>${pill(r)}</div>${rangeBar(r)}<p class="sub">${r.txt}</p></div>`).join('')}</div>
       <p class="hint">막대에서 색칠한 구간이 기준, 세로선이 지금이에요.${b.est?' 비어 있는 성분은 건식 사료의 보통값으로 계산했어요.':''}</p>
       ${miss.length?note(`${esc(miss[0].name)}${miss.length>1?' 등':''}의 성분을 몰라서 나머지와 비슷하다고 보고 계산했어요. <button type="button" class="txt noprint" data-act="nut:${miss[0].id}">성분 넣기</button>`):''}
       ${q && q!=='panc' && S.recipes.length ? note('화식으로 인을 낮추면서 다른 영양소까지 맞추기는 어려워요. 신장 환자용 레시피를 수의사에게 받으세요.','warn') : ''}
@@ -885,94 +897,94 @@ const OUT = {
 };
 
 /* ---------- 화면 ---------- */
-const TABS = [['pet','아이'],['eat','먹는 것'],['plan','급여표'],['log','체중 기록']];
-const eg = () => S.example ? `<div class="eg noprint"><span>콩이는 예시예요.</span><button type="button" class="txt" data-act="mine">우리 아이로 시작</button></div>` : '';
+const TABS = [['pet','아이','sky'],['eat','먹는 것','butter','bowl'],['plan','급여표','mint','sheet'],['log','체중 기록','lav','graph']];   // 이름, 색, 아이콘(아이 탭은 강아지나 고양이 얼굴)
+const eg = () => S.example ? `<div class="eg noprint">${pic('dog')}<span>콩이는 예시예요.</span><button type="button" class="txt" data-act="mine">우리 아이로 시작</button></div>` : '';
 function card(kind,id,open,nm,sub,right,body){
-  return `<div class="item ${open?'on':''}" id="it-${id}"><button type="button" class="ih" data-act="open:${id}" aria-expanded="${open}"><span class="nm" data-out="${nm}"></span><span class="sb" data-out="${sub}"></span><span class="rt" data-out="${right}"></span>${I.chev}</button>${open?`<div class="ib">${body()}<div class="fin"><button type="button" class="del" data-act="del:${kind}:${id}">삭제</button><button type="button" class="btn pri" data-act="open:${id}">완료</button></div></div>`:''}</div>`;
+  return `<div class="item h-${hue(kind,S[kind].findIndex(x=>x.id===id))} ${open?'on':''}" id="it-${id}"><button type="button" class="ih" data-act="open:${id}" aria-expanded="${open}">${tile(KIND[kind])}<span class="nm" data-out="${nm}"></span><span class="sb" data-out="${sub}"></span><span class="rt" data-out="${right}"></span>${I.chev}</button>${open?`<div class="ib">${body()}<div class="fin"><button type="button" class="del" data-act="del:${kind}:${id}">삭제</button><button type="button" class="btn pri" data-act="open:${id}">완료</button></div></div>`:''}</div>`;
 }
 const VIEW = {
   start(){
-    return `<section class="start"><h2>한 끼에 몇 g을 줘야 할까요?</h2><p>체중과 체형, 먹는 것을 넣으면 사료와 화식, 간식 양을 g으로 알려 드려요.</p>
-      <div class="who"><button type="button" class="d" data-act="species:dog">${heroFig('dog')}강아지</button><button type="button" class="c" data-act="species:cat">${heroFig('cat')}고양이</button></div>
+    return `<section class="start">${bowl([{kind:'사료',hue:'butter',g:1},{kind:'화식',hue:'coral',g:1}],1,'? g')}<h2>한 끼에 몇 g을 줘야 할까요?</h2><p>체중과 체형, 먹는 것을 넣으면 사료와 화식, 간식 양을 g으로 알려 드려요.</p>
+      <div class="who"><button type="button" class="h-mint" data-act="species:dog">${heroFig('dog')}강아지</button><button type="button" class="h-coral" data-act="species:cat">${heroFig('cat')}고양이</button></div>
       <button type="button" class="txt" data-act="sample">예시로 먼저 보기</button></section>`;
   },
   pet(){
     const sp = S.pet.species;
-    return `${eg()}<section><h2>기본 정보</h2>
-      ${seg('pet.species','종류',[['dog','강아지'],['cat','고양이']],{hide:1})}
+    return `${eg()}<section><h2>${pic(sp)}기본 정보</h2>
+      ${seg('pet.species','종류',[['dog','강아지',pic('dog')],['cat','고양이',pic('cat')]],{hide:1})}
       <div class="two">${inp('pet.name','이름',{text:1,ph:'예: 콩이'})}${inp('pet.weight','지금 체중',{unit:'kg',ph:sp==='cat'?'예: 5.4':'예: 8.2'})}</div>
       ${seg('pet.neutered','중성화',[['y','했어요'],['n','안 했어요']])}
-      ${seg('pet.activity','활동량',[['low','적어요'],['normal','보통'],['high','많아요']],{hint:'산책이나 놀이가 거의 없거나 나이가 많으면 "적어요"를 고르세요.'})}
-      ${seg('pet.cond','진단받은 병이 있나요?',[['','없어요'],['panc','췌장염'],['ckd','신부전'],['both','둘 다 있어요']],{cls:'q4'})}
+      ${seg('pet.activity','활동량',[['low','적어요',pic('rest')],['normal','보통',pic('walk')],['high','많아요',pic('run')]],{cls:'up',hint:'산책이나 놀이가 거의 없거나 나이가 많으면 "적어요"를 고르세요.'})}
+      ${seg('pet.cond','진단받은 병이 있나요?',[['','없어요',pic('heart')],['panc','췌장염',pic('panc')],['ckd','신부전',pic('kidney')],['both','둘 다 있어요',pic('both')]],{cls:'q4'})}
       ${S.pet.cond==='ckd'?seg('pet.ckd','신장병 단계',[['early','초기'],['late','그다음 단계']],{hint:'IRIS 1단계나 2단계 초기면 "초기"를, 2단계 말기부터는 "그다음 단계"를 고르세요. 모르면 "그다음 단계"로 두세요.'}):''}
       ${S.pet.cond?note(`${{panc:sp==='dog'?'급여표에서 지방을 저지방 처방식과 비교해 드려요.':'급여표에서 지방을 소화기 처방식과 비교해 드려요.',ckd:'급여표에서 단백질과 인을 신장 처방식과 비교해 드려요.',both:'병원 기준에 따라 저지방 사료를 먼저 권해요. 급여표에서 지방을 가장 먼저 보고, 인과 단백질은 그다음에 봐요.'}[S.pet.cond]} 밥을 안 먹거나 토하거나 배를 아파하면 급여표보다 병원이 먼저예요.`):''}
       ${det('d-weigh','체중 정확하게 재는 법','<ul><li>아이를 안고 체중계에 올라간 뒤 내 몸무게를 빼세요. 5kg보다 가벼우면 유아용 체중계나 주방저울이 더 정확해요.</li><li>같은 체중계로, 아침밥 먹기 전에 재세요.</li></ul>')}
-      <p class="note">12개월이 안 된 성장기, 임신이나 수유 중인 아이는 이 계산기로 다이어트하지 마세요.</p></section>
-    <section><h2>어떤 체형에 가장 가깝나요?</h2><p class="sub">양손으로 갈비뼈를 가볍게 쓸어 보고, 선 자세를 위와 옆에서 보세요.</p>
+      ${note('12개월이 안 된 성장기, 임신이나 수유 중인 아이는 이 계산기로 다이어트하지 마세요.','warn')}</section>
+    <section><h2>${pic('tape')}어떤 체형에 가장 가깝나요?</h2><p class="sub">양손으로 갈비뼈를 가볍게 쓸어 보고, 선 자세를 위와 옆에서 보세요.</p>
       <div class="strip" role="radiogroup" aria-label="체형 9단계"><span class="bd warn" style="grid-column:span 3">저체중</span><span class="bd good" style="grid-column:span 2">적정</span><span class="bd warn" style="grid-column:span 2">과체중</span><span class="bd bad" style="grid-column:span 2">비만</span>
         ${[1,2,3,4,5,6,7,8,9].map(n=>`<label><input type="radio" name="bcs" id="bcs-${n}" value="${n}" ${+S.pet.bcs===n?'checked':''} aria-label="${n}단계 ${band(n)[0]}"><span class="c">${topFig(sp,n)}${n}</span></label>`).join('')}</div>
       <div data-out="bcsd"></div>
       ${det('d-bcs','9단계 기준표 모두 보기',`<div class="tbl">${BCS[sp].map((d,i)=>`<button type="button" data-act="bcs:${i+1}" data-bcs="${i+1}" aria-pressed="${+S.pet.bcs===i+1}"><b>${i+1}</b>${sideFig(sp,i+1,true)}<span><span class="pill ${band(i+1)[1]}">${band(i+1)[0]}</span><br>${d.join(' ')}</span></button>`).join('')}</div>`)}</section>
-    <section><h2>목표</h2><div class="res" data-out="goal"></div>
+    <section><h2>${pic('flag')}목표</h2><div class="res" data-out="goal"></div>
       ${det('d-goal','목표 직접 정하기',`${seg('pet.goal','진행 방식',[['auto','자동'],['loss','감량'],['gentle','천천히 감량'],['maintain','유지']],{cls:'q4',hint:'자동은 체형이 6단계 이상이면 감량, 5단계 이하면 유지로 계산해요.'})}${inp('pet.target','목표 체중',{unit:'kg',ph:'비우면 자동',hint:'비워 두면 체형으로 계산한 이상 체중을 써요.'})}`)}</section>
-    <section class="last"><button type="button" class="btn pri" data-act="next:eat">다음: 먹는 것 넣기</button></section>`;
+    <section class="last"><button type="button" class="btn pri" data-act="next:eat">${pic('bowl')}다음: 먹는 것 넣기</button></section>`;
   },
   eat(){
-    const add = (k,l) => `<button type="button" class="btn" data-act="${k}">${I.plus}${l}</button>`;
-    return `${eg()}<section><h2>사료</h2>${S.foods.length?'':`<p class="sub">${CATALOG.length?'시판 사료 목록에서 찾거나, ':''}포장지에 적힌 칼로리를 넣어요.</p>`}${S.pet.cond && CATALOG.length?`<p class="sub">${COND[S.pet.cond]}에 맞춰 볼 처방식은 사료 목록 맨 위에 있어요.</p>`:''}
+    const add = (k,l,h) => `<button type="button" class="btn add h-${h}" data-act="${k}">${I.plus}${l}</button>`;
+    return `${eg()}<section><h2>${pic('bag')}사료</h2>${S.foods.length?'':`<p class="sub">${CATALOG.length?'시판 사료 목록에서 찾거나, ':''}포장지에 적힌 칼로리를 넣어요.</p>`}${S.pet.cond && CATALOG.length?`<p class="sub">${COND[S.pet.cond]}에 맞춰 볼 처방식은 사료 목록 맨 위에 있어요.</p>`:''}
       ${S.foods.map((f,i)=>card('foods',f.id,UI.open===f.id,`nmf:${i}`,`fsum:${i}`,`per:foods.${i}.share`,()=>{ const p = `foods.${i}`; return `${inp(`${p}.name`,'사료 이름',{text:1,ph:'제품 이름'})}
         ${seg(`${p}.mode`,'포장지에 칼로리가 적혀 있나요?',[['label','적혀 있어요'],['ga','없어요']])}
         ${f.mode==='label'?`<div class="two">${inp(`${p}.kcal`,'칼로리',{unit:'kcal',ph:'예: 3500'})}${seg(`${p}.unit`,'단위',[['kg','1kg당'],['100g','100g당']])}</div>${nutDet(p,f)}`:`<p class="sub">포장지의 등록 성분을 그대로 넣으면 칼로리를 추정해요.</p>${gaFields(p,'7~9','10~12')}`}
-        <div class="res" data-out="food:${i}"></div>`; })).join('')}${add('sheet:food','사료 추가')}</section>
-    <section><h2>화식</h2>${S.recipes.length?'':'<p class="sub">직접 만든 밥이에요. 재료와 무게를 넣으면 칼로리를 계산해요.</p>'}
+        <div class="res" data-out="food:${i}"></div>`; })).join('')}${add('sheet:food','사료 추가','butter')}</section>
+    <section><h2>${pic('pot')}화식</h2>${S.recipes.length?'':'<p class="sub">직접 만든 밥이에요. 재료와 무게를 넣으면 칼로리를 계산해요.</p>'}
       ${S.recipes.map((r,i)=>card('recipes',r.id,UI.open===r.id,`nmr:${i}`,`rsum:${i}`,`per:recipes.${i}.share`,()=>{ const p = `recipes.${i}`, ratio = r.mode==='ratio'; return `${inp(`${p}.name`,'화식 이름',{text:1,ph:'예: 닭가슴살 단호박'})}
         ${seg(`${p}.mode`,'어떻게 알고 있나요?',[['grams','재료마다 몇 g인지'],['ratio','섞은 비율만']],{hint:ratio?'재료마다 몇 %쯤 들어갔는지 넣어요. 대략적인 값이 나와요.':'재료마다 넣은 무게를 재서 넣어요. 가장 정확해요.'})}
         ${ratio||!r.rows.length?'':seg(`${p}.st`,'재료 무게는 언제 쟀나요?',[['raw','익히기 전'],['cooked','익힌 뒤']])}
-        <div>${r.rows.map((w,j)=>ingRow(r,i,w,j)).join('')}</div>${add(`sheet:ing:${i}`,'재료 고르기')}
+        <div>${r.rows.map((w,j)=>ingRow(r,i,w,j)).join('')}</div>${add(`sheet:ing:${i}`,'재료 고르기',hue('recipes',i))}
         ${r.rows.length?(ratio?inp(`${p}.total`,'전체 무게 (몰라도 돼요)',{unit:'g'}):inp(`${p}.cooked`,'다 만든 뒤 전체 무게',{unit:'g',ph:'냄비 무게는 빼고'})):''}
-        <div class="res" data-out="recipe:${i}"></div>`; })).join('')}${add('addrecipe','화식 추가')}
+        <div class="res" data-out="recipe:${i}"></div>`; })).join('')}${add('addrecipe','화식 추가','coral')}
       ${det('d-cook','화식 정확하게 재는 법',`<ul><li>재료는 익히기 전에 재는 것이 가장 정확해요. 익힌 뒤에 쟀다면 "익힌 뒤"를 고르세요.</li><li>익히면 물이 빠지거나 더해져서 무게가 달라져요. 칼로리는 그대로라서, 완성된 전체 무게를 재면 1g당 칼로리가 정확해져요.</li><li>기름과 달걀도 빠뜨리지 마세요. 기름 한 작은술이 약 40 kcal예요.</li><li>재료의 칼로리와 영양소는 농촌진흥청 국가표준식품성분표 값이고, 거기에 없는 재료는 미국, 호주, 일본 정부 자료를 썼어요. 오리, 말고기, 한우의 익힌 값은 추정이에요.</li><li>부위와 품종에 따라 10~20% 다를 수 있어요. 포장지에 적힌 값이 있으면 재료 고르기 아래의 "직접 넣기"를 쓰세요.</li></ul>`)}
       ${S.recipes.length?note('이 앱은 칼로리와 단백질, 지방, 탄수화물을 봐요. 화식만 먹인다면 칼슘, 타우린 같은 다른 영양소를 수의사와 확인하세요. 양파, 마늘, 파, 부추, 포도, 초콜릿, 자일리톨, 마카다미아는 넣지 마세요.'):''}</section>
-    <section><h2>간식</h2>${S.treats.length?'':'<p class="sub">칼로리가 안 적혀 있어도 성분으로 추정할 수 있어요.</p>'}
+    <section><h2>${pic('treat')}간식</h2>${S.treats.length?'':'<p class="sub">칼로리가 안 적혀 있어도 성분으로 추정할 수 있어요.</p>'}
       ${S.treats.map((t,i)=>card('treats',t.id,UI.open===t.id,`nmt:${i}`,`tsum:${i}`,`tper:${i}`,()=>{ const p = `treats.${i}`; return `${inp(`${p}.name`,'간식 이름',{text:1,ph:'제품 이름'})}
         ${seg(`${p}.basis`,'포장지에 칼로리가 어떻게 적혀 있나요?',[['100g','100g당'],['piece','1개당'],['kg','1kg당'],['ga','안 적혀 있어요']],{cls:'q4'})}
         ${t.basis==='ga'?`<p class="sub">포장지의 등록 성분을 그대로 넣어 주세요.</p>${gaFields(p,'','져키 15~30')}${inp(`${p}.pieceG`,'1개 무게',{unit:'g',ph:'저울로 재기'})}`:`<div class="two">${inp(`${p}.kcal`,'칼로리',{unit:'kcal'})}${inp(`${p}.pieceG`,'1개 무게',{unit:'g',ph:'저울로 재기'})}</div>${nutDet(p,t)}`}
         <div class="two"><div class="fld"><span class="lab">하루에 주는 양</span>${stp(`${p}.amt`,'하루에 주는 양')}</div>${seg(`${p}.amtUnit`,'단위',[['ea','개'],['g','g']])}</div>
-        <div class="res" data-out="treat:${i}"></div>`; })).join('')}${add('addtreat','간식 추가')}</section>
-    <section class="last"><button type="button" class="btn pri" data-act="next:plan">다음: 급여표 보기</button></section>`;
+        <div class="res" data-out="treat:${i}"></div>`; })).join('')}${add('addtreat','간식 추가','pink')}</section>
+    <section class="last"><button type="button" class="btn pri" data-act="next:plan">${pic('sheet')}다음: 급여표 보기</button></section>`;
   },
   plan(){
     const pl = planCalc(), n = pl?pl.src.length:0;
-    return `${eg()}<section class="hero"><h2>${esc(who())} 한 끼</h2>${pl?`<p class="po">${toDate(today()).getFullYear()}년 ${md(today())}, 체중 ${fmt(pl.pc.W,2)}kg${pl.pc.mode!=='maintain'&&pl.pc.W>pl.pc.target?`, 목표 ${fmt(pl.pc.target,1)}kg`:''}</p>`:''}<div data-out="hero" style="display:grid;gap:14px"></div></section>
-    ${n?`<section class="last noprint"><div class="btns"><button type="button" class="btn pri" data-act="share">${canShare?'급여표 보내기':'급여표 복사하기'}</button>${HOSTED||!window.claude?'<button type="button" class="btn" data-act="print">인쇄하기</button>':''}</div><p class="sub">${canShare?'카카오톡이나 문자로 가족에게 보낼 수 있어요.':'복사해서 카카오톡이나 문자에 붙여 넣으세요.'}</p></section>`:''}
-    ${n?`<section id="bal"><div class="hh"><h2>영양소 비율</h2>${S.pet.cond?`<span class="pill info">${COND[S.pet.cond]} 기준</span>`:''}</div><div class="bal" data-out="bal"></div></section>`:''}
-    ${pl?`<section class="noprint"><h2>간식</h2>${S.treats.map((t,i)=>`<div class="tr"><span class="n"><span data-out="nmt:${i}"></span><small data-out="tk:${i}"></small></span>${stp(`treats.${i}.amt`,'하루 간식 양')}</div>`).join('')}<div data-out="lim"></div>
-      ${S.treats.length?'<p class="sub noprint">간식을 늘리면 한 끼 양이 그만큼 줄어요.</p>':`<button type="button" class="btn noprint" data-act="gotreat">${I.plus}간식 추가</button>`}</section>
-    <section class="noprint"><h2>나눠 주기</h2>${seg('pet.meals','하루에 몇 번 주나요?',[[1,'1번'],[2,'2번'],[3,'3번'],[4,'4번']])}
-      ${n===2?`<div class="fld"><span class="lab">칼로리 비율</span><div class="sl"><div class="ends"><span data-out="sh:0"></span><span data-out="sh:1"></span></div><input type="range" id="share-0" data-share="0" min="0" max="100" step="5" value="${Math.round(pl.src[0].pct)}" aria-label="${esc(pl.src[0].name)} 비율"></div></div>`
-        :n>2?`<div class="fld"><span class="lab">칼로리 비율</span>${pl.src.map((s,i)=>`<div class="sl"><div class="ends"><span data-out="sh:${i}"></span></div><input type="range" id="share-${i}" data-share="${i}" min="0" max="100" step="5" value="${Math.round(s.pct)}" aria-label="${esc(s.name)} 비율"></div>`).join('')}</div>`:''}
+    return `<section class="hero">${eg()}<h2>${pic(S.pet.species)}${esc(who())} 한 끼</h2>${pl?`<p class="po">${toDate(today()).getFullYear()}년 ${md(today())}, 체중 ${fmt(pl.pc.W,2)}kg${pl.pc.mode!=='maintain'&&pl.pc.W>pl.pc.target?`, 목표 ${fmt(pl.pc.target,1)}kg`:''}</p>`:''}<div data-out="hero" style="display:grid;gap:12px"></div></section>
+    ${n?`<section class="last noprint"><div class="btns"><button type="button" class="btn pri" data-act="share">${pic('send')}${canShare?'급여표 보내기':'급여표 복사하기'}</button>${HOSTED||!window.claude?`<button type="button" class="btn" data-act="print">${pic('print')}인쇄하기</button>`:''}</div><p class="sub">${canShare?'카카오톡이나 문자로 가족에게 보낼 수 있어요.':'복사해서 카카오톡이나 문자에 붙여 넣으세요.'}</p></section>`:''}
+    ${n?`<section id="bal"><div class="hh"><h2>${pic('pie')}영양소 비율</h2>${S.pet.cond?`<span class="pill info">${COND[S.pet.cond]} 기준</span>`:''}</div><div class="bal" data-out="bal"></div></section>`:''}
+    ${pl?`<section class="noprint"><h2>${pic('treat')}간식</h2>${S.treats.map((t,i)=>`<div class="tr h-pink">${tile('treat')}<span class="n"><span data-out="nmt:${i}"></span><small data-out="tk:${i}"></small></span>${stp(`treats.${i}.amt`,'하루 간식 양')}</div>`).join('')}<div data-out="lim"></div>
+      ${S.treats.length?'<p class="sub noprint">간식을 늘리면 한 끼 양이 그만큼 줄어요.</p>':`<button type="button" class="btn add h-pink noprint" data-act="gotreat">${I.plus}간식 추가</button>`}</section>
+    <section class="noprint"><h2>${pic('clock')}나눠 주기</h2>${seg('pet.meals','하루에 몇 번 주나요?',[1,2,3,4].map(n=>[n,n+'번',`<span class="bw">${pic('bowl').repeat(n)}</span>`]),{cls:'up'})}
+      ${n===2?`<div class="fld"><span class="lab">칼로리 비율</span><div class="sl"><div class="ends"><span data-out="sh:0"></span><span data-out="sh:1"></span></div><input type="range" id="share-0" data-share="0" min="0" max="100" step="5" style="--a:var(--m-${pl.src[0].hue});--b:var(--m-${pl.src[1].hue})" value="${Math.round(pl.src[0].pct)}" aria-label="${esc(pl.src[0].name)} 비율"></div></div>`
+        :n>2?`<div class="fld"><span class="lab">칼로리 비율</span>${pl.src.map((s,i)=>`<div class="sl"><div class="ends"><span data-out="sh:${i}"></span></div><input type="range" id="share-${i}" data-share="${i}" min="0" max="100" step="5" style="--a:var(--m-${s.hue});--b:var(--line)" value="${Math.round(s.pct)}" aria-label="${esc(s.name)} 비율"></div>`).join('')}</div>`:''}
       ${det('d-adj','하루 칼로리 직접 조정하기',`<div class="stp" style="max-width:260px"><button type="button" data-act="adjstep:-5" aria-label="칼로리 5% 줄이기">−</button><output data-out="adj"></output><button type="button" data-act="adjstep:5" aria-label="칼로리 5% 늘리기">+</button></div><p class="sub">체중 기록 탭에서 빠지는 속도를 보고 조정하는 것이 좋아요.</p>`)}</section>
     <section class="noprint">${det('d-how','어떻게 계산했나요?',`<p>기초 에너지(RER)는 70 × 목표 체중(kg)<sup>0.75</sup>이에요. ${`지금은 ${fmt(pl.pc.rer)} × ${pl.pc.factor}${pl.pc.adj?` × ${fmt(1+pl.pc.adj/100,2)}`:''} = ${fmt(pl.T)} kcal`}예요.</p>
       <ul><li>감량: 강아지 1.0배, 고양이 0.8배. 천천히 감량: 강아지 1.2배, 고양이 1.0배</li><li>유지: 강아지는 중성화 1.6, 안 하면 1.8, 활동 적으면 1.4, 많으면 2.0배. 고양이는 1.2, 1.4, 1.0, 1.6배</li><li>이상 체중: 지금 체중 × 100 ÷ (100 + (체형 단계 − 5) × 10)</li><li>성분으로 추정: 100g당 3.5 × 조단백 + 8.5 × 조지방 + 3.5 × 탄수화물. 탄수화물은 100에서 조단백, 조지방, 조섬유, 조회분, 수분을 뺀 값</li></ul>`)}</section>`:''}`;
   },
   log(){
     const L = sorted(S).reverse();
-    return `${eg()}<section><h2>체중 기록하기</h2><div class="two">${inp('ui.logW','체중',{unit:'kg'})}${inp('ui.logD','잰 날짜',{date:1})}</div><button type="button" class="btn pri" data-act="record">기록하기</button><p class="sub">2주에 한 번, 같은 체중계로 아침밥 먹기 전에 재 주세요.</p>${IOS&&!HOME?note('아이폰 사파리는 일주일 넘게 열지 않은 사이트의 기록을 지울 수 있어요. 공유 버튼에서 "홈 화면에 추가"를 누르고, 그 아이콘으로 열어 주세요.','warn'):''}</section>
-    <section><h2>빠지는 속도</h2>${L.length>1?'<div class="cw"><svg id="chart" tabindex="0" role="img" aria-label="체중 변화 그래프. 아래 목록에 같은 값이 있어요."></svg><div class="tip" id="tip" hidden></div></div>':''}<div class="res" data-out="verdict"></div></section>
-    ${L.length?`<section><h2>기록</h2><div class="lg">${L.map(e=>`<div><span>${toDate(e.d).getFullYear()}년 ${md(e.d)}</span><b>${esc(e.w)}kg</b><button type="button" class="ico" data-act="dellog:${e.d}" aria-label="${md(e.d)} 기록 지우기">${I.x}</button></div>`).join('')}</div></section>`:''}`;
+    return `${eg()}<section><h2>${pic('scale')}체중 기록하기</h2><div class="two">${inp('ui.logW','체중',{unit:'kg'})}${inp('ui.logD','잰 날짜',{date:1})}</div><button type="button" class="btn pri" data-act="record">기록하기</button><p class="sub">2주에 한 번, 같은 체중계로 아침밥 먹기 전에 재 주세요.</p>${IOS&&!HOME?note('아이폰 사파리는 일주일 넘게 열지 않은 사이트의 기록을 지울 수 있어요. 공유 버튼에서 "홈 화면에 추가"를 누르고, 그 아이콘으로 열어 주세요.','warn'):''}</section>
+    <section><h2>${pic('graph')}빠지는 속도</h2>${L.length>1?'<div class="cw"><svg id="chart" tabindex="0" role="img" aria-label="체중 변화 그래프. 아래 목록에 같은 값이 있어요."></svg><div class="tip" id="tip" hidden></div></div>':''}<div class="res" data-out="verdict"></div></section>
+    ${L.length?`<section><h2>${pic('cal')}기록</h2><div class="lg">${L.map(e=>`<div><span>${toDate(e.d).getFullYear()}년 ${md(e.d)}</span><b>${esc(e.w)}kg</b><button type="button" class="ico" data-act="dellog:${e.d}" aria-label="${md(e.d)} 기록 지우기">${I.x}</button></div>`).join('')}</div></section>`:''}`;
   }
 };
 function ingRow(rc,i,r,j){
   const a = INGMAP[r.ing], p = `recipes.${i}.rows.${j}`, cus = r.ing==='custom', nm = cus ? (r.cname||'직접 넣은 재료') : a[1];
   const unit = a && a[5] ? `<select id="${fid(p+'.unit')}" data-p="${p}.unit" aria-label="${esc(nm)} 단위"><option value="g" ${r.unit==='g'?'selected':''}>g</option><option value="ea" ${r.unit==='ea'?'selected':''}>${a[5]}</option></select>` : '';
-  return `<div class="ing"><div class="in"><b>${cus?'직접 넣은 재료':esc(nm)}</b> <small data-out="rowk:${i}:${j}"></small></div><button type="button" class="ico" data-act="delrow:${i}:${j}" aria-label="${esc(nm)} 빼기">${I.x}</button>
+  return `<div class="ing">${ipic(r.ing)}<div class="in"><b>${cus?'직접 넣은 재료':esc(nm)}</b> <small data-out="rowk:${i}:${j}"></small></div><button type="button" class="ico" data-act="delrow:${i}:${j}" aria-label="${esc(nm)} 빼기">${I.x}</button>
     ${cus?`<div class="cus">${inp(`${p}.cname`,'재료 이름',{text:1})}${inp(`${p}.ckcal`,'100g 칼로리',{unit:'kcal'})}</div><div class="cus c3">${inp(`${p}.cp`,'단백질',{unit:'g'})}${inp(`${p}.cf`,'지방',{unit:'g'})}${inp(`${p}.cc`,'탄수화물',{unit:'g'})}<p class="hint">100g에 든 양이에요. 몰라도 괜찮아요.</p></div>`:''}
     <div class="il">${!cus && a[3]!==a[4] ? seg(`${p}.st`,`${esc(nm)} 상태`,[['raw',a[7]||'생'],['cooked',a[8]||'익힘']],{hide:1,cls:'mini'}) : ''}${rc.mode==='ratio'?inp(`${p}.pct`,`${esc(nm)} 비율`,{unit:'%',hide:1,cls:'amt',ph:'비율'}):inp(`${p}.amt`,`${esc(nm)} 무게`,{unit:unit?'':'g',after:unit,hide:1,cls:'amt',ph:'무게'})}<span class="rk" data-out="rowt:${i}:${j}"></span></div></div>`;
 }
 
 /* ---------- 아래에서 올라오는 창 ---------- */
 const sheet = $('#sheet');
-const shHead = t => `<div class="sh"><h2 id="sht">${t}</h2><button type="button" class="ico" data-act="close" aria-label="닫기">${I.x}</button></div>`;
+const shHead = (t,k) => `<div class="sh"><h2 id="sht">${pic(k)}${t}</h2><button type="button" class="ico" data-act="close" aria-label="닫기">${I.x}</button></div>`;
 function brands(){ const n = {}; CATALOG.forEach(c=>{ if(c.species===S.pet.species) n[c.brand] = (n[c.brand]||0)+1; }); return Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko')); }
 const words = () => UI.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
 // 병이 있으면 맞는 처방식을 먼저 보여 준다. 췌장염은 지방이 적은 순서, 신부전은 인이 적은 순서
@@ -985,29 +997,29 @@ function foodHits(){
   const rank = Object.fromEntries(brands().map((b,i)=>[b[0],i])), w = words(), a = CATALOG.filter(c=>c.species===S.pet.species && (!UI.brand||c.brand===UI.brand) && w.every(x=>`${c.brand} ${c.name} ${c.life||''} ${c.form||''} ${c.purpose||''}`.toLowerCase().replace(/\s+/g,' ').includes(x)))
     .sort((a,b)=>rx(a)-rx(b)||(rx(a)<9 && by(a)-by(b))||rank[a.brand]-rank[b.brand]||a.name.localeCompare(b.name,'ko'));
   if(!a.length) return `<p class="sub" style="padding:18px 0">목록에 없어요. 아래 버튼을 눌러 포장지에 적힌 칼로리를 직접 넣어 주세요.</p>`;
-  const item = c => `<button type="button" class="cr" data-act="pick:${esc(c.id)}"><span class="n">${esc(c.name)}<small>${[c.brand,c.life,c.form==='건식'?'':c.form,RX[c.rx]||(c.purpose==='일반'?'':c.purpose)].filter(Boolean).map(esc).join(', ')}</small>${densText(c)}</span><span class="k">${fmt(+c.kcal_kg)}<small>kcal/kg</small></span></button>`;
+  const item = c => `<button type="button" class="cr" data-act="pick:${esc(c.id)}">${c.purpose==='처방식'?tile('bagrx','h-lav'):c.purpose==='체중조절'?tile('baglow','h-mint'):tile('bag','h-butter')}<span class="n">${esc(c.name)}<small>${[c.brand,c.life,c.form==='건식'?'':c.form,RX[c.rx]||(c.purpose==='일반'?'':c.purpose)].filter(Boolean).map(esc).join(', ')}</small>${densText(c)}</span><span class="k">${fmt(+c.kcal_kg)}<small>kcal/kg</small></span></button>`;
   const top = a.filter(c=>rx(c)<9), rest = a.slice(top.length);
   return top.length ? `<h3 class="lh">${COND[S.pet.cond]}에 맞춰 볼 처방식</h3>${top.map(item).join('')}${rest.length?`<h3 class="lh">그 밖의 사료</h3>${rest.map(item).join('')}`:''}` : rest.map(item).join('');
 }
 function ingChips(){
   const w = words(), has = new Set(S.recipes[UI.ri].rows.map(r=>r.ing));
   const g = GROUPS.map(g=>[g,ING.filter(a=>a[2]===g && w.every(x=>a[1].toLowerCase().includes(x)))]).filter(x=>x[1].length);
-  return g.length ? g.map(([g,l])=>`<div class="ig"><h3>${g}</h3><div>${l.map(a=>`<button type="button" class="chip" data-act="ing:${a[0]}" aria-pressed="${UI.pick.has(a[0])}" ${has.has(a[0])?'disabled':''}>${a[1]}<small>${has.has(a[0])?'넣음':a[3]}</small></button>`).join('')}</div></div>`).join('') : '<p class="sub" style="padding:18px 0">목록에 없는 재료예요. 아래에서 직접 넣어 주세요.</p>';
+  return g.length ? g.map(([g,l])=>`<div class="ig"><h3>${g}</h3><div>${l.map(a=>`<button type="button" class="pk1" data-act="ing:${a[0]}" aria-pressed="${UI.pick.has(a[0])}" ${has.has(a[0])?'disabled':''}>${ipic(a[0])}${pic('good','on')}<span>${a[1].replace(/·/g,'·<wbr>').replace(/\(.*/,'<span>$&</span>')}</span><small>${has.has(a[0])?'넣음':a[3]}</small></button>`).join('')}</div></div>`).join('') : '<p class="sub" style="padding:18px 0">목록에 없는 재료예요. 아래에서 직접 넣어 주세요.</p>';
 }
 const SHEET = {
   food(){
-    return `${shHead(UI.swap?'바꿀 사료 고르기':`${SPN[S.pet.species]} 사료 찾기`)}<div class="sq">${UI.swap?'<p class="sub">수의사와 정한 처방식을 고르세요. 먹던 사료 대신 들어가요.</p>':''}<span class="ctl"><input id="q" type="search" placeholder="브랜드나 제품 이름" aria-label="사료 검색" autocomplete="off" enterkeyhint="search"></span>
+    return `${shHead(UI.swap?'바꿀 사료 고르기':`${SPN[S.pet.species]} 사료 찾기`,'bag')}<div class="sq">${UI.swap?'<p class="sub">수의사와 정한 처방식을 고르세요. 먹던 사료 대신 들어가요.</p>':''}<span class="ctl">${pic('search')}<input id="q" type="search" placeholder="브랜드나 제품 이름" aria-label="사료 검색" autocomplete="off" enterkeyhint="search"></span>
       <div class="chips" role="group" aria-label="브랜드로 고르기">${brands().map(([b,n])=>`<button type="button" class="chip" data-act="brand" data-b="${esc(b)}" aria-pressed="false">${esc(b)}<small>${n}</small></button>`).join('')}</div></div>
       <div class="list" id="res">${foodHits()}</div><div class="ft"><button type="button" class="btn" data-act="addfood">목록에 없어요, 직접 넣기</button></div>`;
   },
   ing(){
-    return `${shHead('재료 고르기')}<div class="sq"><span class="ctl"><input id="q" type="search" placeholder="재료 이름" aria-label="재료 검색" autocomplete="off" enterkeyhint="search"></span><p class="sub">들어간 재료를 모두 누르세요. 숫자는 익히기 전 100g의 칼로리예요.</p></div>
+    return `${shHead('재료 고르기','carrot')}<div class="sq"><span class="ctl">${pic('search')}<input id="q" type="search" placeholder="재료 이름" aria-label="재료 검색" autocomplete="off" enterkeyhint="search"></span><p class="sub">들어간 재료를 모두 누르세요. 숫자는 익히기 전 100g의 칼로리예요.</p></div>
       <div class="list" id="res">${ingChips()}</div><div class="ft"><button type="button" class="btn pri" id="ingok" data-act="putings" disabled>재료를 골라 주세요</button><button type="button" class="txt" data-act="addcustom">목록에 없는 재료, 직접 넣기</button></div>`;
   },
   pets(){
-    return `${shHead('아이 바꾸기')}<div class="list">${DB.list.filter(p=>p.pet.species).map(p=>`<div class="pr"><button type="button" class="pk" data-act="usepet:${p.id}" aria-pressed="${p===S}">${sideFig(p.pet.species,+p.pet.bcs||5)}<span><b>${esc(who(p))}</b><small>${SPN[p.pet.species]}${num(p.pet.weight)?`, ${esc(p.pet.weight)}kg`:''}</small></span>${p===S?svg(2.6,'M5 12.5l4.500 4.500L19 7.500','width="24" height="24" style="color:var(--accent)"'):''}</button><button type="button" class="ico" data-act="delpet:${p.id}" aria-label="${esc(who(p))} 지우기">${I.x}</button></div>`).join('')}</div><div class="ft"><button type="button" class="btn" data-act="newpet">${I.plus}아이 추가</button></div>`;
+    return `${shHead('아이 바꾸기','paw')}<div class="list">${DB.list.filter(p=>p.pet.species).map(p=>`<div class="pr"><button type="button" class="pk" data-act="usepet:${p.id}" aria-pressed="${p===S}"><span class="fg ${p.pet.species==='cat'?'h-coral':'h-mint'}">${sideFig(p.pet.species,+p.pet.bcs||5)}</span><span><b>${esc(who(p))}</b><small>${SPN[p.pet.species]}${num(p.pet.weight)?`, ${esc(p.pet.weight)}kg`:''}</small></span>${p===S?pic('good'):''}</button><button type="button" class="ico" data-act="delpet:${p.id}" aria-label="${esc(who(p))} 지우기">${I.x}</button></div>`).join('')}</div><div class="ft"><button type="button" class="btn add h-mint" data-act="newpet">${I.plus}아이 추가</button></div>`;
   },
-  text(){ return `${shHead('급여표')}<div class="sq"><p class="sub">아래 글을 길게 눌러 복사하세요.</p><textarea class="paste" readonly aria-label="급여표 글">${esc(planText())}</textarea></div>`; }
+  text(){ return `${shHead('급여표','sheet')}<div class="sq"><p class="sub">아래 글을 길게 눌러 복사하세요.</p><textarea class="paste" readonly aria-label="급여표 글">${esc(planText())}</textarea></div>`; }
 };
 function openSheet(k){
   UI.sheet = k; UI.q = ''; UI.brand = ''; UI.pick = new Set();
@@ -1066,8 +1078,8 @@ function chart(){
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);
   el.innerHTML = `${g}<text x="${l}" y="${H-8}">${short(L[0].d)}</text><text x="${W-r}" y="${H-8}" text-anchor="end">${short(last.d)}</text>
     ${goal?`<line x1="${l}" x2="${W-r}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--muted)" stroke-width="1.500" stroke-dasharray="6 4"/><text class="g" x="${l+4}" y="${Y(goal)-7}">목표 ${fmt(goal,1)}kg</text>`:''}
-    <line id="cx" y1="${t}" y2="${H-b}" stroke="var(--line2)" visibility="hidden"/><polyline points="${L.map(e=>`${X(e.t)},${Y(e.w)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    ${L.map(e=>`<circle cx="${X(e.t)}" cy="${Y(e.w)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`).join('')}<text class="v" x="${X(last.t)+10}" y="${Y(last.w)+5}">${fmt(last.w,2)}kg</text>`;
+    <line id="cx" y1="${t}" y2="${H-b}" stroke="var(--line2)" visibility="hidden"/><polyline points="${L.map(e=>`${X(e.t)},${Y(e.w)}`).join(' ')}" fill="none" stroke="var(--plot)" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>
+    ${L.map(e=>`<circle cx="${X(e.t)}" cy="${Y(e.w)}" r="5.500" fill="var(--plot)" stroke="var(--surface)" stroke-width="2"/>`).join('')}<text class="v" x="${X(last.t)+10}" y="${Y(last.w)+5}">${fmt(last.w,2)}kg</text>`;
   hit = {L,X,i:L.length-1,show(i){ this.i = Math.max(0,Math.min(L.length-1,i)); const e = L[this.i], x = X(e.t), tip = $('#tip'), cx = $('#cx'); cx.setAttribute('x1',x); cx.setAttribute('x2',x); cx.setAttribute('visibility','visible'); tip.hidden = false; tip.innerHTML = `<b>${fmt(e.w,2)}kg</b>${md(e.d)}`; tip.style.left = Math.max(44,Math.min(W-44,x))+'px'; },hide(){ $('#tip').hidden = true; $('#cx')?.setAttribute('visibility','hidden'); }};
 }
 document.addEventListener('pointermove',e=>{ if(!hit) return; const el = e.target.closest?.('#chart'); if(!el){ const t = $('#tip'); if(t && !t.hidden && document.activeElement!==$('#chart')) hit.hide(); return; }
@@ -1080,15 +1092,15 @@ function outputs(){
   document.querySelectorAll('[data-bcs]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bcs===+S.pet.bcs));
   const n = $(`#bcs-${+S.pet.bcs||0}`); if(n) n.checked = true;
   const t = $('#f-pet-target'), c = petCalc(); if(t) t.placeholder = c ? `자동 ${fmt(c.ideal,1)}` : '비우면 자동';
-  const rs = document.querySelectorAll('[data-share]'); if(rs.length){ const s = planCalc()?.src||[]; rs.forEach(r=>{ const v = s[r.dataset.share]; if(v && r!==document.activeElement) r.value = Math.round(v.pct); }); }
-  const pb = $('#petb'); pb.hidden = !S.pet.species && DB.list.length<2; pb.innerHTML = `<span>${esc(S.pet.species?who():'아이 고르기')}</span>${I.chev}`;
+  const rs = document.querySelectorAll('[data-share]'); if(rs.length){ const s = planCalc()?.src||[]; rs.forEach(r=>{ const v = s[r.dataset.share]; if(v && r!==document.activeElement) r.value = Math.round(v.pct); r.style.setProperty('--v',r.value/100); }); }
+  const pb = $('#petb'); pb.hidden = !S.pet.species && DB.list.length<2; pb.innerHTML = `${pic(S.pet.species||'paw')}<span>${esc(S.pet.species?who():'아이 고르기')}</span>${I.chev}`;
   chart();
 }
 function keyOf(el){ if(!el || el===document.body) return ''; if(el.id) return '#'+CSS.escape(el.id); const d = el.dataset||{}; return d.set ? `[data-set="${d.set}"][data-v="${d.v}"]` : d.act ? `[data-act="${CSS.escape(d.act)}"]` : d.p ? `[data-p="${d.p}"]` : ''; }
 function render(top){
   const key = keyOf(document.activeElement), y = scrollY, view = S.pet.species ? UI.tab : 'start';
   document.body.classList.toggle('isstart',view==='start'); document.body.classList.toggle('isplan',view==='plan');
-  $('#nav').innerHTML = `<div class="col">${TABS.map(([k,l])=>`<button type="button" data-act="tab:${k}" ${UI.tab===k?'aria-current="page"':''}>${I[k]}${l}</button>`).join('')}</div>`;
+  $('#nav').innerHTML = `<div class="col">${TABS.map(([k,l,h,ic])=>`<button type="button" class="h-${h}" data-act="tab:${k}" ${UI.tab===k?'aria-current="page"':''}>${pic(ic||S.pet.species)}${l}</button>`).join('')}</div>`;
   hit = null; $('#main').innerHTML = VIEW[view](); outputs();
   if(top) scrollTo(0,0); else scrollTo(0,y);
   if(key){ const e = $(key); if(e && e!==document.activeElement) e.focus({preventScroll:true}); }
@@ -1236,7 +1248,7 @@ function start(d){
   }
   window.claude?.hot?.snapshot?.(()=>({...DB,tab:UI.tab}));
   if(HOSTED){ [['icon','icon-192.png'],['apple-touch-icon','apple-touch-icon.png'],...(IOS?[]:[['manifest','manifest.webmanifest']])].forEach(([rel,href])=>document.head.append(Object.assign(document.createElement('link'),{rel,href}))); }
-  foot(); render(); liveCatalog(); keepInUrl();
+  $('h1').insertAdjacentHTML('afterbegin',pic('bowl')); foot(); render(); liveCatalog(); keepInUrl();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
 </script>
