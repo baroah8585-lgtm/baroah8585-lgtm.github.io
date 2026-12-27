@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>반려동물 다이어트 급여 계산기</title>
-<meta name="claude:search" content="강아지와 고양이의 다이어트 급여량을 계산하는 한국어 웹 앱. 체중을 넣고 아홉 단계 체형 그림(BCS)에서 하나를 고른 뒤 사료, 화식, 간식을 넣으면 한 끼에 몇 g을 줄지 알려 준다. 민트, 버터, 살구, 분홍, 하늘, 라벤더의 파스텔 톤 아이콘과 저울에 올린 밥그릇 그림, 큰 숫자로 결과를 보여 주고 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 평가한다. 췌장염이나 신부전이 있으면 처방식 성분을 기준으로 본다. 급여표 보내기와 체중 기록 그래프가 있다. 펫 칼로리 계산기, 사료 급여량 계산기.">
+<meta name="claude:search" content="강아지와 고양이의 다이어트 급여량을 계산하는 한국어 웹 앱. 체중을 넣고 아홉 단계 체형 그림(BCS)에서 하나를 고른 뒤 사료, 화식, 간식을 넣으면 한 끼에 몇 g을 줄지 알려 준다. 민트, 버터, 살구, 분홍, 하늘, 라벤더의 파스텔 톤 아이콘과 저울에 올린 밥그릇 그림, 큰 숫자로 결과를 보여 주고 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 평가한다. 췌장염, 신부전, 만성 염증성 장질환이 있으면 처방식을 기준으로 본다. 급여표 보내기와 체중 기록 그래프가 있다. 펫 칼로리 계산기, 사료 급여량 계산기.">
 <meta name="description" content="체중과 체형, 먹는 것을 넣으면 강아지와 고양이에게 한 끼 몇 g을 줄지 알려 드려요. 사료, 화식, 간식 칼로리를 함께 계산합니다.">
 <meta property="og:title" content="반려동물 다이어트 급여 계산기">
 <meta property="og:description" content="한 끼에 몇 g을 줘야 할까요? 체중과 체형, 먹는 것을 넣으면 g으로 알려 드려요.">
@@ -117,6 +117,8 @@ footer{padding:16px 16px 28px;font-size:14px;color:var(--muted);display:grid;gap
 .bw{display:flex;justify-content:center} .seg .bw .pi{width:21px;height:21px;margin-inline:-2px}
 .q4 .seg{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:560px){.q4 .seg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.q2 .seg{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){.q2 br{display:none}}
 .stp{display:grid;grid-template-columns:46px minmax(44px,1fr) 46px;align-items:center;padding:3px;border:1.5px solid var(--line2);border-radius:18px;background:var(--surface)}
 .stp button{height:44px;border-radius:14px;font-size:24px;line-height:1;text-align:center;color:var(--key-ink);background:var(--key)}
 .stp input,.stp output{width:100%;height:44px;border:0;background:transparent;display:grid;place-items:center;text-align:center;font-size:19px;font-weight:600;padding:0 2px;border-radius:8px}
@@ -279,7 +281,7 @@ dialog::backdrop{background:rgb(20 58 49/.5)}
 .chip[aria-pressed="true"]{background:var(--soft);border-color:var(--edge);font-weight:600} .chip[aria-pressed="true"] small{color:inherit}
 .list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 12px}
 .cr{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);min-height:66px}
-.cr:first-child,.lh+.cr{border-top:0}
+.cr:first-child,.lh+.cr{border-top:0} .lh+.sub{padding-bottom:8px}
 .lh{font-size:15px;color:var(--muted);padding:14px 0 2px}
 .cr .n{line-height:1.35} .cr small{display:block;font-size:14px;color:var(--muted)} .cr .k{text-align:right;font-weight:600;line-height:1.3} .cr .k small{font-weight:400}
 .ig{padding:16px 0 0} .ig h3{font-size:15px;color:var(--muted);margin-bottom:8px} .ig div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(96px,28vw),1fr));gap:8px}
@@ -313,7 +315,7 @@ dialog::backdrop{background:rgb(20 58 49/.5)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   nav,.ans,.petb,.noprint,#toast,.eg,.stp,.meter,footer p+p{display:none!important}
-  body{background:#fff;padding:0;zoom:.78} header{padding:0!important} footer{padding-block:4px} main{gap:0;padding:0} .hero .bowl{--head:#fff;--cup:#e9f3ef;--cup2:#cfe0d9;max-width:180px} .bal{gap:12px} .nb{grid-template-columns:140px minmax(0,340px)} .nl div{padding:4px 0} .nrs{grid-template-columns:1fr 1fr;gap:12px 28px}
+  body{background:#fff;padding:0;zoom:.78} header{padding:0!important} footer{padding-block:4px} main{gap:0;padding:0} .hero .bowl{--head:#fff;--cup:#e9f3ef;--cup2:#cfe0d9;max-width:180px} .bal{gap:12px} .nb{grid-template-columns:140px minmax(0,340px)} .nl div{padding:4px 0} .nrs{grid-template-columns:1fr 1fr;gap:12px 28px} .r5{gap:9px 28px} .r5 .nr{padding-top:9px;gap:6px} .r5 .cnt{order:-1;grid-column:1/-1}
   section,header,.hero{background:#fff!important;color:#000!important;padding:10px 0;border-radius:0} header .col,footer{padding-inline:0} .give{padding-inline:0}
   .hr small,.sub,footer{color:#333!important} .hr{border-color:#999} .pi,.tile,.bowl,.nb,.nl i,.rb,.rb i,.rb u,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact} .po{display:block}
 }
@@ -440,7 +442,7 @@ const newRow = () => ({ing:'chb',st:'raw',amt:'',unit:'g',pct:'',cname:'',ckcal:
 const newRecipe = () => ({id:uid(),name:'',mode:'grams',st:'raw',rows:[],cooked:'',total:'',share:''});
 const newTreat = () => ({id:uid(),name:'',basis:'100g',kcal:'',pieceG:'',amt:'1',amtUnit:'ea',p:'',f:'',fi:'',ash:'',moist:'',ph:''});
 const newPet = () => ({id:uid(),example:false,
-  pet:{species:'',name:'',weight:'',bcs:'',neutered:'y',activity:'normal',goal:'auto',target:'',meals:2,adj:0,adjOn:'',cond:'',ckd:'late'},
+  pet:{species:'',name:'',weight:'',bcs:'',neutered:'y',activity:'normal',goal:'auto',target:'',meals:2,adj:0,adjOn:'',cond:'',ckd:'late',ibd:''},
   foods:[],recipes:[],treats:[],log:[]});
 const row = (ing,amt,unit='g') => ({...newRow(),ing,amt,unit});
 const samplePet = () => { const p = newPet(), d = n => addDays(today(),-n); return {...p,example:true,
@@ -464,7 +466,7 @@ function fixPet(x){
   const p = {id:id(x.id),example:x.example===true && !x.check,
     pet:{species:one(q.species,['dog','cat'],''),name:str(q.name,20),weight:str(q.weight,8),bcs:bcs>=1&&bcs<=9?bcs:'',
       neutered:one(q.neutered,['y','n'],'y'),activity:one(q.activity,['low','normal','high'],'normal'),
-      goal:one(q.goal,['auto','loss','gentle','maintain'],'auto'),target:str(q.target,8),meals:one(+q.meals,[1,2,3,4],2),adj:isFinite(adj)?Math.max(-50,Math.min(50,adj)):0,adjOn:str(q.adjOn,10),cond:one(q.cond,['panc','ckd','both'],''),ckd:one(q.ckd,['early','late'],'late')},
+      goal:one(q.goal,['auto','loss','gentle','maintain'],'auto'),target:str(q.target,8),meals:one(+q.meals,[1,2,3,4],2),adj:isFinite(adj)?Math.max(-50,Math.min(50,adj)):0,adjOn:str(q.adjOn,10),cond:one(q.cond,['panc','ckd','both'],''),ckd:one(q.ckd,['early','late'],'late'),ibd:one(q.ibd,['cie','ple'],'')},
     foods:arr(x.foods).map(f=>({id:id(f.id),name:str(f.name),mode:one(f.mode,['label','ga'],'label'),kcal:str(f.kcal,8),unit:one(f.unit,['kg','100g'],'kg'),unitSet:!!f.unitSet,...five(f),share:str(f.share,6),source:str(f.source,300),checked:str(f.checked,10),note:str(f.note,120)})).filter(f=>f.name||f.kcal||f.p||f.f),
     recipes:arr(x.recipes).map(r=>({id:id(r.id),name:str(r.name),mode:one(r.mode,['grams','ratio'],'grams'),st:one(r.st,['raw','cooked'],'raw'),cooked:str(r.cooked,8),total:str(r.total,8),share:str(r.share,6),
       rows:arr(r.rows).map(w=>({ing:INGMAP[w.ing]?w.ing:'custom',st:one(w.st,['raw','cooked'],'raw'),amt:str(w.amt,8),unit:one(w.unit,['g','ea'],'g'),pct:str(w.pct,6),cname:str(w.cname,30),ckcal:str(w.ckcal,6),cp:str(w.cp,6),cf:str(w.cf,6),cc:str(w.cc,6)}))})),
@@ -522,7 +524,7 @@ const I = {
 /* 파스텔 아이콘: 그림은 figures.js의 PET_ICONS, 색은 CSS의 .pi. 늘 글자와 함께 쓰므로 화면 읽기 프로그램에는 숨긴다. */
 const pic = (k,c='') => window.PET_ICONS?.[k] ? `<svg class="pi ${c}" viewBox="0 0 32 32" aria-hidden="true">${window.PET_ICONS[k]}</svg>` : '';
 const tile = (k,h='') => `<span class="tile ${h}">${pic(k)}</span>`;
-const KIND = {사료:'bag',화식:'pot',간식:'treat',foods:'bag',recipes:'pot',treats:'treat'}, NPIC = {단백질:'steak',지방:'drop',탄수화물:'rice',인:'phos'};
+const KIND = {사료:'bag',화식:'pot',간식:'treat',foods:'bag',recipes:'pot',treats:'treat'}, NPIC = {단백질:'steak',지방:'drop',탄수화물:'rice',인:'phos','먹는 가짓수':'bowl'};
 const HUE = {foods:['butter','lav','leaf'],recipes:['coral','sky','berry'],treats:['pink']}, hue = (k,i) => HUE[k][i%HUE[k].length];   // 같은 종류가 여러 개면 다른 색을 써서 그릇 그림과 짝을 맞춘다
 const IPIC = {chb:'breast',cht:'breast',chl:'leg',turkey:'breast',beef:'steak',hanu:'steak',beefg:'mince',horse:'lean',deer:'lean',roo:'lean',rabbit:'lean',chliv:'liver',bliv:'liver',heart:'organ',white:'fish',dryp:'dryfish',tuna:'can',swp:'sweet',pot:'potato',kabo:'pumpkin',blue:'berry',cott:'cheese',soil:'caps'}, ipic = id => pic(IPIC[id]||id);   // 나머지는 재료 id와 아이콘 이름이 같다
 
@@ -531,8 +533,8 @@ function inp(path,label,o={}){
   const id = fid(path), n = !o.text && !o.date;
   return `<label class="fld ${o.cls||''}" for="${id}"><span class="${o.hide?'vh':'lab'}">${label}</span><span class="ctl"><input id="${id}" data-p="${path}" type="${o.date?'date':'text'}" ${n?'data-n inputmode="decimal"':''} ${o.date?`max="${today()}"`:'autocomplete="off" enterkeyhint="next"'} maxlength="${o.text?40:8}" value="${esc(get(path))}" placeholder="${esc(o.ph||'')}">${o.unit?`<span class="unit">${o.unit}</span>`:''}${o.after||''}</span>${o.hint?`<span class="hint">${o.hint}</span>`:''}</label>`;
 }
-function seg(path,label,opts,o={}){
-  return `<div class="fld ${o.cls||''}"><span class="${o.hide?'vh':'lab'}">${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v,l,ic])=>`<button type="button" data-set="${path}" data-v="${v}" aria-pressed="${String(get(path))===String(v)}">${ic||''}${l}</button>`).join('')}</div>${o.hint?`<span class="hint">${o.hint}</span>`:''}</div>`;
+function seg(path,label,opts,o={}){   // o.act가 있으면 여러 개를 함께 고르는 버튼이고, 네 번째 값이 눌린 상태다
+  return `<div class="fld ${o.cls||''}"><span class="${o.hide?'vh':'lab'}">${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v,l,ic,on])=>`<button type="button" ${o.act?`data-act="${o.act}:${v}" aria-pressed="${on}"`:`data-set="${path}" data-v="${v}" aria-pressed="${String(get(path))===String(v)}"`}>${ic||''}${l}</button>`).join('')}</div>${o.hint?`<span class="hint">${o.hint}</span>`:''}</div>`;
 }
 const stp = (path,label) => `<div class="stp"><button type="button" data-act="step:${path}:-1" aria-label="${label} 줄이기">−</button><input data-p="${path}" data-n inputmode="decimal" type="text" autocomplete="off" maxlength="6" aria-label="${label}" value="${esc(get(path))}"><button type="button" data-act="step:${path}:1" aria-label="${label} 늘리기">+</button></div>`;
 const det = (id,title,body) => `<details id="${id}" ${UI.det[id]?'open':''}><summary>${title}${I.chev}</summary><div class="db">${body}</div></details>`;
@@ -626,13 +628,19 @@ async function liveCatalog(){
 /* ---------- 영양소 비율과 평가 ----------
    low와 renal은 제조사 공식 페이지에서 2026-12-27에 확인한 건식 처방식의 1000kcal당 g이다.
    강아지 저지방: 힐스 i/d 로우팻, 로얄캐닌 가스트로인테스티널 로우팻. 강아지 신장: 로얄캐닌 레날·레날 셀렉트, 힐스 k/d, 파미나 벳라이프 레날. early는 로얄캐닌 얼리 레날.
-   고양이 소화기: 로얄캐닌 가스트로인테스티널·모더레이트 칼로리, 힐스 i/d. 고양이 신장: 로얄캐닌 레날 스페셜·레날 셀렉트, 힐스 k/d, 파미나 벳라이프 레날. both는 두 병이 함께 있을 때 보는 저지방 기준(병원 기준)으로, 고양이는 지방이 가장 적은 모더레이트 칼로리다.
+   고양이 소화기: 로얄캐닌 가스트로인테스티널·모더레이트 칼로리, 힐스 i/d. 고양이 신장: 로얄캐닌 레날 스페셜·레날 셀렉트, 힐스 k/d, 파미나 벳라이프 레날. both는 췌장염과 신부전이 함께 있을 때 보는 저지방 기준(병원 기준)으로, 고양이는 지방이 가장 적은 모더레이트 칼로리다.
+   gut은 만성 염증성 장질환에 쓰는 처방식(2026-12-28 확인). 강아지: 로얄캐닌 하이포알러제닉·스몰독·모더레이트 칼로리·아날러제닉·가스트로인테스티널, 힐스 z/d·GI 바이옴. 고양이: 로얄캐닌 하이포알러제닉·아날러제닉·가스트로인테스티널·모더레이트 칼로리·하이드롤라이즈 프로틴, 힐스 z/d·i/d.
    need: FEDIAF 2025의 하루 최소 단백질(대사체중당 g)과 1000kcal당 최소 지방, loss는 감량 중 목표 체중 1kg당 단백질. carb는 이 앱 시판 사료의 가운데 절반(칼로리 %), top은 지방이 많은 쪽 10%가 시작되는 값. */
 const REF = {
-  dog:{need:{p:4.95,e:.75,loss:2.5,f:13.75},carb:[27,45],top:50,low:{name:'저지방 처방식',f:[19,21],p:[64,73],ph:[1.7,1.8]},renal:{p:[31,36],ph:[.5,.75],f:[38,49]},early:{p:57,ph:1.3}},
-  cat:{need:{p:6.25,e:.67,loss:5,f:22.5},carb:[22,35],top:49,low:{name:'소화기 처방식',f:[35,54],p:[78,94],ph:[1.9,1.9]},both:{name:'저지방 처방식',f:[35,35],p:[78,94],ph:[1.9,1.9]},renal:{p:[58,66],ph:[.94,1.22],f:[43,52]},early:{p:74,ph:1.3}}
+  dog:{need:{p:4.95,e:.75,loss:2.5,f:13.75},carb:[27,45],top:50,low:{name:'저지방 처방식',f:[19,21],p:[64,73],ph:[1.7,1.8]},renal:{p:[31,36],ph:[.5,.75],f:[38,49]},early:{p:57,ph:1.3},gut:{f:[32,49]}},
+  cat:{need:{p:6.25,e:.67,loss:5,f:22.5},carb:[22,35],top:49,low:{name:'소화기 처방식',f:[35,54],p:[78,94],ph:[1.9,1.9]},both:{name:'저지방 처방식',f:[35,35],p:[78,94],ph:[1.9,1.9]},renal:{p:[58,66],ph:[.94,1.22],f:[43,52]},early:{p:74,ph:1.3},gut:{f:[35,54]}}
 };
-const COND = {panc:'췌장염',ckd:'신부전',both:'췌장염과 신부전'}, NN = ['단백질','지방','탄수화물'];
+const NN = ['단백질','지방','탄수화물'];
+// 고른 병. 췌장염과 신부전은 예전 기록과 링크에 맞춰 cond 한 칸에, 만성 염증성 장질환은 ibd 칸에 둔다(ple은 단백질이 새는 장질환이고 강아지만 묻는다). low는 지방을 먼저 보는 병, lf는 저지방 처방식을 먼저 먹여 보는 병원 기준을 쓰는 경우(다른 병 없이 장질환만 있는 강아지), name은 화면에 쓰는 이름
+function dx(){
+  const p = S.pet, panc = p.cond==='panc'||p.cond==='both', ckd = p.cond==='ckd'||p.cond==='both', ibd = !!p.ibd, ple = p.ibd==='ple' && p.species==='dog', l = [panc&&'췌장염',ckd&&'신부전',ibd&&(p.cond?'장질환':'만성 염증성 장질환')].filter(Boolean);
+  return {any:l.length>0,panc,ckd,ibd,ple,low:panc||ple,lf:ibd&&p.species==='dog'&&!ple&&!p.cond,name:l.join(l.length>2?', ':'과 ')};
+}
 const share3 = (p,f,c,a) => { const x = [a[0]*p,a[1]*f,a[2]*c], s = x[0]+x[1]+x[2]; return s>0 ? x.map(v=>v/s) : null; };
 // 포장지 성분(%)에서 1g에 든 단백질, 지방, 탄수화물(g)과 인(mg)을 구한다. 비어 있는 조섬유, 조회분, 수분은 건식 사료의 보통값으로 채운다.
 function labelNut(x,perG,typed){
@@ -672,13 +680,25 @@ function balance(pl){
 }
 function pct100(a){ const t = a.reduce((x,y)=>x+y,0)||1, r = a.map(v=>v/t*100), f = r.map(Math.floor); let k = Math.round(100-f.reduce((x,y)=>x+y,0)); r.map((v,i)=>[v-f[i],i]).sort((x,y)=>y[0]-x[0]).forEach(x=>{ if(k-->0) f[x[1]]++; }); return f; }
 const losing = c => c.mode!=='maintain' && c.W>c.target;
+// 장질환은 영양소 비율보다 한 가지만 먹는지, 어떤 처방식인지가 먼저다. 성분을 몰라도 볼 수 있다.
+const listed = f => CATALOG.find(c=>c.species===S.pet.species && `${c.brand} ${c.name}`===f.name.trim());
+function gut(pl){
+  const main = pl.src.filter(s=>s.pct>0), snack = pl.treats.filter(x=>num(x.t.amt) && (x.c.known||x.t.name.trim())), all = main.length+snack.length, one = main.length===1 && !snack.length, foods = main.filter(s=>s.kind==='사료').map(s=>listed(s.it));
+  const {low,lf} = dx(), order = rxOrder(), rx = foods.find(c=>c?.rx && (low ? order.includes(c.rx) : /hydro|^(gi|lowfat)$/.test(c.rx)))?.rx, find = lf ? '저지방 처방식' : '장질환 처방식', vet = lf ? '병원 기준에 따라 저지방 처방식을 먼저 권해요. 먹어 온 사료를 알려 주고 수의사와 정하세요.' : '먹어 온 사료를 수의사에게 알려 주고 맞는 처방식을 정하세요.';
+  const list = [['사료',foods.length],['화식',main.length-foods.length],['간식',snack.length]].filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}가지`);
+  const say = (head,sub,btn='') => ({one,kind:rx,head,sub,rx:btn,row:one ? {t:'good',l:'한 가지예요',txt:`${main[0].kind} 한 가지만 먹고 있어요.`} : {t:'warn',l:`${all}가지예요`,up:1,txt:`지금은 ${list.join(list.length>2?', ':'와 ')}를 먹고 있어요.`}});
+  if(!one) return say('한 가지만 먹이는 것이 먼저예요',rx ? '처방식이 맞는지 보려면 적어도 2주는 간식까지 멈추고 처방식 하나만 먹여야 해요.' : `처방식이 맞는지 보려면 적어도 2주는 간식까지 멈추고 한 가지만 먹여야 해요. ${vet}`,rx?'':find);
+  if(rx) return say(`${RX[rx]} 한 가지만 먹고 있어요`,'적어도 2주는 이대로 먹이면서 변 상태와 체중을 봐 주세요. 나아지지 않으면 다른 처방식을 수의사와 정하세요.');
+  if(!foods.length) return say('화식 한 가지만 먹고 있어요',`${lf?'지방이 적고, ':''}먹어 본 적 없는 단백질 재료 하나로 만든 레시피인지 수의사와 확인하세요.`);
+  return foods[0] ? say('지금 사료는 장질환 처방식이 아니에요',lf ? vet : `영양소 비율보다 어떤 사료인지가 먼저예요. ${vet}`,find) : say('지금 사료가 장질환에 맞는지 확인해 보세요',`목록에 없는 사료라서 종류를 알 수 없어요. ${vet}`,find);
+}
 function assess(pl,b){
-  const R = REF[S.pet.species], q = S.pet.cond, low = q==='panc'||q==='both', ckd = q==='ckd'||q==='both', early = S.pet.ckd==='early', loss = losing(pl.pc), min = R.need.f, L = q==='both'&&R.both || R.low, ab = b.miss.length?'약 ':'';
+  const R = REF[S.pet.species], dog = S.pet.species==='dog', D = dx(), {low,ckd,ibd} = D, two = low&&ckd, G = ibd ? gut(pl) : null, early = S.pet.ckd==='early', loss = losing(pl.pc), min = R.need.f, L = two&&R.both || R.low, ab = b.miss.length?'약 ':'';
   const day = v => v/b.K*b.T, per = v => v/b.K*1000, g = v => v*b.T/1000, n1 = v => fmt(v,v<9.95?1:0), w = v => `${n1(v)}g`, rg = a => a[0]===a[1] ? `약 ${w(g(a[0]))}` : `${n1(g(a[0]))}~${w(g(a[1]))}`;
   const lvl = (v,hi,ok='처방식 수준이에요') => v<=hi*1.05 ? {t:'good',l:ok} : v<=hi*1.25 ? {t:'warn',l:'조금 많아요',up:1} : {t:'bad',l:'많아요',up:1};
-  const kid = (v,k) => { const hi = R.renal[k][1]; return q==='both' ? (v<=hi*1.05 ? lvl(v,hi,'신장 처방식 수준이에요') : lvl(v,L[k][1],`${L.name} 수준이에요`)) : early ? lvl(v,R.early[k]) : v<=hi*1.05 ? lvl(v,hi) : v<=R.early[k]*1.05 ? {t:'warn',l:'조금 많아요',up:1,mid:1} : {t:'bad',l:'많아요',up:1}; };
-  const kidTxt = (k,f) => q==='both' ? `${L.name}이라면 ${f(L[k])}, 신장 처방식이라면 ${f(R.renal[k])}이에요.` : early ? `초기 신장 처방식이라면 ${f([R.early[k],R.early[k]])}이에요.` : `신장 처방식이라면 ${f(R.renal[k])}이에요.`;
-  const kidBar = k => [R.renal[k][0], q==='both' ? L[k][1] : early ? R.early[k] : R.renal[k][1]];
+  const kid = (v,k) => { const hi = R.renal[k][1]; return two ? (v<=hi*1.05 ? lvl(v,hi,'신장 처방식 수준이에요') : lvl(v,L[k][1],`${L.name} 수준이에요`)) : early ? lvl(v,R.early[k]) : v<=hi*1.05 ? lvl(v,hi) : v<=R.early[k]*1.05 ? {t:'warn',l:'조금 많아요',up:1,mid:1} : {t:'bad',l:'많아요',up:1}; };
+  const kidTxt = (k,f) => two ? `${L.name}이라면 ${f(L[k])}, 신장 처방식이라면 ${f(R.renal[k])}이에요.` : early ? `초기 신장 처방식이라면 ${f([R.early[k],R.early[k]])}이에요.` : `신장 처방식이라면 ${f(R.renal[k])}이에요.`;
+  const kidBar = k => [R.renal[k][0], two ? L[k][1] : early ? R.early[k] : R.renal[k][1]];
   const o = {};
   { const v = per(b.p), d = day(b.p);
     if(ckd){ const [lo,hi] = kidBar('p'); o.p = {v:d,lo:g(lo),hi:g(hi),...(v<R.renal.p[0]*.85 ? {t:'warn',l:'적은 편이에요',down:1} : kid(v,'p')),txt:`하루 ${ab}${w(d)}. ${kidTxt('p',rg)}`}; if(o.p.mid) o.p.txt += ' 지금은 초기 신장 처방식 수준이에요.'; }
@@ -686,49 +706,59 @@ function assess(pl,b){
       o.p = {v:d,lo:soft||ok?aim:floor,aim,soft,gap:floor-d,...(ok ? {t:'good',l:'충분해요'} : soft ? {t:'warn',l:'조금 더 필요해요',down:1} : k>=.85 ? {t:'warn',l:'조금 모자라요',down:1} : {t:'bad',l:'모자라요',down:1}),
         txt:`하루 ${ab}${w(d)}. ${ok ? (more ? `살을 빼는 동안 권하는 ${w(aim)}을 채워요.` : `최소량 ${w(floor)}을 채워요.`) : soft ? `최소량 ${w(floor)}은 채워요. 살을 빼는 동안에는 근육을 지키려고 ${w(aim)}까지 권해요.` : `최소량은 ${w(floor)}이에요.${more ? ` 살을 빼는 동안에는 ${w(aim)}까지 권해요.` : ''}`}`}; } }
   { const v = per(b.f), d = day(b.f), few = v<min*.98 ? {t:v<min*.8?'bad':'warn',l:'모자라요',down:1} : null;
-    if(low) o.f = {v:d,lo:g(min),hi:g(L.f[1]),k:v/L.f[1],...(few||lvl(v,L.f[1])),txt:`하루 ${ab}${w(d)}. ${few ? `적어도 ${w(g(min))}은 먹어야 해요.` : `${L.name}이라면 ${rg(L.f)}이에요.`}`};
-    else { const top = ckd ? Math.max(R.top,R.renal.f[1]) : R.top, many = v>top*(ckd?1.05:1);
-      o.f = {v:d,lo:g(min),hi:g(top),...(few||(many ? {t:'warn',l:'많은 편이에요',up:1} : {t:'good',l:'알맞아요'})),txt:`하루 ${ab}${w(d)}. ${few ? `적어도 ${w(g(min))}은 먹어야 해요.` : ckd ? `최소량 ${w(g(min))}을 넘겨요. 신장 처방식은 열량을 채우려고 지방이 많은 편이에요(${rg(R.renal.f)}).` : many ? '시판 사료 열 개 가운데 아홉 개보다 많아요.' : `최소량 ${w(g(min))}을 넘고, 시판 사료와 비슷해요.`}`}; } }
+    if(low || D.lf && (!G.kind || G.kind.startsWith('low'))) o.f = {v:d,lo:g(min),hi:g(L.f[1]),k:v/L.f[1],...(few||lvl(v,L.f[1])),txt:`하루 ${ab}${w(d)}. ${few ? `적어도 ${w(g(min))}은 먹어야 해요.` : `${L.name}이라면 ${rg(L.f)}이에요.`}`};
+    else { const top = Math.max(R.top,ckd?R.renal.f[1]:0,ibd?R.gut.f[1]:0), many = v>top*(ckd||ibd?1.05:1);
+      o.f = {v:d,lo:g(min),hi:g(top),...(few||(many ? {t:'warn',l:'많은 편이에요',up:1} : {t:'good',l:'알맞아요'})),txt:`하루 ${ab}${w(d)}. ${few ? `적어도 ${w(g(min))}은 먹어야 해요.` : ckd ? `최소량 ${w(g(min))}을 넘겨요. 신장 처방식은 열량을 채우려고 지방이 많은 편이에요(${rg(R.renal.f)}).` : ibd ? `${many?'':`최소량 ${w(g(min))}을 넘겨요. `}장질환 처방식이라면 ${rg(R.gut.f)}이에요.` : many ? '시판 사료 열 개 가운데 아홉 개보다 많아요.' : `최소량 ${w(g(min))}을 넘고, 시판 사료와 비슷해요.`}`}; } }
   { const v = b.s[2]/b.K*100, [lo,hi] = R.carb; o.c = {v,lo,hi,unit:'%',t:'info',l:v<lo?'적은 편이에요':v>hi?'많은 편이에요':'보통이에요',txt:`하루 ${ab}${w(day(b.c))}. ${low?'지방을 줄이면 탄수화물 비율은 올라가요. ':ckd?'단백질을 줄이면 탄수화물 비율은 올라가요. ':''}시판 ${SPN[S.pet.species]} 사료 절반이 ${lo}~${hi}%이고, 공식 권장량은 없어요.`}; }
   if(ckd){
     if(b.phK/b.T<.8) o.ph = {t:'info',l:'아직 몰라요',txt:b.phMiss[0].kind==='화식' ? '직접 넣은 재료의 인 함량을 몰라서 화식의 인은 볼 수 없어요.' : `${esc(b.phMiss[0].name)}의 인 함량을 몰라요. 포장지에 인(P)이 적혀 있으면 넣어 주세요. <button type="button" class="txt noprint" data-act="nut:${b.phMiss[0].id}">인 넣기</button>`};
     else { const v = b.ph/b.phK, d = v*b.T, [lo,hi] = kidBar('ph'), mg = x => fmt(Math.round(x/10)*10), mr = a => a[0]===a[1] ? `약 ${mg(g(a[0])*1000)}mg` : `${mg(g(a[0])*1000)}~${mg(g(a[1])*1000)}mg`; o.ph = {v:d,lo:g(lo)*1000,hi:g(hi)*1000,unit:'mg',...kid(v,'ph'),txt:`하루 ${b.phMiss.length?'약 ':''}${mg(d)}mg. ${kidTxt('ph',mr)}`}; if(o.ph.mid) o.ph.txt += ' 지금은 초기 신장 처방식 수준이에요.'; }
   }
   // 한 문장 결론과 다음에 할 일
-  let head, sub, rx = ''; const N = {p:'단백질',f:'지방',ph:'인'}, hw = S.recipes.length>0;
+  let head, sub, rx = ''; const N = {p:'단백질',f:'지방',ph:'인'}, hw = S.recipes.length>0, more = G && !G.one ? ' 장질환도 있으니 적어도 2주는 간식까지 멈추고 한 가지만 먹이면서 처방식이 맞는지 봐 주세요.' : '';
   if(low){
-    if(o.f.up){ head = o.f.k>=1.45 ? `지방이 ${L.name}의 ${fmt(o.f.k,1)}배예요` : `지방이 ${L.name}보다 많아요`; rx = L.name; sub = q==='both' ? '췌장염과 신부전이 함께 있으면 저지방 사료 위주로 관리하는 것이 병원 기준이에요. 수의사와 상의해서 바꿔 보세요.' : S.pet.species==='dog' ? '췌장염이 있으면 지방을 먼저 줄여요. 수의사와 상의해서 저지방 처방식으로 바꿔 보세요.' : '고양이는 고지방만 피해도 되는 경우가 많아요. 지방이 적은 소화기 처방식을 수의사와 상의해 보세요.'; }
+    if(o.f.up){ head = o.f.k>=1.45 ? `지방이 ${L.name}의 ${fmt(o.f.k,1)}배예요` : `지방이 ${L.name}보다 많아요`; rx = L.name; sub = two ? (D.panc ? '췌장염과 신부전이 함께 있으면 저지방 사료 위주로 관리하는 것이 병원 기준이에요. 수의사와 상의해서 바꿔 보세요.' : '단백질이 새는 장질환은 지방을 먼저 줄여요. 신부전도 있으니 어느 처방식이 맞을지 수의사와 꼭 정하세요.') : dog ? `${D.panc?'췌장염이 있으면':'단백질이 새는 장질환은'} 지방을 먼저 줄여요. 수의사와 상의해서 저지방 처방식으로 바꿔 보세요.${ibd?' 지방이 적은 가수분해 처방식도 있어요.':''}` : '고양이는 고지방만 피해도 되는 경우가 많아요. 지방이 적은 소화기 처방식을 수의사와 상의해 보세요.'; }
     else if(o.f.down){ head = '지방이 너무 적어요'; sub = '지방을 줄이더라도 최소량은 먹어야 해요. 수의사와 식단을 확인하세요.'; }
-    else { head = `지방이 ${L.name} 수준이에요`; sub = q==='both' ? `저지방 사료 위주로 관리하는 병원 기준에 맞아요. ${o.ph.up||o.p.up ? `다만 ${['ph','p'].filter(k=>o[k].up).map(k=>N[k]).join('과 ')}이 처방식보다 많으니 수의사와 상의하세요.` : '인은 혈액검사를 보면서 수의사와 조절하세요.'}` : o.p.down&&!o.p.soft ? `지방은 알맞지만 단백질이 하루 ${w(o.p.gap)} 모자라요.` : '이대로 유지하고, 간식도 지방이 적은 것으로 골라 주세요.'; }
+    else { head = `지방이 ${L.name} 수준이에요`; sub = two ? `${D.panc?'저지방 사료 위주로 관리하는 병원 기준에 맞아요.':'단백질이 새는 장질환에 맞는 수준이에요.'} ${o.ph.up||o.p.up ? `다만 ${['ph','p'].filter(k=>o[k].up).map(k=>N[k]).join('과 ')}이 처방식보다 많으니 수의사와 상의하세요.` : '인은 혈액검사를 보면서 수의사와 조절하세요.'}` : o.p.down&&!o.p.soft ? `지방은 알맞지만 단백질이 하루 ${w(o.p.gap)} 모자라요.` : G ? (G.one ? '이대로 한 가지만 먹이면서 변 상태와 체중을 봐 주세요.' : '지방은 이대로 유지하세요.') : '이대로 유지하고, 간식도 지방이 적은 것으로 골라 주세요.'; }
+    sub += more;
   } else if(ckd){
     const up = ['p','ph'].filter(k=>o[k].up), rn = early?'초기 신장 처방식':'신장 처방식';
-    if(up.length){ head = `${up.map(k=>N[k]).join('과 ')}이 ${rn}보다 많아요`; rx = '신장 처방식'; sub = early ? '초기에는 바로 바꾸지 않아도 되는 경우가 있어요. 언제 바꿀지 수의사와 정하세요.' : '신장 처방식으로 바꿀지, 언제 바꿀지 수의사와 정하세요.'; }
+    if(up.length){ head = `${up.map(k=>N[k]).join('과 ')}이 ${rn}보다 많아요`; rx = '신장 처방식'; sub = early ? '초기에는 바로 바꾸지 않아도 되는 경우가 있어요. 언제 바꿀지 수의사와 정하세요.' : '신장 처방식으로 바꿀지, 언제 바꿀지 수의사와 정하세요.'; if(ibd) sub += ' 신부전과 장질환에 함께 쓰는 처방식도 있어요.'; }
     else if(o.p.down){ head = '단백질이 신장 처방식보다 적어요'; sub = '너무 적으면 근육이 빠질 수 있어요. 단백질 양을 수의사와 확인하세요.'; }
-    else { head = `${o.ph.t==='good'?'단백질과 인이':'단백질이'} ${rn} 수준이에요`; sub = o.ph.t==='info' ? '인 함량까지 알아야 제대로 볼 수 있어요. 포장지에 없으면 제조사에 물어봐 주세요.' : '이대로 유지하고, 혈액검사로 인 수치를 확인하세요.'; }
-  } else if(o.p.soft && !o.f.down){ head = '단백질을 조금 더 먹으면 좋아요'; sub = `하루 최소량은 채웠어요. ${hw ? '화식에 살코기를 늘리고 그만큼 곡물이나 기름을 줄이면' : '양은 그대로 두고 단백질 비율이 더 높은 사료로 바꾸면'} 살을 빼면서 근육을 지키기 좋아요.`; }
+    else { head = `${o.ph.t==='good'?'단백질과 인이':'단백질이'} ${rn} 수준이에요`; sub = o.ph.t==='info' ? '인 함량까지 알아야 제대로 볼 수 있어요. 포장지에 없으면 제조사에 물어봐 주세요.' : G?.one ? '이대로 한 가지만 먹이면서 변 상태와 체중, 혈액검사의 인 수치를 함께 봐 주세요.' : '이대로 유지하고, 혈액검사로 인 수치를 확인하세요.'; }
+    sub += more;
+  } else if(ibd){ head = G.head; rx = G.rx; sub = G.sub+(o.p.down&&!o.p.soft?` 단백질도 하루 ${w(o.p.gap)} 모자라요.`:'')+(o.f.down?' 지방도 최소량보다 적어요.':''); }
+  else if(o.p.soft && !o.f.down){ head = '단백질을 조금 더 먹으면 좋아요'; sub = `하루 최소량은 채웠어요. ${hw ? '화식에 살코기를 늘리고 그만큼 곡물이나 기름을 줄이면' : '양은 그대로 두고 단백질 비율이 더 높은 사료로 바꾸면'} 살을 빼면서 근육을 지키기 좋아요.`; }
   else if(o.p.down && !o.p.soft){ head = `단백질이 하루 ${w(o.p.gap)} 모자라요`; sub = hw ? '화식에 살코기를 늘리고 그만큼 곡물이나 기름을 줄여 보세요. 단백질 비율이 높은 사료로 바꿔도 돼요.' : '양을 늘리는 대신 단백질 비율이 높은 사료로 바꿔 보세요.'; }
   else if(o.f.down){ head = '지방이 모자라요'; sub = hw ? '화식에 오일을 조금 더하거나, 지방이 조금 더 든 사료를 섞어 보세요.' : '지방이 조금 더 든 사료를 섞어 보세요.'; }
   else if(o.f.up){ head = '지방이 많은 편이에요'; sub = '지방이 적은 사료로 바꾸면 같은 칼로리로 더 많은 양을 줄 수 있어요.'; }
   else { head = '단백질과 지방이 알맞아요'; sub = loss ? '살을 빼는 동안 근육을 지킬 만큼 단백질을 먹고 있어요.' : '하루에 필요한 최소량을 모두 넘겨요.'; }
-  const rows = (q==='panc'?['f','p','c']:q==='both'?['f','ph','p','c']:q==='ckd'?['p','ph','f','c']:['p','f','c']).map(k=>({name:N[k]||'탄수화물',...o[k]}));
+  const keys = two ? ['f','ph','p','c'] : low||D.lf ? ['f','p','c'] : ckd ? ['p','ph','f','c'] : ['p','f','c']; if(G){ o.n = {...G.row,cls:'cnt'}; N.n = '먹는 가짓수'; keys.splice(low?1:ckd?2:0,0,'n'); }
+  const rows = keys.map(k=>({name:N[k]||'탄수화물',...o[k]}));
   return {rows,head,sub,rx};
 }
 function refText(loss){
-  const dog = S.pet.species==='dog', q = S.pet.cond, low = q==='panc'||q==='both', ckd = q==='ckd'||q==='both', a = (u,t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, L = [];
-  const msd = a('https://www.msdvetmanual.com/digestive-system/the-exocrine-pancreas/pancreatitis-in-dogs-and-cats','MSD 수의 매뉴얼');
-  if(q==='both') L.push('두 병이 함께 있을 때 저지방 사료를 먼저 보는 것은 병원 기준이에요. 저지방 처방식은 신장 처방식보다 단백질과 인이 많아서 두 처방식을 함께 보여 드려요.');
-  if(low) L.push(dog ? `저지방 처방식: 힐스 i/d 로우팻, 로얄캐닌 가스트로인테스티널 로우팻. 1000kcal에 지방이 19~21g이에요. ${msd}도 췌장염이 있는 강아지에게 1000kcal에 지방 20g 아래를 권해요.` : `소화기 처방식: 로얄캐닌 가스트로인테스티널 모더레이트 칼로리와 가스트로인테스티널, 힐스 i/d. 1000kcal에 지방이 35~54g이에요. ${msd}은 고양이에게 지방을 적당히 줄이고 고지방은 피하도록 권해요.`);
+  const dog = S.pet.species==='dog', D = dx(), {panc,ckd,ibd} = D, a = (u,t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, L = [];
+  const msd = a('https://www.msdvetmanual.com/digestive-system/the-exocrine-pancreas/pancreatitis-in-dogs-and-cats','MSD 수의 매뉴얼'), msdGut = a('https://www.msdvetmanual.com/digestive-system/diseases-of-the-stomach-and-intestines-in-small-animals/chronic-enteropathies-in-small-animals','MSD 수의 매뉴얼');
+  if(panc&&ckd) L.push('췌장염과 신부전이 함께 있을 때 저지방 사료를 먼저 보는 것은 병원 기준이에요. 저지방 처방식은 신장 처방식보다 단백질과 인이 많아서 두 처방식을 함께 보여 드려요.');
+  if(D.lf) L.push('강아지 장질환에 저지방 처방식을 먼저 먹여 보는 것은 병원 기준이에요.');
+  if(ibd) L.push(dog ? `${a('https://academic.oup.com/jvim/article/40/1/aalaf017/8429723','미국수의내과학회(ACVIM) 2026년 합의문')}은 강아지 장질환 처방식에 순위를 두지 않아요. 먹어 온 것을 보고 가수분해 처방식, 먹어 본 적 없는 단백질, 소화가 잘되는 처방식 등에서 하나를 골라 그것만 적어도 2주 먹여 보고, 좋아지면 적어도 12주 이어 가도록 해요.` : `고양이 장질환에는 먹어 본 적 없는 단백질이나 가수분해 단백질로 만든 처방식만 적어도 2주 먹여 보고, 그동안 간식은 주지 않도록 ${msdGut}이 권해요.`,
+    ...(dog ? ['같은 합의문이 저지방(100kcal에 지방 2g 아래)을 따로 권하는 것은 단백질이 새는 장질환(단백소실성 장병증)과 림프관확장증일 때예요.',`${msdGut}은 처방식이 맞는지 보는 동안 간식을 주지 않도록 해요.`] : []),
+    `장질환 처방식: ${dog?'로얄캐닌 하이포알러제닉, 아날러제닉, 가스트로인테스티널과 힐스 z/d, GI 바이옴':'로얄캐닌 하이포알러제닉, 아날러제닉, 가스트로인테스티널과 힐스 z/d, i/d'}. 1000kcal에 지방이 ${REF[S.pet.species].gut.f.join('~')}g이에요.`);
+  if(D.low||D.lf) L.push(dog ? `저지방 처방식: 힐스 i/d 로우팻, 로얄캐닌 가스트로인테스티널 로우팻. 1000kcal에 지방이 19~21g이에요.${panc?` ${msd}도 췌장염이 있는 강아지에게 1000kcal에 지방 20g 아래를 권해요.`:''}` : `소화기 처방식: 로얄캐닌 가스트로인테스티널 모더레이트 칼로리와 가스트로인테스티널, 힐스 i/d. 1000kcal에 지방이 35~54g이에요. ${msd}은 고양이에게 지방을 적당히 줄이고 고지방은 피하도록 권해요.`);
   if(ckd) L.push(dog ? '신장 처방식: 로얄캐닌 레날과 레날 셀렉트, 힐스 k/d, 파미나 벳라이프 레날. 1000kcal에 단백질 31~36g, 인 0.5~0.75g이에요. 초기용인 로얄캐닌 얼리 레날은 단백질 57g, 인 1.3g이에요.' : '신장 처방식: 로얄캐닌 레날 스페셜과 레날 셀렉트, 힐스 k/d, 파미나 벳라이프 레날. 1000kcal에 단백질 58~66g, 인 0.9~1.2g이에요. 초기용인 로얄캐닌 얼리 레날은 단백질 74g, 인 1.3g이에요.',
     `국제수의신장학회(${a('https://www.iris-kidney.com/iris-guidelines-1','IRIS')}) 2026년 권고는 2단계부터 신장 처방식을 고려하고, 3단계부터는 먹이도록 해요.`);
-  if(q) L.push('처방식 성분은 2026년 12월 27일에 제조사 공식 페이지에서 확인한 건식 제품 값이에요.');
-  if(q==='both' && !dog) L.push('고양이용 처방식에는 강아지처럼 지방이 아주 적은 제품이 없어서, 소화기 처방식 가운데 지방이 가장 적은 로얄캐닌 가스트로인테스티널 모더레이트 칼로리(1000kcal에 지방 35g)를 저지방 기준으로 삼았어요.');
+  if(D.any) L.push('처방식 성분은 2026년 12월 27일과 28일에 제조사 공식 페이지에서 확인한 건식 제품 값이에요.');
+  if(panc && ckd && !dog) L.push('고양이용 처방식에는 강아지처럼 지방이 아주 적은 제품이 없어서, 소화기 처방식 가운데 지방이 가장 적은 로얄캐닌 가스트로인테스티널 모더레이트 칼로리(1000kcal에 지방 35g)를 저지방 기준으로 삼았어요.');
   L.push(`${ckd?'지방의':'단백질과 지방의'} 최소량은 유럽 펫푸드 산업 연맹(${a('https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf','FEDIAF')}) 2025년 지침이에요.${!ckd&&loss?` 칼로리를 줄이면 단백질도 함께 줄어서, 살을 빼는 동안에는 목표 체중 1kg마다 ${REF[S.pet.species].need.loss}g을 권하는 수의 영양 자료도 함께 봐요.`:''}`,
     '탄수화물은 공식 권장량이 없어서 이 앱에 있는 시판 사료와 비교만 해요.',
     '포장지 성분은 대부분 "이상"으로 적힌 최소값이라 실제 단백질, 지방, 인은 조금 더 많을 수 있어요.',
     '칼로리 비율은 사료와 간식은 단백질 3.5, 지방 8.5, 탄수화물 3.5, 화식은 4, 9, 4를 곱해 나눠요. 탄수화물에서 식이섬유는 뺐어요.');
   return `<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 }
-const ckdNote = () => note('신부전이 있으면 단백질과 열량이 모자라지 않게 하는 것이 먼저예요. 살을 빼도 되는지 수의사와 꼭 정하고 시작하세요. <button type="button" class="txt noprint" data-act="keep">유지 칼로리로 바꾸기</button>','bad');
+// 살을 빼기 전에 수의사와 정해야 하는 병
+const careNote = D => (D.ckd||D.ibd) && petCalc().mode!=='maintain' ? note(`${D.ckd?'신부전이 있으면 단백질과 열량이 모자라지 않게 하는 것이 먼저예요. ':''}${D.ibd?'장질환이 있으면 살이 저절로 빠지기도 해요. ':''}살을 빼도 되는지 수의사와 꼭 정하고 시작하세요. <button type="button" class="txt noprint" data-act="keep">유지 칼로리로 바꾸기</button>`,D.ckd?'bad':'warn') : '';
+const noTreat = () => dx().ibd ? note('장질환이 있으면 처방식이 맞는지 보는 동안 간식도 멈춰요. 상으로 줄 것이 필요하면 하루 치 밥에서 조금 덜어 주세요.') : '';
 
 /* ---------- 그림 ---------- */
 const MK = {good:svg(3,'M5 12.5l4.500 4.500L19 7.500'),up:svg(3,'M12 19V6M6 11.500l6-6 6 6'),down:svg(3,'M12 5v13M6 12.500l6 6 6-6')};
@@ -807,8 +837,7 @@ const OUT = {
     if(c.bcs<=3) h += note('저체중이에요. 다이어트 대상이 아니니, 살이 빠진 이유를 수의사와 먼저 확인하세요.','warn');
     if(c.bcs>=8) h += note('비만 단계는 관절, 호흡, 당뇨 위험이 커요. 검진을 받고 감량을 시작하세요.','warn');
     if(c.cat && c.mode!=='maintain') h += note('고양이는 굶거나 급하게 줄이면 지방간이 올 수 있어요. 하루 넘게 먹지 않으면 바로 병원에 가세요.','bad');
-    if((S.pet.cond==='ckd'||S.pet.cond==='both') && c.mode!=='maintain') h += ckdNote();
-    return h;
+    return h+careNote(dx());
   },
   fsum(i){ const f = S.foods[i], g = foodPerG(f); return g ? `100g에 ${fmt(g*100)} kcal` : '칼로리를 넣어 주세요'; },
   rsum(i){ const c = recipeCalc(S.recipes[i]); return c.perG ? `100g에 ${fmt(c.perG*100)} kcal` : '재료와 양을 넣어 주세요'; },
@@ -861,17 +890,18 @@ const OUT = {
   },
   bal(){
     const pl = planCalc(); if(!pl?.src.length) return '';
-    const b = balance(pl), q = S.pet.cond, miss = b.miss.slice(0,3), ask = miss.map(x=>`<button type="button" class="btn noprint" data-act="nut:${x.id}">${esc(x.name)} 성분 넣기</button>`).join('');
-    if(!b.K) return `<p>포장지의 등록 성분을 넣으면 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 알려 드려요.</p>${ask}`;
+    const b = balance(pl), D = dx(), miss = b.miss.slice(0,3), ask = miss.map(x=>`<button type="button" class="btn noprint" data-act="nut:${x.id}">${esc(x.name)} 성분 넣기</button>`).join('');
+    const say = a => `<div style="display:grid;gap:6px"><p class="goal">${a.head}</p><p>${a.sub}</p></div>${careNote(D)}${a.rx?`<button type="button" class="btn noprint" data-act="rxlist">${a.rx} 찾아보기</button>`:''}`, first = D.ibd ? say(gut(pl)) : '';
+    if(!b.K) return `${first}<p>포장지의 등록 성분을 넣으면 단백질, 지방, 탄수화물 비율을 원그래프로 보여 주고 알맞은지 알려 드려요.</p>${ask}`;
     const pc = pct100([...b.s,b.T-b.K]), a = b.K/b.T>=.8 ? assess(pl,b) : null, day = v => fmt(v,v<9.95?1:0);
     const fig = `<div class="nb">${donut(b,pc)}<div class="nl">${[b.p,b.f,b.c].map((v,i)=>`<div><i style="background:var(--n${i+1})">${pic(NPIC[NN[i]])}</i><span>${NN[i]}${b.miss.length?'':`<small>하루 ${day(v)}g</small>`}</span><b>${pc[i]}%</b></div>`).join('')}${pc[3]?`<div><i style="background:var(--n0)"></i><span>성분 모름</span><b>${pc[3]}%</b></div>`:''}</div></div>`;
-    if(!a) return `${fig}<p>${esc(miss[0].name)}의 성분을 넣으면 알맞은지 알려 드려요.</p>${ask}`;
+    if(!a) return `${first}${fig}<p>${esc(miss[0].name)}의 성분을 넣으면 알맞은지 알려 드려요.</p>${ask}`;
     const pill = r => `<span class="pill ${r.t}">${r.t==='good'?MK.good:r.up?MK.up:r.down?MK.down:''}${r.l}</span>`;
-    return `<div style="display:grid;gap:6px"><p class="goal">${a.head}</p><p>${a.sub}</p></div>${q && q!=='panc' && pl.pc.mode!=='maintain' ? ckdNote() : ''}${a.rx?`<button type="button" class="btn noprint" data-act="rxlist">${a.rx} 찾아보기</button>`:''}${fig}
-      <div class="nrs">${a.rows.map(r=>`<div class="nr"><div class="hh"><h3>${pic(NPIC[r.name])}${r.name}</h3>${pill(r)}</div>${rangeBar(r)}<p class="sub">${r.txt}</p></div>`).join('')}</div>
+    return `${say(a)}${fig}
+      <div class="nrs ${a.rows.length>4?'r5':''}">${a.rows.map(r=>`<div class="nr ${r.cls||''}"><div class="hh"><h3>${pic(NPIC[r.name])}${r.name}</h3>${pill(r)}</div>${rangeBar(r)}<p class="sub">${r.txt}</p></div>`).join('')}</div>
       <p class="hint">막대에서 색칠한 구간이 기준, 세로선이 지금이에요.${b.est?' 비어 있는 성분은 건식 사료의 보통값으로 계산했어요.':''}</p>
       ${miss.length?note(`${esc(miss[0].name)}${miss.length>1?' 등':''}의 성분을 몰라서 나머지와 비슷하다고 보고 계산했어요. <button type="button" class="txt noprint" data-act="nut:${miss[0].id}">성분 넣기</button>`):''}
-      ${q && q!=='panc' && S.recipes.length ? note('화식으로 인을 낮추면서 다른 영양소까지 맞추기는 어려워요. 신장 환자용 레시피를 수의사에게 받으세요.','warn') : ''}
+      ${D.ckd && S.recipes.length ? note('화식으로 인을 낮추면서 다른 영양소까지 맞추기는 어려워요. 신장 환자용 레시피를 수의사에게 받으세요.','warn') : ''}
       <div class="noprint">${det('d-ref','이 기준은 어디서 왔나요?',refText(losing(pl.pc)))}</div>`;
   },
   sh(i){ const s = planCalc()?.src[i]; return s ? `${esc(s.name)}<b>${fmt(s.pct)}%</b>` : ''; },
@@ -885,13 +915,13 @@ const OUT = {
     const days = dayDiff(ref.d,last.d), a = num(ref.w), b = num(last.w), rate = (a-b)/a*100/(days/7), sign = v => v>0?'−':v<0?'+':'';
     if(days<7) return `<p class="sub">기록 사이가 ${days}일이라 아직 판단하기 일러요. ${next}쯤 다시 재 주세요.</p>`;
     const head = `<p class="goal">${days}일 동안 ${sign(a-b)}${fmt(Math.abs(a-b),2)}kg</p>`;
-    if(c.mode==='maintain'){ const ch = (b-a)/a*100; return head+(Math.abs(ch)<3 ? note('체중이 잘 유지되고 있어요.','good') : note(ch>0?'체중이 늘었어요. 아이 탭에서 체형을 다시 골라 보세요.':'체중이 줄었어요. 일부러 줄인 게 아니라면 수의사와 확인하세요.','warn')); }
+    if(c.mode==='maintain'){ const ch = (b-a)/a*100; return head+(Math.abs(ch)<3 ? note('체중이 잘 유지되고 있어요.','good') : note(ch>0?'체중이 늘었어요. 아이 탭에서 체형을 다시 골라 보세요.':dx().ibd?'체중이 줄었어요. 장질환이 나빠지는 신호일 수 있으니 수의사와 확인하세요.':'체중이 줄었어요. 일부러 줄인 게 아니라면 수의사와 확인하세요.','warn')); }
     if(b<=c.target*1.01) return head+note('목표 체중이 됐어요. 이제 유지 칼로리로 바꿔 주세요.','good')+'<button type="button" class="btn pri" data-act="keep">유지 칼로리로 바꾸기</button>';
     const best = c.cat?'0.5~1%':'1~2%', per = `<p>일주일에 ${sign(rate)}${fmt(Math.abs(rate),1)}%예요. ${c.cat?'고양이':'강아지'}는 일주일에 ${best}가 알맞아요.</p>`, f = 1+c.adj/100;
     const go = (m,l) => `<button type="button" class="btn pri" data-act="adjmul:${m}">하루 칼로리 10% ${l} (${fmt(c.kcal)}에서 ${fmt(c.kcal*m)} kcal로)</button>`;
     if((rate<0.5 || rate>2) && S.pet.adjOn===last.d) return head+per+note(`이 기록을 보고 양을 이미 바꿨어요. 지금은 하루 ${fmt(c.kcal)} kcal예요. ${next}쯤 다시 재 주세요.`,'good');
     if(rate<0.5) return head+per+note(`${rate<=0?'아직 빠지지 않았어요.':'천천히 빠지고 있어요.'} 간식이나 몰래 먹는 것이 없는지 먼저 봐 주세요. 2주 넘게 이 상태면 양을 줄여요.`,'warn')+(f*.9<.795 ? note(`이미 ${fmt(Math.abs(c.adj))}% 줄였어요. 더 줄이기 전에 수의사와 상의하세요.`,'bad') : go(.9,'줄이기'));
-    if(rate>2) return head+per+note('너무 빨리 빠지고 있어요. 근육이 함께 빠질 수 있으니 양을 늘려 주세요.','bad')+go(1.1,'늘리기');
+    if(rate>2) return head+per+note(`너무 빨리 빠지고 있어요. 근육이 함께 빠질 수 있으니 양을 늘려 주세요.${dx().ibd?' 장질환이 나빠지는 신호일 수도 있으니 병원에도 알려 주세요.':''}`,'bad')+go(1.1,'늘리기');
     return head+per+note(`알맞게 빠지고 있어요. 지금 양을 그대로 주고 ${next}쯤 다시 재 주세요.`,'good');
   }
 };
@@ -909,15 +939,17 @@ const VIEW = {
       <button type="button" class="txt" data-act="sample">예시로 먼저 보기</button></section>`;
   },
   pet(){
-    const sp = S.pet.species;
+    const sp = S.pet.species, d = dx(), dog = sp==='dog', sick = [(d.panc||!d.ibd)&&'배를 아파하',d.ibd&&'설사가 심해지'].filter(Boolean).join('거나 ');
+    const look = [d.panc&&d.ckd ? '병원 기준에 따라 저지방 사료를 먼저 권해요. 급여표에서 지방을 가장 먼저 보고, 인과 단백질은 그다음에 봐요.' : d.low ? `급여표에서 지방을 ${dog?'저지방':'소화기'} 처방식과 비교해 드려요.${d.ckd?' 인과 단백질은 그다음에 봐요.':''}` : d.ckd ? '급여표에서 단백질과 인을 신장 처방식과 비교해 드려요.' : '', d.lf ? '병원 기준에 따라 저지방 처방식을 먼저 권해요. 급여표에서 한 가지만 먹는지와 지방을 먼저 봐요.' : d.ibd ? (d.low||d.ckd ? '장질환이 있으니 한 가지만 먹는지도 함께 봐요.' : '급여표에서 한 가지만 먹는지, 어떤 사료를 먹는지를 먼저 봐요.') : ''].filter(Boolean).join(' ');
     return `${eg()}<section><h2>${pic(sp)}기본 정보</h2>
       ${seg('pet.species','종류',[['dog','강아지',pic('dog')],['cat','고양이',pic('cat')]],{hide:1})}
       <div class="two">${inp('pet.name','이름',{text:1,ph:'예: 콩이'})}${inp('pet.weight','지금 체중',{unit:'kg',ph:sp==='cat'?'예: 5.4':'예: 8.2'})}</div>
       ${seg('pet.neutered','중성화',[['y','했어요'],['n','안 했어요']])}
       ${seg('pet.activity','활동량',[['low','적어요',pic('rest')],['normal','보통',pic('walk')],['high','많아요',pic('run')]],{cls:'up',hint:'산책이나 놀이가 거의 없거나 나이가 많으면 "적어요"를 고르세요.'})}
-      ${seg('pet.cond','진단받은 병이 있나요?',[['','없어요',pic('heart')],['panc','췌장염',pic('panc')],['ckd','신부전',pic('kidney')],['both','둘 다 있어요',pic('both')]],{cls:'q4'})}
-      ${S.pet.cond==='ckd'?seg('pet.ckd','신장병 단계',[['early','초기'],['late','그다음 단계']],{hint:'IRIS 1단계나 2단계 초기면 "초기"를, 2단계 말기부터는 "그다음 단계"를 고르세요. 모르면 "그다음 단계"로 두세요.'}):''}
-      ${S.pet.cond?note(`${{panc:sp==='dog'?'급여표에서 지방을 저지방 처방식과 비교해 드려요.':'급여표에서 지방을 소화기 처방식과 비교해 드려요.',ckd:'급여표에서 단백질과 인을 신장 처방식과 비교해 드려요.',both:'병원 기준에 따라 저지방 사료를 먼저 권해요. 급여표에서 지방을 가장 먼저 보고, 인과 단백질은 그다음에 봐요.'}[S.pet.cond]} 밥을 안 먹거나 토하거나 배를 아파하면 급여표보다 병원이 먼저예요.`):''}
+      ${seg('','진단받은 병이 있나요?',[['','없어요',pic('heart'),!d.any],['panc','췌장염',pic('panc'),d.panc],['ckd','신부전',pic('kidney'),d.ckd],['ibd','<span>만성 염증성 <br>장질환</span>',pic('gut'),d.ibd]],{cls:'q2',act:'dx',hint:'여러 개를 함께 고를 수 있어요.'})}
+      ${d.ckd&&!d.low?seg('pet.ckd','신장병 단계',[['early','초기'],['late','그다음 단계']],{hint:'IRIS 1단계나 2단계 초기면 "초기"를, 2단계 말기부터는 "그다음 단계"를 고르세요. 모르면 "그다음 단계"로 두세요.'}):''}
+      ${d.ibd&&dog&&!d.panc?seg('pet.ibd','단백질이 새는 장질환(PLE)이라고 들었나요?',[['cie','아니요'],['ple','네']],{hint:'단백소실성 장병증이나 림프관확장증이라고 들었으면 "네"를 고르세요. 모르면 "아니요"로 두고 수의사에게 물어보세요.'}):''}
+      ${d.any?note(`${look} 밥을 안 먹거나 토하거나 ${sick}면 급여표보다 병원이 먼저예요.`):''}
       ${det('d-weigh','체중 정확하게 재는 법','<ul><li>아이를 안고 체중계에 올라간 뒤 내 몸무게를 빼세요. 5kg보다 가벼우면 유아용 체중계나 주방저울이 더 정확해요.</li><li>같은 체중계로, 아침밥 먹기 전에 재세요.</li></ul>')}
       ${note('12개월이 안 된 성장기, 임신이나 수유 중인 아이는 이 계산기로 다이어트하지 마세요.','warn')}</section>
     <section><h2>${pic('tape')}어떤 체형에 가장 가깝나요?</h2><p class="sub">양손으로 갈비뼈를 가볍게 쓸어 보고, 선 자세를 위와 옆에서 보세요.</p>
@@ -931,7 +963,7 @@ const VIEW = {
   },
   eat(){
     const add = (k,l,h) => `<button type="button" class="btn add h-${h}" data-act="${k}">${I.plus}${l}</button>`;
-    return `${eg()}<section><h2>${pic('bag')}사료</h2>${S.foods.length?'':`<p class="sub">${CATALOG.length?'시판 사료 목록에서 찾거나, ':''}포장지에 적힌 칼로리를 넣어요.</p>`}${S.pet.cond && CATALOG.length?`<p class="sub">${COND[S.pet.cond]}에 맞춰 볼 처방식은 사료 목록 맨 위에 있어요.</p>`:''}
+    return `${eg()}<section><h2>${pic('bag')}사료</h2>${S.foods.length?'':`<p class="sub">${CATALOG.length?'시판 사료 목록에서 찾거나, ':''}포장지에 적힌 칼로리를 넣어요.</p>`}${dx().any && CATALOG.length?`<p class="sub">${dx().name}에 맞춰 볼 처방식은 사료 목록 맨 위에 있어요.</p>`:''}
       ${S.foods.map((f,i)=>card('foods',f.id,UI.open===f.id,`nmf:${i}`,`fsum:${i}`,`per:foods.${i}.share`,()=>{ const p = `foods.${i}`; return `${inp(`${p}.name`,'사료 이름',{text:1,ph:'제품 이름'})}
         ${seg(`${p}.mode`,'포장지에 칼로리가 적혀 있나요?',[['label','적혀 있어요'],['ga','없어요']])}
         ${f.mode==='label'?`<div class="two">${inp(`${p}.kcal`,'칼로리',{unit:'kcal',ph:'예: 3500'})}${seg(`${p}.unit`,'단위',[['kg','1kg당'],['100g','100g당']])}</div>${nutDet(p,f)}`:`<p class="sub">포장지의 등록 성분을 그대로 넣으면 칼로리를 추정해요.</p>${gaFields(p,'7~9','10~12')}`}
@@ -944,8 +976,8 @@ const VIEW = {
         ${r.rows.length?(ratio?inp(`${p}.total`,'전체 무게 (몰라도 돼요)',{unit:'g'}):inp(`${p}.cooked`,'다 만든 뒤 전체 무게',{unit:'g',ph:'냄비 무게는 빼고'})):''}
         <div class="res" data-out="recipe:${i}"></div>`; })).join('')}${add('addrecipe','화식 추가','coral')}
       ${det('d-cook','화식 정확하게 재는 법',`<ul><li>재료는 익히기 전에 재는 것이 가장 정확해요. 익힌 뒤에 쟀다면 "익힌 뒤"를 고르세요.</li><li>익히면 물이 빠지거나 더해져서 무게가 달라져요. 칼로리는 그대로라서, 완성된 전체 무게를 재면 1g당 칼로리가 정확해져요.</li><li>기름과 달걀도 빠뜨리지 마세요. 기름 한 작은술이 약 40 kcal예요.</li><li>재료의 칼로리와 영양소는 농촌진흥청 국가표준식품성분표 값이고, 거기에 없는 재료는 미국, 호주, 일본 정부 자료를 썼어요. 오리, 말고기, 한우의 익힌 값은 추정이에요.</li><li>부위와 품종에 따라 10~20% 다를 수 있어요. 포장지에 적힌 값이 있으면 재료 고르기 아래의 "직접 넣기"를 쓰세요.</li></ul>`)}
-      ${S.recipes.length?note('이 앱은 칼로리와 단백질, 지방, 탄수화물을 봐요. 화식만 먹인다면 칼슘, 타우린 같은 다른 영양소를 수의사와 확인하세요. 양파, 마늘, 파, 부추, 포도, 초콜릿, 자일리톨, 마카다미아는 넣지 마세요.'):''}</section>
-    <section><h2>${pic('treat')}간식</h2>${S.treats.length?'':'<p class="sub">칼로리가 안 적혀 있어도 성분으로 추정할 수 있어요.</p>'}
+      ${S.recipes.length?note('이 앱은 칼로리와 단백질, 지방, 탄수화물을 봐요. 화식만 먹인다면 칼슘, 타우린 같은 다른 영양소를 수의사와 확인하세요. 양파, 마늘, 파, 부추, 포도, 초콜릿, 자일리톨, 마카다미아는 넣지 마세요.'):''}${S.recipes.length&&dx().ibd?note('장질환이 있으면 화식은 먹어 본 적 없는 단백질 재료 하나로만 만들어요. 레시피는 수의사에게 받으세요.','warn'):''}</section>
+    <section><h2>${pic('treat')}간식</h2>${S.treats.length?'':'<p class="sub">칼로리가 안 적혀 있어도 성분으로 추정할 수 있어요.</p>'}${noTreat()}
       ${S.treats.map((t,i)=>card('treats',t.id,UI.open===t.id,`nmt:${i}`,`tsum:${i}`,`tper:${i}`,()=>{ const p = `treats.${i}`; return `${inp(`${p}.name`,'간식 이름',{text:1,ph:'제품 이름'})}
         ${seg(`${p}.basis`,'포장지에 칼로리가 어떻게 적혀 있나요?',[['100g','100g당'],['piece','1개당'],['kg','1kg당'],['ga','안 적혀 있어요']],{cls:'q4'})}
         ${t.basis==='ga'?`<p class="sub">포장지의 등록 성분을 그대로 넣어 주세요.</p>${gaFields(p,'','져키 15~30')}${inp(`${p}.pieceG`,'1개 무게',{unit:'g',ph:'저울로 재기'})}`:`<div class="two">${inp(`${p}.kcal`,'칼로리',{unit:'kcal'})}${inp(`${p}.pieceG`,'1개 무게',{unit:'g',ph:'저울로 재기'})}</div>${nutDet(p,t)}`}
@@ -957,8 +989,8 @@ const VIEW = {
     const pl = planCalc(), n = pl?pl.src.length:0;
     return `<section class="hero">${eg()}<h2>${pic(S.pet.species)}${esc(who())} 한 끼</h2>${pl?`<p class="po">${toDate(today()).getFullYear()}년 ${md(today())}, 체중 ${fmt(pl.pc.W,2)}kg${pl.pc.mode!=='maintain'&&pl.pc.W>pl.pc.target?`, 목표 ${fmt(pl.pc.target,1)}kg`:''}</p>`:''}<div data-out="hero" style="display:grid;gap:12px"></div></section>
     ${n?`<section class="last noprint"><div class="btns"><button type="button" class="btn pri" data-act="share">${pic('send')}${canShare?'급여표 보내기':'급여표 복사하기'}</button>${HOSTED||!window.claude?`<button type="button" class="btn" data-act="print">${pic('print')}인쇄하기</button>`:''}</div><p class="sub">${canShare?'카카오톡이나 문자로 가족에게 보낼 수 있어요.':'복사해서 카카오톡이나 문자에 붙여 넣으세요.'}</p></section>`:''}
-    ${n?`<section id="bal"><div class="hh"><h2>${pic('pie')}영양소 비율</h2>${S.pet.cond?`<span class="pill info">${COND[S.pet.cond]} 기준</span>`:''}</div><div class="bal" data-out="bal"></div></section>`:''}
-    ${pl?`<section class="noprint"><h2>${pic('treat')}간식</h2>${S.treats.map((t,i)=>`<div class="tr h-pink">${tile('treat')}<span class="n"><span data-out="nmt:${i}"></span><small data-out="tk:${i}"></small></span>${stp(`treats.${i}.amt`,'하루 간식 양')}</div>`).join('')}<div data-out="lim"></div>
+    ${n?`<section id="bal"><div class="hh"><h2>${pic('pie')}영양소 비율</h2>${dx().any?`<span class="pill info">${dx().name} 기준</span>`:''}</div><div class="bal" data-out="bal"></div></section>`:''}
+    ${pl?`<section class="noprint"><h2>${pic('treat')}간식</h2>${noTreat()}${S.treats.map((t,i)=>`<div class="tr h-pink">${tile('treat')}<span class="n"><span data-out="nmt:${i}"></span><small data-out="tk:${i}"></small></span>${stp(`treats.${i}.amt`,'하루 간식 양')}</div>`).join('')}<div data-out="lim"></div>
       ${S.treats.length?'<p class="sub noprint">간식을 늘리면 한 끼 양이 그만큼 줄어요.</p>':`<button type="button" class="btn add h-pink noprint" data-act="gotreat">${I.plus}간식 추가</button>`}</section>
     <section class="noprint"><h2>${pic('clock')}나눠 주기</h2>${seg('pet.meals','하루에 몇 번 주나요?',[1,2,3,4].map(n=>[n,n+'번',`<span class="bw">${pic('bowl').repeat(n)}</span>`]),{cls:'up'})}
       ${n===2?`<div class="fld"><span class="lab">칼로리 비율</span><div class="sl"><div class="ends"><span data-out="sh:0"></span><span data-out="sh:1"></span></div><input type="range" id="share-0" data-share="0" min="0" max="100" step="5" style="--a:var(--m-${pl.src[0].hue});--b:var(--m-${pl.src[1].hue})" value="${Math.round(pl.src[0].pct)}" aria-label="${esc(pl.src[0].name)} 비율"></div></div>`
@@ -969,7 +1001,7 @@ const VIEW = {
   },
   log(){
     const L = sorted(S).reverse();
-    return `${eg()}<section><h2>${pic('scale')}체중 기록하기</h2><div class="two">${inp('ui.logW','체중',{unit:'kg'})}${inp('ui.logD','잰 날짜',{date:1})}</div><button type="button" class="btn pri" data-act="record">기록하기</button><p class="sub">2주에 한 번, 같은 체중계로 아침밥 먹기 전에 재 주세요.</p>${IOS&&!HOME?note('아이폰 사파리는 일주일 넘게 열지 않은 사이트의 기록을 지울 수 있어요. 공유 버튼에서 "홈 화면에 추가"를 누르고, 그 아이콘으로 열어 주세요.','warn'):''}</section>
+    return `${eg()}<section><h2>${pic('scale')}체중 기록하기</h2><div class="two">${inp('ui.logW','체중',{unit:'kg'})}${inp('ui.logD','잰 날짜',{date:1})}</div><button type="button" class="btn pri" data-act="record">기록하기</button><p class="sub">${dx().ibd?'1~2주':'2주'}에 한 번, 같은 체중계로 아침밥 먹기 전에 재 주세요.${dx().ibd?' 일부러 줄인 것이 아닌데 5% 넘게 빠지면 병원에 알려 주세요.':''}</p>${IOS&&!HOME?note('아이폰 사파리는 일주일 넘게 열지 않은 사이트의 기록을 지울 수 있어요. 공유 버튼에서 "홈 화면에 추가"를 누르고, 그 아이콘으로 열어 주세요.','warn'):''}</section>
     <section><h2>${pic('graph')}빠지는 속도</h2>${L.length>1?'<div class="cw"><svg id="chart" tabindex="0" role="img" aria-label="체중 변화 그래프. 아래 목록에 같은 값이 있어요."></svg><div class="tip" id="tip" hidden></div></div>':''}<div class="res" data-out="verdict"></div></section>
     ${L.length?`<section><h2>${pic('cal')}기록</h2><div class="lg">${L.map(e=>`<div><span>${toDate(e.d).getFullYear()}년 ${md(e.d)}</span><b>${esc(e.w)}kg</b><button type="button" class="ico" data-act="dellog:${e.d}" aria-label="${md(e.d)} 기록 지우기">${I.x}</button></div>`).join('')}</div></section>`:''}`;
   }
@@ -987,19 +1019,25 @@ const sheet = $('#sheet');
 const shHead = (t,k) => `<div class="sh"><h2 id="sht">${pic(k)}${t}</h2><button type="button" class="ico" data-act="close" aria-label="닫기">${I.x}</button></div>`;
 function brands(){ const n = {}; CATALOG.forEach(c=>{ if(c.species===S.pet.species) n[c.brand] = (n[c.brand]||0)+1; }); return Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko')); }
 const words = () => UI.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-// 병이 있으면 맞는 처방식을 먼저 보여 준다. 췌장염은 지방이 적은 순서, 신부전은 인이 적은 순서
-const RX = {lowfat:'저지방 처방식',gi:'소화기 처방식',renal:'신장 처방식',early:'초기 신장 처방식'};
-const rxOrder = () => ({panc:['lowfat','gi'],ckd:S.pet.ckd==='early'?['early','renal']:['renal','early'],both:['lowfat','gi','renal','early']}[S.pet.cond]||[]);
+// 병이 있으면 맞는 처방식을 먼저 보여 준다. 신부전만 있으면(장질환과 함께여도) 인이 적은 순서, 나머지는 지방이 적은 순서
+// 로얄캐닌이 췌장염에 쓰지 말라고 한 강아지 가수분해·소화기 처방식과 신장 가수분해 처방식은 지방을 먼저 보는 경우에 넣지 않는다. 체중조절 가수분해는 살을 뺄 때만 넣는다. 강아지는 장질환에도 저지방 처방식이 맨 앞이다(병원 기준).
+const RX = {lowfat:'저지방 처방식',gi:'소화기 처방식',renal:'신장 처방식',early:'초기 신장 처방식',hydro:'가수분해 처방식',slimhydro:'체중조절 가수분해 처방식',lowhydro:'저지방 가수분해 처방식',renalhydro:'신장 가수분해 처방식'};
+function rxOrder(){
+  const D = dx(), dog = S.pet.species==='dog', c = petCalc(), kid = S.pet.ckd==='early' ? ['early','renal'] : ['renal','early'];
+  if(D.low) return [...(dog ? ['lowfat','lowhydro'] : D.ibd ? ['gi','hydro'] : ['gi']),...(D.ckd ? ['renal','early'] : [])];
+  if(D.ckd) return D.ibd ? ['renalhydro',...kid,'hydro','gi'] : kid;
+  return D.ibd ? [...(D.lf ? ['lowfat','lowhydro'] : []),...(c && losing(c) ? ['slimhydro'] : []),'hydro','gi'] : [];
+}
 const dens = (c,k) => has(c[k]) ? num(c[k])*1e4/num(c.kcal_kg) : NaN;
-const densText = c => { const q = S.pet.cond, a = []; if(!q || !has(c.p)) return ''; if(q!=='ckd') a.push(`지방 ${fmt(dens(c,'f'))}g`); if(q!=='panc') a.push(...(q==='ckd'?[`단백질 ${fmt(dens(c,'p'))}g`]:[]),`인 ${has(c.ph)?fmt(dens(c,'ph'),1)+'g':'모름'}`); return `<small>1000kcal에 ${a.join(', ')}</small>`; };
+const densText = c => { const D = dx(), kid = D.ckd&&!D.low, a = []; if(!D.any || !has(c.p)) return ''; if(!kid) a.push(`지방 ${fmt(dens(c,'f'))}g`); if(D.ckd) a.push(...(kid?[`단백질 ${fmt(dens(c,'p'))}g`]:[]),`인 ${has(c.ph)?fmt(dens(c,'ph'),1)+'g':'모름'}`); return `<small>1000kcal에 ${a.join(', ')}</small>`; };
 function foodHits(){
-  const ro = rxOrder(), rx = c => { const i = ro.indexOf(c.rx); return i<0 ? 9 : i; }, by = c => { const v = dens(c,S.pet.cond==='ckd'?'ph':'f'); return isFinite(v) ? v : 99; };
+  const D = dx(), ro = rxOrder(), rx = c => { const i = ro.indexOf(c.rx); return i<0 ? 9 : i; }, by = c => { const v = dens(c,D.ckd&&!D.low?'ph':'f'); return isFinite(v) ? v : 99; };
   const rank = Object.fromEntries(brands().map((b,i)=>[b[0],i])), w = words(), a = CATALOG.filter(c=>c.species===S.pet.species && (!UI.brand||c.brand===UI.brand) && w.every(x=>`${c.brand} ${c.name} ${c.life||''} ${c.form||''} ${c.purpose||''}`.toLowerCase().replace(/\s+/g,' ').includes(x)))
     .sort((a,b)=>rx(a)-rx(b)||(rx(a)<9 && by(a)-by(b))||rank[a.brand]-rank[b.brand]||a.name.localeCompare(b.name,'ko'));
   if(!a.length) return `<p class="sub" style="padding:18px 0">목록에 없어요. 아래 버튼을 눌러 포장지에 적힌 칼로리를 직접 넣어 주세요.</p>`;
   const item = c => `<button type="button" class="cr" data-act="pick:${esc(c.id)}">${c.purpose==='처방식'?tile('bagrx','h-lav'):c.purpose==='체중조절'?tile('baglow','h-mint'):tile('bag','h-butter')}<span class="n">${esc(c.name)}<small>${[c.brand,c.life,c.form==='건식'?'':c.form,RX[c.rx]||(c.purpose==='일반'?'':c.purpose)].filter(Boolean).map(esc).join(', ')}</small>${densText(c)}</span><span class="k">${fmt(+c.kcal_kg)}<small>kcal/kg</small></span></button>`;
   const top = a.filter(c=>rx(c)<9), rest = a.slice(top.length);
-  return top.length ? `<h3 class="lh">${COND[S.pet.cond]}에 맞춰 볼 처방식</h3>${top.map(item).join('')}${rest.length?`<h3 class="lh">그 밖의 사료</h3>${rest.map(item).join('')}`:''}` : rest.map(item).join('');
+  return top.length ? `<h3 class="lh">${D.name}에 맞춰 볼 처방식</h3>${D.ibd?`<p class="sub">${D.lf?'병원 기준에 따라 저지방 처방식을 먼저 보여 드려요.':'어떤 처방식이 맞는지는 아이마다 달라요.'} 먹어 온 사료를 보고 수의사와 정하세요.</p>`:''}${top.map(item).join('')}${rest.length?`<h3 class="lh">그 밖의 사료</h3>${rest.map(item).join('')}`:''}` : rest.map(item).join('');
 }
 function ingChips(){
   const w = words(), has = new Set(S.recipes[UI.ri].rows.map(r=>r.ing));
@@ -1036,7 +1074,7 @@ function planText(){
   const pl = planCalc(), c = pl.pc, lines = [`${who()} 급여표 (${md(today())})`,`체중 ${fmt(c.W,2)}kg${c.mode!=='maintain'&&c.W>c.target?`, 목표 ${fmt(c.target,1)}kg`:''}`,`하루 ${fmt(pl.T)} kcal, ${pl.meals}번에 나눠 주세요`,''];
   pl.src.forEach(s=>lines.push(`${s.name}: 한 끼 ${fg(s.g/pl.meals)}g (하루 ${fg(s.g)}g)`));
   pl.treats.filter(x=>x.c.daily>0).forEach(x=>{ const t = x.t, a = num(t.amt), pg = num(t.pieceG); lines.push(`${x.name}: 하루 ${fmt(a,1)}${t.amtUnit==='ea'?`개${pg?`(${fg(a*pg)}g)`:''}`:'g'}까지`); });
-  const b = balance(pl); if(b.K/b.T>=.8){ const p = pct100([...b.s,b.T-b.K]); lines.push('',`칼로리 비율: 단백질 ${p[0]}%, 지방 ${p[1]}%, 탄수화물 ${p[2]}%${p[3]?`, 성분 모름 ${p[3]}%`:''}`,...(S.pet.cond?[`${COND[S.pet.cond]} 기준: ${assess(pl,b).head}`]:[])); }
+  const b = balance(pl), D = dx(), known = b.K/b.T>=.8, p = pct100([...b.s,b.T-b.K]), more = [known&&`칼로리 비율: 단백질 ${p[0]}%, 지방 ${p[1]}%, 탄수화물 ${p[2]}%${p[3]?`, 성분 모름 ${p[3]}%`:''}`,D.any&&(known||D.ibd)&&`${D.name} 기준: ${(known?assess(pl,b):gut(pl)).head}`].filter(Boolean); if(more.length) lines.push('',...more);
   lines.push('','주방저울로 재서 주고, 2주 뒤에 체중을 다시 재 주세요.');
   if(HOSTED) lines.push('',`앱에서 이 급여표 열기: ${linkFor(S)}`);
   return lines.join('\n').replace(/\u00a0/g,' ');
@@ -1150,6 +1188,7 @@ const ACT = {
   species(k){ S.pet.species = k; UI.tab = 'pet'; save(); render(true); },
   sample(){ DB.list = DB.list.filter(p=>p.pet.species && !p.example); const p = samplePet(); DB.list.push(p); use(p.id); UI.tab = 'plan'; save(); render(true); },
   mine(){ DB.list = DB.list.filter(p=>!p.example); const p = newPet(); DB.list.push(p); use(p.id); UI.tab = 'pet'; save(); render(true); },
+  dx(k){ const p = S.pet, d = dx(); if(!k) p.cond = p.ibd = ''; else if(k==='ibd') p.ibd = d.ibd ? '' : 'cie'; else { const a = d.panc!==(k==='panc'), c = d.ckd!==(k==='ckd'); p.cond = a&&c ? 'both' : a ? 'panc' : c ? 'ckd' : ''; } save(); render(); },
   bcs(n){ if(n<1||n>9) return; S.pet.bcs = +n; save(); outputs(); },
   adjset(n){ S.pet.adj = +n; S.pet.adjOn = ''; save(); outputs(); },
   adjstep(n){ const a = (+S.pet.adj||0)+ +n; if(a<-20) return toast('20%보다 더 줄이려면 수의사와 상의하세요.'); S.pet.adj = Math.min(30,a); save(); outputs(); },
@@ -1199,7 +1238,7 @@ document.addEventListener('click',e=>{
     const p = b.dataset.set, v = b.dataset.v; setp(p, p==='pet.meals'?+v:v);
     let m; if(m = p.match(/^foods\.(\d+)\.unit$/)) S.foods[m[1]].unitSet = true;
     if(m = p.match(/^recipes\.(\d+)\.st$/)) S.recipes[m[1]].rows.forEach(r=>{ r.st = v; });
-    save(); /\.(mode|basis)$|^pet\.(species|cond)$/.test(p) ? render() : outputs(); return;
+    save(); /\.(mode|basis)$|^pet\.(species|ibd)$/.test(p) ? render() : outputs(); return;
   }
   const [a,x,y] = b.dataset.act.split(':'); ACT[a]?.(x,y,b);
 });
