@@ -154,6 +154,9 @@
 </div>
 <script src="/nav.js" defer></script>
 <script src="/sub.js" defer></script>
+<script id="go-js">/* ?go=구역 으로 들어오면 그 구역으로 이동 (광고 링크용, 주소는 바꾸지 않음) */
+(()=>{const g=new URLSearchParams(location.search).get('go');if(!['diabetes'].includes(g))return;const move=()=>{const el=document.getElementById(g);if(el)el.scrollIntoView({behavior:'instant'})};move();addEventListener('load',move);})();
+</script>
 <script src="//wcs.pstatic.net/wcslog.js"></script>
 <script src="/naver-wcs.js"></script>
 </body></html>
