@@ -36,6 +36,9 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .soft{background:var(--soft)}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.6vw,64px);align-items:start}
 .kicker{margin:0 0 10px;color:var(--acc);font-weight:700;font-size:var(--t7)}
+h1 .kicker{display:block;line-height:1.65;letter-spacing:normal}
+br.m{display:none}
+@media(max-width:860px){br.m{display:inline}}
 .lead{margin:14px 0 0;max-width:38em;color:var(--mute);font-size:var(--t5);text-wrap:pretty}
 .txt{margin:14px 0 0;max-width:44em;text-wrap:pretty}
 .txt+.txt{margin-top:10px}
@@ -94,6 +97,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 /* 안내판: 진료 안내 바로가기와 휴대폰 메뉴가 같은 모양을 쓴다 */
 .dir{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:var(--r);background:var(--line);overflow:hidden}
 .dir a{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:56px;padding:12px 18px;background:var(--card);text-decoration:none;transition:background .2s}
+#find .dir a{justify-content:flex-start}
 .dir a:hover{background:var(--soft)}
 .dir a:focus-visible{outline-offset:-3px}
 .dir b{font-size:var(--t6);font-weight:700;line-height:1.4}
