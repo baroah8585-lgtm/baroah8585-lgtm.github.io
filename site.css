@@ -316,11 +316,14 @@ td small{display:block;margin-top:2px;color:var(--mute);font-weight:400;font-siz
 .notice b{color:var(--ink)}
 .notice a{display:inline-block;margin:-7px 0;padding:7px 0;font-weight:700;color:var(--acc);white-space:nowrap}
 .soft .notice{background:var(--card)}
-.warn{margin:16px 0 0;padding:16px 20px;border-left:4px solid var(--acc);border-radius:var(--r2);background:var(--soft);text-wrap:pretty}
+/* 안내문: 일반 안내는 가는 줄로만 나누고, 급한 신호는 남색 판에 쓴다. 왼쪽에 색 줄을 세운 상자는 쓰지 않는다. */
+.warn{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 32px;margin:24px 0 0;padding:20px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);color:var(--mute);text-wrap:pretty}
 .warn:first-child{margin-top:0}
-.warn b{display:block;margin-bottom:4px}
-.warn.urgent{border-left-color:#d9680a;background:#fff4e8}.warn.urgent b{color:#9a4700}
-.soft .warn:not(.urgent){background:var(--card)}
+.warn b{color:var(--ink);font-size:var(--t4);font-weight:800;line-height:1.45;letter-spacing:-.02em}
+.warn.urgent{padding:var(--pad);border:0;border-radius:var(--r);background:var(--navy);color:#d5deeb}
+.warn.urgent b{color:#fff}
+.split .warn{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.warn{grid-template-columns:minmax(0,1fr)}}
 
 /* 자주 묻는 질문 */
 .faq h2{margin-bottom:var(--top)}
