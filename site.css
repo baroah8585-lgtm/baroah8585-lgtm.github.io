@@ -482,6 +482,7 @@ body:not(.sub) .back,body.sub #feebox>summary,body.sub #pvbox>summary{display:no
 
 /* 쇼츠 영상: 표지 카드와, 누르면 뜨는 재생 창 */
 .vds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+@media(min-width:861px){.vds.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}.vds.c2.r>li{grid-column:2}}
 .vd{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;height:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;transition:border-color .2s}
 .vd:hover{border-color:var(--acc)}
 .vd-t{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:12px;background:var(--soft)}
