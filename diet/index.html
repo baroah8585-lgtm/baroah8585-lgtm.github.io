@@ -158,6 +158,10 @@ details summary .chev{transition:transform .15s}
 details[open]>summary .chev{transform:rotate(180deg)}
 .db{display:grid;gap:12px;padding-top:6px;font-size:15px}
 .db ul{padding-left:20px;display:grid;gap:6px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:h}
+.how>li{counter-increment:h;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:start} .how>li>*{grid-column:2}
+.how>li::before{content:counter(h);grid-area:1/1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:600} .how h3{min-height:28px}
+.fac{width:100%;border-collapse:collapse;margin-top:4px} .fac th,.fac td{padding:7px 8px;border-top:1px solid var(--line);text-align:center;font-weight:400} .fac tr:first-child>*{border-top:0;color:var(--muted)} .fac th:first-child{text-align:left} .fac .on{background:var(--soft);font-weight:600} .fac td.on{box-shadow:inset 0 0 0 2px var(--edge);border-radius:8px}
 
 /* 첫 화면 */
 .start{background:none;border-radius:0;min-height:calc(100vh - 58px);min-height:calc(100dvh - 58px);align-content:center;gap:18px;padding-block:8px 28px}
@@ -198,6 +202,13 @@ details[open]>summary .chev{transform:rotate(180deg)}
 /* 목표 */
 .goal{font-family:var(--display);font-size:26px;line-height:1.3}
 
+/* 체형별 하루 칼로리. 왼쪽 칸은 위에서 체형을 고르는 줄과 같은 색 */
+.der{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 3px;text-align:center;line-height:1.3} .der th,.der td{padding:8px 3px;font-weight:400} .der thead th{padding-block:0 2px;font-size:14px;color:var(--muted)}
+.der th:first-child{width:27%} .der thead th:nth-child(2){width:19%} .der thead th:nth-child(3){width:22%}
+.der tbody tr>*{background:var(--sunken) padding-box} .der .bd{border-radius:14px;font-weight:600} .der small{display:block;font-size:14px;font-weight:400;color:var(--muted)} .der .bd small{color:inherit} .der b{font-size:18px;font-weight:600} .der .bd b{display:block;font-size:20px}
+.der tbody th:not(.bd){border-left:5px solid var(--surface);border-radius:17px 0 0 17px} .der td:last-child{border-radius:0 12px 12px 0} .der tbody+tbody tr:first-child>*{border-top:5px solid var(--surface)}
+.der .on>*:not(.bd){background-color:var(--soft);font-weight:600;box-shadow:inset 0 2px var(--edge),inset 0 -2px var(--edge)} .der .on>th:not(.bd){box-shadow:inset 0 2px var(--edge),inset 0 -2px var(--edge),inset 2px 0 var(--edge)} .der .on>td:last-child{box-shadow:inset 0 2px var(--edge),inset 0 -2px var(--edge),inset -2px 0 var(--edge)}
+
 /* 먹는 것 */
 .item{border:2px solid var(--t);border-radius:22px;background:var(--t);overflow:hidden}
 .item.on{border-color:var(--m);background:var(--surface)}
@@ -206,7 +217,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .ih .nm{grid-column:2;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .ih .sb{grid-column:2;font-size:14px;color:var(--muted)}
 .ih .rt{grid-area:1/3/3/4;text-align:right;font-size:14px;color:var(--muted);line-height:1.3}
-.ih .rt b{display:block;font-size:20px;color:var(--ink);font-weight:600}
+.ih .rt b{display:block;font-size:20px;color:var(--ink);font-weight:600} .ih .rt small{display:block;font-size:14px}
 .ih .chev{grid-area:1/4/3/5;color:var(--muted);transition:transform .15s}
 .ih[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .ih:focus-visible{outline-offset:-4px;border-radius:20px}
@@ -228,12 +239,25 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .hero .bowl{width:100%;max-width:292px;margin-inline:auto}
 .hero .btn{--f:var(--surface)}
 .give{background:var(--surface);border-radius:24px;padding:2px 14px}
-.hr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)} .hr:first-child{border-top:0}
+.hr{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)} .hr:first-child{border-top:0}
 .hr .tile{box-shadow:inset 0 0 0 3px var(--m)} .hr .tile .pi{width:30px;height:30px}
-.hr .n{line-height:1.35;overflow-wrap:anywhere} .hr .n small{display:block;font-size:14px;color:var(--muted)}
-.hr .g{text-align:right;font-size:14px;line-height:1.2;color:var(--muted);white-space:nowrap} .hr b{display:block;font-size:42px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--ink)} .hr b small{font-size:20px;letter-spacing:0;margin-left:3px}
-.hr.t b{font-size:28px} .hr.t .tile{box-shadow:none}
+.hr .n{flex:1 1 150px;line-height:1.35;overflow-wrap:anywhere} .hr .n small{display:block;font-size:14px;color:var(--muted)}
+/* 한 끼 칸은 먹는 것의 색, 하루 칸은 옅은 바탕. 넓으면(인쇄) 이름 옆에, 좁으면 이름 아래에 놓인다 */
+.q{flex:1 1 236px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.q>span{display:grid;align-content:space-between;gap:2px;padding:9px 12px 10px;border-radius:16px;background:var(--sunken);font-size:14px;line-height:1.3} .q .q1{background:var(--t);font-weight:600}
+.q i{display:flex;align-items:center;gap:5px;font-style:normal} .q .pi{width:20px;height:20px}
+.q b{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.02em} .q .q1 b{font-size:40px;line-height:1} .q b small{font-size:18px;letter-spacing:0;margin-left:3px}
+.hr.t .n{flex-basis:80px} .hr.t .q{flex:0 0 calc(50% - 4px);margin-left:auto;grid-template-columns:minmax(0,1fr)} .hr.t .tile{box-shadow:none}
 .fact{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px} .fact span{display:inline-flex;align-items:center;gap:5px} .fact .pi{width:22px;height:22px}
+/* g을 정한 기준: 하루 칼로리와 그 식 */
+.base{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 12px;padding:14px 0 13px;line-height:1.4} .base b{font-weight:600} .base .v{font-size:20px;line-height:1.2;white-space:nowrap} .base p{grid-column:1/-1;font-size:14px;color:var(--muted)}
+/* 단계별 급여표: 한 끼 칸은 먹는 것의 색 */
+.days{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 8px;border-top:1px solid var(--line)}
+.days th,.days td{padding:0 0 0 6px;text-align:left;font-weight:400;line-height:1.3} .days th:first-child{width:86px;padding:0;white-space:nowrap} .days thead th{font-size:14px;color:var(--muted);padding-left:14px}
+.days tbody th{font-weight:600} .days small{display:block;font-size:14px;font-weight:400;color:var(--muted);white-space:normal}
+.days td span{display:block;padding:7px 10px;border-radius:14px;background:var(--sunken)} .days .k span{background:var(--t)} .days span+span{margin-top:4px} .days i{font-style:normal;font-size:14px;overflow-wrap:anywhere} .days b{font-size:20px;font-weight:600} .days .k b{font-size:24px}
+@media(max-width:359px){.days td span{padding-inline:8px} .days b{font-size:18px} .days .k b{font-size:21px}}
+.ask{gap:16px} .ck{list-style:none;padding:0;display:grid;gap:14px}
 .po{display:none}
 @media(min-width:620px){.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}}
 .tr{display:grid;grid-template-columns:46px minmax(0,1fr) 156px;gap:10px 12px;align-items:center}
@@ -317,7 +341,9 @@ dialog::backdrop{background:rgb(20 58 49/.5)}
   nav,.ans,.petb,.noprint,#toast,.eg,.stp,.meter,footer p+p{display:none!important}
   body{background:#fff;padding:0;zoom:.78} header{padding:0!important} footer{padding-block:4px} main{gap:0;padding:0} .hero .bowl{--head:#fff;--cup:#e9f3ef;--cup2:#cfe0d9;max-width:180px} .bal{gap:12px} .nb{grid-template-columns:140px minmax(0,340px)} .nl div{padding:4px 0} .nrs{grid-template-columns:1fr 1fr;gap:12px 28px} .r5{gap:9px 28px} .r5 .nr{padding-top:9px;gap:6px} .r5 .cnt{order:-1;grid-column:1/-1}
   section,header,.hero{background:#fff!important;color:#000!important;padding:10px 0;border-radius:0} header .col,footer{padding-inline:0} .give{padding-inline:0}
-  .hr small,.sub,footer{color:#333!important} .hr{border-color:#999} .pi,.tile,.bowl,.nb,.nl i,.rb,.rb i,.rb u,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact} .po{display:block}
+  .hero .hg{grid-template-columns:150px minmax(0,1fr)} .hero .hg .bowl{max-width:150px} .hr{padding:6px 0;border-color:#999} .hr .n{flex-basis:100px} .q{flex:0 0 310px} .hr.t .q{flex-basis:151px} .q>span{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;border:1px solid #999;white-space:nowrap} .q .pi{display:none} .q b,.hr.t b{font-size:22px} .q .q1 b{font-size:32px} .hero .note{border:1px solid #999}
+  .days{border-spacing:0 3px;border-color:#999} .days td span{border:1px solid #999;padding:2px 10px} .days tbody small{display:inline;margin-left:6px} .days th:first-child{width:270px} .days td span{display:inline-block;margin:0 6px 0 0} .hero .hg.st{display:block} .hg.st .bowl{display:none} .hg.st .give{display:flex;flex-wrap:wrap;gap:0 20px} .hg.st .hr{flex:1 1 40%;border-top:0} .hg.st .hr{padding:3px 0} .hg.st .tile{width:34px;height:34px;border-radius:11px} .hg.st .tile .pi{width:23px;height:23px} .hg.st .base{flex:1 0 100%} .base{display:block;padding:2px 0 6px} .base b,.base p{display:inline;margin-right:6px} .base p{color:#333} .days{flex:1 0 100%} .ck{grid-template-columns:1fr 1fr;gap:6px 28px} .ck p{line-height:1.45}
+  .hr small,.days small,.days thead th,.sub,footer{color:#333!important} .pi,.tile,.bowl,.nb,.nl i,.rb,.rb i,.rb u,.pill{print-color-adjust:exact;-webkit-print-color-adjust:exact} .po{display:block}
 }
 </style>
 </head>
@@ -442,7 +468,7 @@ const newRow = () => ({ing:'chb',st:'raw',amt:'',unit:'g',pct:'',cname:'',ckcal:
 const newRecipe = () => ({id:uid(),name:'',mode:'grams',st:'raw',rows:[],cooked:'',total:'',share:''});
 const newTreat = () => ({id:uid(),name:'',basis:'100g',kcal:'',pieceG:'',amt:'1',amtUnit:'ea',p:'',f:'',fi:'',ash:'',moist:'',ph:''});
 const newPet = () => ({id:uid(),example:false,
-  pet:{species:'',name:'',weight:'',bcs:'',neutered:'y',activity:'normal',goal:'auto',target:'',meals:2,adj:0,adjOn:'',cond:'',ckd:'late',ibd:''},
+  pet:{species:'',name:'',weight:'',bcs:'',neutered:'y',activity:'normal',goal:'auto',target:'',meals:2,adj:0,adjOn:'',cond:'',ckd:'late',ibd:'',eat:''},
   foods:[],recipes:[],treats:[],log:[]});
 const row = (ing,amt,unit='g') => ({...newRow(),ing,amt,unit});
 const samplePet = () => { const p = newPet(), d = n => addDays(today(),-n); return {...p,example:true,
@@ -466,7 +492,7 @@ function fixPet(x){
   const p = {id:id(x.id),example:x.example===true && !x.check,
     pet:{species:one(q.species,['dog','cat'],''),name:str(q.name,20),weight:str(q.weight,8),bcs:bcs>=1&&bcs<=9?bcs:'',
       neutered:one(q.neutered,['y','n'],'y'),activity:one(q.activity,['low','normal','high'],'normal'),
-      goal:one(q.goal,['auto','loss','gentle','maintain'],'auto'),target:str(q.target,8),meals:one(+q.meals,[1,2,3,4],2),adj:isFinite(adj)?Math.max(-50,Math.min(50,adj)):0,adjOn:str(q.adjOn,10),cond:one(q.cond,['panc','ckd','both'],''),ckd:one(q.ckd,['early','late'],'late'),ibd:one(q.ibd,['cie','ple'],'')},
+      goal:one(q.goal,['auto','loss','gentle','maintain'],'auto'),target:str(q.target,8),meals:one(+q.meals,[1,2,3,4],2),adj:isFinite(adj)?Math.max(-50,Math.min(50,adj)):0,adjOn:str(q.adjOn,10),cond:one(q.cond,['panc','ckd','both'],''),ckd:one(q.ckd,['early','late'],'late'),ibd:one(q.ibd,['cie','ple'],''),eat:one(q.eat,['ok','low','hl'],'')},
     foods:arr(x.foods).map(f=>({id:id(f.id),name:str(f.name),mode:one(f.mode,['label','ga'],'label'),kcal:str(f.kcal,8),unit:one(f.unit,['kg','100g'],'kg'),unitSet:!!f.unitSet,...five(f),share:str(f.share,6),source:str(f.source,300),checked:str(f.checked,10),note:str(f.note,120)})).filter(f=>f.name||f.kcal||f.p||f.f),
     recipes:arr(x.recipes).map(r=>({id:id(r.id),name:str(r.name),mode:one(r.mode,['grams','ratio'],'grams'),st:one(r.st,['raw','cooked'],'raw'),cooked:str(r.cooked,8),total:str(r.total,8),share:str(r.share,6),
       rows:arr(r.rows).map(w=>({ing:INGMAP[w.ing]?w.ing:'custom',st:one(w.st,['raw','cooked'],'raw'),amt:str(w.amt,8),unit:one(w.unit,['g','ea'],'g'),pct:str(w.pct,6),cname:str(w.cname,30),ckcal:str(w.ckcal,6),cp:str(w.cp,6),cf:str(w.cf,6),cc:str(w.cc,6)}))})),
@@ -543,17 +569,28 @@ const gaFields = (p,ash,moist) => `<div class="ga">${inp(`${p}.p`,'조단백',{u
 const nutDet = (p,x) => det(`d-nut-${x.id}`,has(x.p)?'성분 보기':'성분도 넣기',`<p class="sub">${x.source?'목록에 있는 성분이에요. 포장지와 다르면 고쳐 주세요.':'포장지의 등록 성분을 넣으면 급여표에서 단백질, 지방, 탄수화물 비율을 볼 수 있어요.'}</p>${gaFields(p,'','')}`);
 
 /* ---------- 계산 ---------- */
-function petCalc(){
-  const p = S.pet, W = num(p.weight), bcs = +p.bcs, cat = p.species==='cat';
+// 하루 칼로리(DER) = RER × 계수. [강아지, 고양이, 이름]. 감량과 유지 값은 AAHA 2021과 MSD 수의 매뉴얼에 있고, gentle과 고양이 high는 두 자료의 범위 안에서 골랐다
+const FACTOR = {loss:[1,.8,'감량'],gentle:[1.2,1,'천천히 감량'],low:[1.4,1,'유지, 활동량 적음'],y:[1.6,1.2,'유지, 중성화함'],n:[1.8,1.4,'유지, 중성화 안 함'],high:[2,1.6,'유지, 활동량 많음']}, MODE = {loss:'감량',gentle:'천천히 감량',maintain:'유지'};
+/* 못 먹던 아이(slow)와 마른 아이(up)는 지금 체중에서 시작해 단계마다 올린다. 이상 체중이 지금보다 가벼우면 이상 체중에서 시작한다.
+   못 먹던 아이에게는 감량할 때 줄여 둔 조정 값(adj)을 쓰지 않는다.
+   RAMP는 첫날부터 RER의 몇 배를 주는지. 강아지는 ASPCApro의 마른 강아지 급여법(1/3, 2/3, 전부, 7일 뒤 DER, 14일 뒤 이상 체중 DER), 고양이는 MSD 수의 매뉴얼 지방간 편(25%에서 3~5일에 걸쳐 전부). UP은 살을 찌울 때 한 번에 올리는 한도로, ASPCApro가 이상 체중을 지금보다 20~30% 무겁게 잡는 것을 따랐다.
+   GAIN은 살찌우기 계수의 가장 낮은 값. Today's Veterinary Nurse 2022의 표에 이상 체중 RER의 1.2~1.8배로 나온다. 유지 계수가 이보다 낮은 것(활동량이 적은 고양이 1.0)만 올려 쓴다 */
+const RAMP = {dog:[1/3,2/3,1],cat:[.25,.5,.75,1]}, RAMPN = {dog:['의 1/3','의 2/3',' 전부'],cat:['의 25%','의 50%','의 75%',' 전부']}, UP = 1.3, GAIN = 1.2;
+// 요즘 밥을 먹는지. 고르지 않았으면 1단계(심하게 마름)는 굶은 아이로 본다. ASPCApro는 먹던 기록이 없는 마른 강아지를 이렇게 시작한다
+const eatOf = p => p.eat || (+p.bcs===1 ? 'low' : 'ok');
+function petCalc(o){   // o를 주면 그 값만 바꿔서 계산한다(체형별 표)
+  const p = o ? {...S.pet,...o} : S.pet, W = num(p.weight), bcs = +p.bcs, cat = p.species==='cat';
   if(!W || !bcs || !p.species) return null;
   const ideal = W*100/(100+(bcs-5)*10);
-  const target = num(p.target) || ideal;
-  const mode = p.goal==='auto' ? (bcs>=6 ? 'loss' : 'maintain') : p.goal;
-  const maint = p.activity==='low' ? (cat?1.0:1.4) : p.activity==='high' ? (cat?1.6:2.0) : (p.neutered==='y' ? (cat?1.2:1.6) : (cat?1.4:1.8));
-  const factor = mode==='loss' ? (cat?0.8:1.0) : mode==='gentle' ? (cat?1.0:1.2) : maint;
-  const rer = 70*Math.pow(target,0.75);
-  const adj = parseFloat(p.adj) || 0;
-  return {W,bcs,cat,ideal,target,mode,factor,rer,adj,kcal:rer*factor*(1+adj/100)};
+  const target = num(p.target) || ideal, slow = eatOf(p)!=='ok';
+  const mode = slow ? 'maintain' : p.goal==='auto' ? (bcs>=6 ? 'loss' : 'maintain') : p.goal;
+  const fk = mode!=='maintain' ? mode : p.activity==='low'||p.activity==='high' ? p.activity : p.neutered==='y' ? 'y' : 'n';
+  const up = mode==='maintain' && bcs<=3 && target>W, factor = Math.max(up?GAIN:0,FACTOR[fk][cat?1:0]), aim = up ? Math.min(target,W*UP) : target, from = Math.min(W,target);
+  const rer = 70*Math.pow(aim,0.75), r0 = 70*Math.pow(from,0.75);
+  const adj = slow ? 0 : parseFloat(p.adj) || 0, kcal = rer*factor*(1+adj/100), d0 = r0*factor*(1+adj/100);
+  const der = (d,kcal,w) => ({d,kcal,der:1,by:`${fmt(w,1)}kg의 RER ×\u00a0${factor.toFixed(1)}${adj?` ×\u00a0${fmt(1+adj/100,2)}`:''}`});
+  const ramp = RAMP[p.species], n = ramp.length, steps = slow ? [...ramp.map((f,i)=>({d:i<n-1 ? `${i+1}일째` : `${n}~7일째`,kcal:r0*f,by:'RER'+RAMPN[p.species][i]})),...(kcal-d0<.5 ? [der('8일째부터',kcal,from)] : [der('8~14일째',d0,from),der('15일째부터',kcal,aim)])] : up ? [der('첫 주',d0,from),der('둘째 주부터',kcal,aim)] : null;
+  return {W,bcs,cat,ideal,target,mode,fk,factor,rer,adj,kcal,slow,hl:cat&&p.eat==='hl',up,aim,from,r0,d0,steps};
 }
 function foodPerG(f){
   if(f.mode==='label'){ const k = num(f.kcal); return f.unit==='kg' ? k/1000 : k/100; }
@@ -594,8 +631,8 @@ function pcts(raws){
 }
 function planCalc(){
   const pc = petCalc(); if(!pc) return null;
-  const T = pc.kcal, meals = +S.pet.meals||2;
-  const treats = S.treats.map((t,i)=>({t,i,name:t.name||(S.treats.length>1?`간식 ${i+1}`:'간식'),c:treatCalc(t)}));
+  const T = pc.kcal, meals = pc.slow ? 4 : +S.pet.meals||2;   // 다시 먹이는 동안은 조금씩 네 번, 간식은 쉰다
+  const treats = (pc.slow ? [] : S.treats).map((t,i)=>({t,i,name:t.name||(S.treats.length>1?`간식 ${i+1}`:'간식'),c:treatCalc(t)}));
   const treatK = treats.reduce((s,x)=>s+x.c.daily,0), mainK = Math.max(0,T-treatK);
   const src = [
     ...S.foods.map((f,i)=>({kind:'사료',hue:hue('foods',i),it:f,name:foodName(f,i),perG:foodPerG(f),raw:f.share,path:`foods.${i}.share`})),
@@ -603,8 +640,19 @@ function planCalc(){
   ].filter(s=>s.perG>0);
   const pp = pcts(src.map(s=>s.raw));
   src.forEach((s,i)=>{ s.pct = pp[i]; s.kcal = mainK*s.pct/100; s.g = s.kcal/s.perG; });
-  return {pc,T,treatK,mainK,src,treats,treatPct:T?treatK/T*100:0,meals};
+  const steps = pc.steps && pc.steps.map(x=>({...x,src:src.map(s=>{ const kcal = Math.max(0,x.kcal-treatK)*s.pct/100; return {...s,kcal,g:kcal/s.perG}; })}));
+  return {pc,T,treatK,mainK,src,treats,treatPct:T?treatK/T*100:0,meals,steps,now:steps ? steps[0] : {d:'',kcal:T,src,der:1}};   // now는 지금 줄 양(단계가 있으면 첫 단계)
 }
+const FN = c => c.up ? '살찌우기' : MODE[c.mode];   // 계수 이름은 체형을 따라간다. 마르면 살찌우기, 4~5단계는 유지, 6단계부터 감량
+// g을 정한 기준. 급여표와 보내는 글에 같은 문장을 쓴다
+function basis(c){
+  const own = num(S.pet.target)?'목표':'이상', kg = v => fmt(v,1)+'kg', f = `${FN(c)} 계수 ${c.factor.toFixed(1)}${c.adj?` × 조정 ${fmt(1+c.adj/100,2)}`:''}`, eul = /[2459]$/.test(f)?'를':'을';
+  const w0 = `${c.from===c.W?'지금':own} 체중 ${kg(c.from)}의 RER`, w1 = `${kg(c.aim)}의 RER ${fmt(c.rer)} kcal`;
+  return c.slow ? `${w0}은 ${fmt(c.r0)} kcal예요. 8일째부터 ${f}${eul} 곱${c.kcal-c.d0<.5?'':`하고, 15일째부터는 ${w1}에 곱`}해요.`
+    : c.up ? `첫 주는 ${w0} ${fmt(c.r0)} kcal, 둘째 주부터는 ${w1}에 ${f}${eul} 곱해요.` : `${own} 체중 ${kg(c.target)}의 RER ${fmt(c.rer)} kcal × ${f}`;
+}
+const shortOf = src => s => src.filter(x=>x.kind===s.kind).length===1 ? s.kind : s.name.length>9 ? s.name.slice(0,8)+'…' : s.name;
+const mealG = (s,m) => +(s.g/m).toFixed(s.g/m<10?1:0), dayG = (s,m) => fmt(mealG(s,m)*m,1);   // 하루 양은 저울로 재는 한 끼 양에 횟수를 곱해서 보여 준다(45g씩 두 번이면 90g)
 const amtText = t => `${fmt(num(t.amt),1)}${t.amtUnit==='ea'?'개':'g'}`;
 const foodName = (f,i) => f.name.trim() || (S.foods.length>1?`사료 ${i+1}`:'사료');
 const recipeName = (r,i) => r.name.trim() || (S.recipes.length>1?`화식 ${i+1}`:'화식');
@@ -702,7 +750,7 @@ function assess(pl,b){
   const o = {};
   { const v = per(b.p), d = day(b.p);
     if(ckd){ const [lo,hi] = kidBar('p'); o.p = {v:d,lo:g(lo),hi:g(hi),...(v<R.renal.p[0]*.85 ? {t:'warn',l:'적은 편이에요',down:1} : kid(v,'p')),txt:`하루 ${ab}${w(d)}. ${kidTxt('p',rg)}`}; if(o.p.mid) o.p.txt += ' 지금은 초기 신장 처방식 수준이에요.'; }
-    else { const floor = R.need.p*Math.pow(pl.pc.target,R.need.e), aim = Math.max(floor,loss?R.need.loss*pl.pc.target:0), k = d/floor, more = aim>floor*1.02, ok = d>=aim*.98, soft = !ok && k>=.98;
+    else { const floor = R.need.p*Math.pow(pl.pc.aim,R.need.e), aim = Math.max(floor,loss?R.need.loss*pl.pc.target:0), k = d/floor, more = aim>floor*1.02, ok = d>=aim*.98, soft = !ok && k>=.98;
       o.p = {v:d,lo:soft||ok?aim:floor,aim,soft,gap:floor-d,...(ok ? {t:'good',l:'충분해요'} : soft ? {t:'warn',l:'조금 더 필요해요',down:1} : k>=.85 ? {t:'warn',l:'조금 모자라요',down:1} : {t:'bad',l:'모자라요',down:1}),
         txt:`하루 ${ab}${w(d)}. ${ok ? (more ? `살을 빼는 동안 권하는 ${w(aim)}을 채워요.` : `최소량 ${w(floor)}을 채워요.`) : soft ? `최소량 ${w(floor)}은 채워요. 살을 빼는 동안에는 근육을 지키려고 ${w(aim)}까지 권해요.` : `최소량은 ${w(floor)}이에요.${more ? ` 살을 빼는 동안에는 ${w(aim)}까지 권해요.` : ''}`}`}; } }
   { const v = per(b.f), d = day(b.f), few = v<min*.98 ? {t:v<min*.8?'bad':'warn',l:'모자라요',down:1} : null;
@@ -760,14 +808,14 @@ function refText(loss){
 }
 // 살을 빼기 전에 수의사와 정해야 하는 병
 const careNote = D => (D.ckd||D.ibd) && petCalc().mode!=='maintain' ? note(`${D.ckd?'신부전이 있으면 단백질과 열량이 모자라지 않게 하는 것이 먼저예요. ':''}${D.ibd?'장질환이 있으면 살이 저절로 빠지기도 해요. ':''}살을 빼도 되는지 수의사와 꼭 정하고 시작하세요. <button type="button" class="txt noprint" data-act="keep">유지 칼로리로 바꾸기</button>`,D.ckd?'bad':'warn') : '';
-const noTreat = () => dx().ibd ? note('장질환이 있으면 처방식이 맞는지 보는 동안 간식도 멈춰요. 상으로 줄 것이 필요하면 하루 치 밥에서 조금 덜어 주세요.') : '';
+const noTreat = () => petCalc()?.slow ? note('다시 먹이는 동안은 간식을 쉬어요. 급여표에도 넣지 않아요.') : dx().ibd ? note('장질환이 있으면 처방식이 맞는지 보는 동안 간식도 멈춰요. 상으로 줄 것이 필요하면 하루 치 밥에서 조금 덜어 주세요.') : '';
 
 /* ---------- 그림 ---------- */
 const MK = {good:svg(3,'M5 12.5l4.500 4.500L19 7.500'),up:svg(3,'M12 19V6M6 11.500l6-6 6 6'),down:svg(3,'M12 5v13M6 12.500l6 6 6-6')};
 function donut(b,pc){
   const C = 2*Math.PI*56; let at = 0;
   const parts = [...b.s,b.T-b.K].map((k,i)=>({k:k/b.T,c:`var(--n${i<3?i+1:0})`,t:`${NN[i]||'성분 모름'} ${pc[i]}%`})).filter(x=>x.k>.004), gap = parts.length>1 ? 2.5 : 0;
-  return `<svg viewBox="0 0 140 140" role="img" aria-label="하루 칼로리 비율. ${parts.map(x=>x.t).join(', ')}">${parts.map(x=>{ const l = x.k*C, r = `<circle cx="70" cy="70" r="56" fill="none" stroke="${x.c}" stroke-width="25" stroke-dasharray="${Math.max(.5,l-gap).toFixed(2)} ${(C-Math.max(.5,l-gap)).toFixed(2)}" stroke-dashoffset="${(-at-gap/2).toFixed(2)}" transform="rotate(-90 70 70)"><title>${x.t}</title></circle>`; at += l; return r; }).join('')}<text x="70" y="71" text-anchor="middle" font-size="24" font-weight="600">${fmt(b.T)}</text><text x="70" y="88" text-anchor="middle" font-size="13" style="fill:var(--muted)">kcal</text></svg>`;
+  return `<svg viewBox="0 0 140 140" role="img" aria-label="하루 칼로리 비율. ${parts.map(x=>x.t).join(', ')}">${parts.map(x=>{ const l = x.k*C, r = `<circle cx="70" cy="70" r="56" fill="none" stroke="${x.c}" stroke-width="25" stroke-dasharray="${Math.max(.5,l-gap).toFixed(2)} ${(C-Math.max(.5,l-gap)).toFixed(2)}" stroke-dashoffset="${(-at-gap/2).toFixed(2)}" transform="rotate(-90 70 70)"><title>${x.t}</title></circle>`; at += l; return r; }).join('')}<text x="70" y="53" text-anchor="middle" font-size="13" style="fill:var(--muted)">하루</text><text x="70" y="76" text-anchor="middle" font-size="24" font-weight="600">${fmt(b.T)}</text><text x="70" y="92" text-anchor="middle" font-size="13" style="fill:var(--muted)">kcal</text></svg>`;
 }
 function rangeBar(r){
   if(r.lo==null) return ''; const m = Math.max(r.v,r.hi||r.lo*1.9)*1.1, x = v => (v/m*100).toFixed(1), u = r.unit||'g', d = v => fmt(v,v<9.95?1:0);
@@ -793,7 +841,7 @@ function topFig(sp,n,mark){
   const face = dog ? strokes('M224 118C216 158 218 206 232 240M386 118C394 158 392 206 378 240',11,'fig3')+shape('M282 14C282 6 328 6 328 14C328 26 316 34 305 34C294 34 282 26 282 14Z','fig3') : '';
   return figSvg(sp,610,1530,`${shape(g.b[i],'fig')}${face}${rib?strokes(dog?'M305 415V960M184 470H426M184 540H426M201 610H409':'M305 420V990M186 475H424M187 545H423M207 615H403',17,'paper',rib):''}${mark?strokes(g.m[i],26,'mark'):''}`);
 }
-function bowl(src,per,txt){   // 사료는 동그란 알갱이, 화식은 네모난 조각으로 그려서 색을 몰라도 구분된다
+function bowl(src,per,pre,txt){   // 사료는 동그란 알갱이, 화식은 네모난 조각으로 그려서 색을 몰라도 구분된다
   const sum = src.reduce((s,a)=>s+a.g,0)||1; let x = 92;
   const at = [[115,64],[124,53],[135,43],[147,35],[160,31],[173,35],[185,43],[196,53],[205,64],[136,60],[148,50],[160,45],[172,50],[184,60],[160,60],[148,66],[172,66]], cube = ['#fff3d9','#8bc977','#f5bd4f'];
   const parts = src.map((s,i)=>{ const a = x, b = x += 136*s.g/sum, bits = at.filter(p=>p[0]>a+4&&p[0]<b-4);
@@ -803,19 +851,23 @@ function bowl(src,per,txt){   // 사료는 동그란 알갱이, 화식은 네모
     ${src.length?`<g clip-path="url(#mound)">${parts}</g>`:''}
     <path d="M80 72H240C240 96 224 114 204 114H116C96 114 80 96 80 72Z" fill="var(--cup)"/><path d="M196 114H204C224 114 240 96 240 72H226C226 94 214 110 196 114Z" fill="var(--cup2)"/><rect x="75" y="67" width="170" height="11" rx="5.500" fill="var(--cup)"/><path d="M80 77.500H240" stroke="var(--cup2)" stroke-width="2" stroke-linecap="round"/>
     <g transform="translate(144 80)">${pic('paw').replace('class="pi "','class="pi" width="32" height="32"')}</g>
-    <rect x="72" y="115" width="176" height="9" rx="4.500" fill="var(--plate)"/><path d="M88 124H232L241 142C242.500 146 240 149 236 149H84C80 149 77.500 146 79 142Z" fill="var(--stand)"/><rect x="121" y="128" width="78" height="17" rx="6" fill="#fff"/>
-    <text x="160" y="141.500" text-anchor="middle" font-size="14" font-weight="600" fill="#213b35" style="font-family:var(--body)">${txt||`${fmt(total,1)} g`}</text></svg>`;
+    <rect x="72" y="115" width="176" height="9" rx="4.500" fill="var(--plate)"/><path d="M88 124H232L241 142C242.500 146 240 149 236 149H84C80 149 77.500 146 79 142Z" fill="var(--stand)"/><rect x="${pre?95:106}" y="128" width="${pre?130:108}" height="17" rx="6" fill="#fff"/>
+    <text x="160" y="141.500" text-anchor="middle" font-size="14" font-weight="600" fill="#213b35" style="font-family:var(--body)">${txt||`${pre?pre+' ':''}한 끼 ${fmt(total,1)} g`}</text></svg>`;
 }
 
 /* ---------- 값이 바뀔 때마다 다시 쓰는 부분 ---------- */
+const SLOW = '며칠 못 먹은 아이라면 이 양을 바로 주지 말고 병원에 먼저 알려 주세요.';   // 잘 먹는 저체중 아이에게
+const HOLD = '병원에서 검사하면서 늘리는 계획이에요. 집에서 혼자 시작하지 마세요. 기운이 없거나 비틀거리거나 숨이 가쁘거나 잇몸이 창백하면 바로 병원에 가세요.';   // 며칠 못 먹은 아이에게
+const SRC = {dog:['https://www.aspcapro.org/resource/feeding-protocol-nutrition-best-practices-emaciated-dogs','ASPCApro의 마른 강아지 급여법'],hl:['https://www.msdvetmanual.com/digestive-system/hepatic-diseases-of-small-animals/feline-hepatic-lipidosis','MSD 수의 매뉴얼의 고양이 지방간 편'],wsava:['https://www.vin.com/doc/?id=5124420','세계소동물수의사회(WSAVA) 학회 발표'],rfs:['https://www.mspca.org/clinical/refeeding-syndrome/','MSPCA-Angell 동물병원의 리피딩신드롬 글'],ple:['https://pmc.ncbi.nlm.nih.gov/articles/PMC9219819/','2022년 연구'],tvn:['https://todaysveterinarynurse.com/nutrition/veterinary-energy-calculations-and-proper-caloric-intake/','미국 수의간호 학술지(Today\'s Veterinary Nurse) 2022년 글']};
+const ref = k => `<a href="${SRC[k][0]}" target="_blank" rel="noopener">${SRC[k][1]}</a>`;
 const nutCheck = (n,perG) => n && Math.abs(n.k/perG-1)>.35 ? note(`성분으로 계산하면 100g에 약 ${fmt(n.k*100)} kcal라서 적힌 칼로리와 많이 달라요. 성분이나 단위를 확인해 주세요.`,'warn') : '';
 const OUT = {
   ans(){
     const pl = planCalc();
     if(!pl) return `<span class="a1">${num(S.pet.weight)?`${pic('tape')}체형을 골라 주세요`:`${pic('scale')}체중을 넣어 주세요`}</span><span class="a2">한 끼에 몇 g인지 여기에 나와요</span>`;
-    if(!pl.src.length) return `<span class="a1">${pic('bowl')}<span>하루 <b>${fmt(pl.T)}</b> kcal</span></span><span class="a2">먹는 것을 넣으면 g으로 바꿔 드려요</span>`;
-    const solo = k => pl.src.filter(s=>s.kind===k).length===1, short = s => solo(s.kind) ? s.kind : s.name.length>9 ? s.name.slice(0,8)+'…' : s.name;
-    return `<span class="a1">한 끼 ${pl.src.map((s,i)=>`<span>${i?'+ ':''}${pic(KIND[s.kind])}<span>${esc(short(s))} <b>${fg(s.g/pl.meals)}</b>g</span></span>`).join(' ')}</span><span class="a2">하루 ${pl.meals}번, 모두 ${fmt(pl.T)} kcal${pl.treatK?` (간식 ${fmt(pl.treatK)} 포함)`:''}</span>`;
+    const {d,kcal,src} = pl.now, when = d&&d+' ', short = shortOf(src);
+    if(!src.length) return `<span class="a1">${pic('bowl')}<span>${when}하루 <b>${fmt(kcal)}</b> kcal</span></span><span class="a2">먹는 것을 넣으면 g으로 바꿔 드려요</span>`;
+    return `<span class="a1">${when}한 끼 ${src.map((s,i)=>`<span>${i?'+ ':''}${pic(KIND[s.kind])}<span>${esc(short(s))} <b>${fg(s.g/pl.meals)}</b>g</span></span>`).join(' ')}</span><span class="a2">하루 ${pl.meals}번 모두 ${src.length<3?src.map(s=>`${src.length>1?esc(short(s))+' ':''}${dayG(s,pl.meals)}g`).join(' + ')+', ':''}${pl.now.der?'DER ':''}${fmt(kcal)} kcal${pl.treatK?` (간식 ${fmt(pl.treatK)} 포함)`:''}</span>`;
   },
   bcsd(){
     const n = +S.pet.bcs, sp = S.pet.species;
@@ -826,26 +878,47 @@ const OUT = {
       <dl><div><dt>갈비뼈</dt><dd>${d[0]}</dd></div><div><dt>허리</dt><dd>${d[1]}</dd></div><div><dt>${sp==='cat'?'배와 뱃살':'배'}</dt><dd>${d[2]}</dd></div></dl>
       <div class="two"><button type="button" class="btn" data-act="bcs:${n-1}" ${n===1?'disabled':''}>더 말랐어요</button><button type="button" class="btn" data-act="bcs:${n+1}" ${n===9?'disabled':''}>더 통통해요</button></div></div>`;
   },
+  ask(){
+    const cat = S.pet.species==='cat', E = eatOf(S.pet), no = E!=='ok';
+    return seg('','요즘 밥을 잘 먹나요?',[['ok','잘 먹어요','',!no],['low','며칠 못 먹었어요','',no]],{act:'eat',hint:no&&!S.pet.eat ? '1단계는 심하게 마른 상태라 굶은 아이처럼 천천히 시작해요. 그동안 잘 먹은 것이 확실하면 "잘 먹어요"를 고르세요.' : `${cat?'이틀':'3일'} 넘게 거의 못 먹었거나, 굶었는지 모르는 구조한 아이면 "며칠 못 먹었어요"를 고르세요.`})
+      +(no&&cat ? seg('','지방간(간부전)이라고 들었나요?',[['low','아니요','',E!=='hl'],['hl','네','',E==='hl']],{act:'fat',hint:'굶은 고양이, 특히 통통한 고양이에게 잘 생기는 병이에요. 모르면 "아니요"로 두세요.'}) : '')
+      +(no ? note('먼저 병원에 가세요. 굶던 아이에게 갑자기 많이 먹이면 혈액 속 인과 칼륨이 뚝 떨어져 위험할 수 있어요(리피딩신드롬). 급여표에는 병원에서 검사하면서 조금씩 늘리는 양이 나와요.','bad') : '');
+  },
   goal(){
     const c = petCalc(); if(!c) return '<p class="sub">체중을 넣고 체형을 고르면 목표 체중과 하루 칼로리가 나와요.</p>';
     let h = '';
     if((c.cat && c.W>15) || c.W>90) h += note('체중이 맞는지 확인해 주세요. 소수점이 빠지면 크게 달라져요.','warn');
-    if(c.mode!=='maintain' && c.W>c.target){
+    const own = num(S.pet.target), f1 = c.factor.toFixed(1), by = c.adj?` × 조정 ${fmt(1+c.adj/100,2)}`:'', w0 = c.from===c.W ? '지금' : own ? '목표' : '이상';
+    if(c.slow) h += `<p class="goal">다시 먹는 것이 먼저예요</p><p>첫날은 하루 <b>${fmt(c.steps[0].kcal)} kcal</b>만 주고, ${c.cat?4:3}일째에 <b>${fmt(c.r0)} kcal</b>까지 늘려요.</p><p class="sub">${w0} 체중 ${fmt(c.from,1)}kg의 RER ${fmt(c.r0)} kcal를 ${c.cat?'4일에 걸쳐 25%, 50%, 75%, 100%로':'3일에 걸쳐 1/3, 2/3, 전부로'} 늘려요. 8일째부터는 RER × ${FN(c)} 계수 ${f1}${by} = 하루 ${fmt(c.d0)} kcal예요.</p>`;
+    else if(c.up) h += `<p class="goal">천천히 살을 찌워요</p><p>하루 칼로리(DER)는 첫 주 <b>${fmt(c.d0)} kcal</b>, 둘째 주부터 <b>${fmt(c.kcal)} kcal</b>예요.</p><p class="sub">첫 주: 지금 체중 ${fmt(c.W,1)}kg의 RER ${fmt(c.r0)} kcal × ${FN(c)} 계수 ${f1}${by} = 하루 ${fmt(c.d0)} kcal<br>둘째 주부터: ${fmt(c.aim,1)}kg의 RER ${fmt(c.rer)} kcal × ${f1}${by} = 하루 ${fmt(c.kcal)} kcal</p>`;
+    else if(c.mode!=='maintain' && c.W>c.target){
       const ex = c.W-c.target, lo = c.cat?0.5:1, hi = c.cat?1:2, wk = r => fmt(Math.ceil(ex/(c.W*r/100)));
-      h += `<p class="goal">${fmt(c.W,2)}kg에서 ${fmt(c.target,1)}kg까지</p><p>${fmt(ex,1)}kg(${fmt(ex/c.W*100)}%)을 일주일에 ${lo}~${hi}%씩 줄이면 ${wk(hi)}~${wk(lo)}주쯤 걸려요. 하루 칼로리는 <b>${fmt(c.kcal)} kcal</b>예요.</p>`;
-    } else h += `<p class="goal">${c.mode==='maintain'?'지금은 유지가 목표예요':'목표 체중이에요'}</p><p>하루 칼로리는 <b>${fmt(c.kcal)} kcal</b>예요.</p>`;
+      h += `<p class="goal">${fmt(c.W,2)}kg에서 ${fmt(c.target,1)}kg까지</p><p>${fmt(ex,1)}kg(${fmt(ex/c.W*100)}%)을 일주일에 ${lo}~${hi}%씩 줄이면 ${wk(hi)}~${wk(lo)}주쯤 걸려요. 하루 칼로리(DER)는 <b>${fmt(c.kcal)} kcal</b>예요.</p>`;
+    } else h += `<p class="goal">${c.mode==='maintain'?'지금은 유지가 목표예요':'목표 체중이에요'}</p><p>하루 칼로리(DER)는 <b>${fmt(c.kcal)} kcal</b>예요.</p>`;
+    if(!c.steps) h += `<p class="sub">${own?'목표':'이상'} 체중 ${fmt(c.target,1)}kg의 RER ${fmt(c.rer)} kcal × ${MODE[c.mode]} 계수 ${f1}${by} = 하루 ${fmt(c.kcal)} kcal</p>`;
     if(c.adj) h += note(`하루 칼로리를 ${c.adj>0?'+':'−'}${fmt(Math.abs(c.adj))}% 조정한 값이에요. <button type="button" class="txt" data-act="adjset:0">조정 없애기</button>`);
     if(num(S.pet.target) && Math.abs(c.ideal/c.target-1)>.07) h += note(`지금 체형으로 보면 이상 체중은 약 ${fmt(c.ideal,1)}kg예요. <button type="button" class="txt" data-act="retarget">목표를 이 값으로 바꾸기</button>`);
     if(c.bcs<=3) h += note('저체중이에요. 다이어트 대상이 아니니, 살이 빠진 이유를 수의사와 먼저 확인하세요.','warn');
-    if(c.bcs>=8) h += note('비만 단계는 관절, 호흡, 당뇨 위험이 커요. 검진을 받고 감량을 시작하세요.','warn');
+    if(c.slow && c.bcs>=6) h += note('통통해도 지금은 살을 빼지 않아요. 감량은 다 나은 뒤에 시작하세요.','warn');
+    if(c.bcs>=8 && !c.slow) h += note('비만 단계는 관절, 호흡, 당뇨 위험이 커요. 검진을 받고 감량을 시작하세요.','warn');
     if(c.cat && c.mode!=='maintain') h += note('고양이는 굶거나 급하게 줄이면 지방간이 올 수 있어요. 하루 넘게 먹지 않으면 바로 병원에 가세요.','bad');
     return h+careNote(dx());
+  },
+  // 건강하고 잘 먹는 아이의 체형별 하루 칼로리. 계수는 저체중, 적정, 과체중부터로 나뉘고 단계마다의 차이는 계산 체중으로 들어간다. 병이 있거나 다시 먹이는 중이면 접어 둔다
+  ders(){
+    const c = petCalc(); if(!c) return '';
+    const p = S.pet, D = dx(), rows = [1,2,3,4,5,6,7,8,9].map(n=>petCalc({bcs:n,eat:'ok',goal:'auto',target:'',adj:0})), own = [num(p.target)&&'목표 체중',p.goal!=='auto'&&'진행 방식',c.adj&&'칼로리 조정'].filter(Boolean);
+    const row = (r,i,n,cls,m) => `<tr${r.bcs===c.bcs?' class="on" aria-current="true"':''}>${i?'':`<th scope="rowgroup" rowspan="${m}" class="bd ${cls}">${n}<small>${FN(r)}</small><b>×\u00a0${r.factor.toFixed(1)}</b></th>`}<th scope="row">${r.bcs}단계</th><td>${fmt(r.aim,1)}kg</td><td><b>${fmt(r.kcal)}</b> kcal${r.steps?`<small>첫 주 ${fmt(r.d0)}</small>`:''}</td></tr>`;
+    const t = `<p class="sub">건강하고 잘 먹는 ${fmt(c.W,2)}kg ${SPN[p.species]}(${p.neutered==='y'?'중성화함':'중성화 안 함'}, 활동량 ${({low:'적음',high:'많음'})[p.activity]||'보통'}) 기준이에요. 계산 체중의 RER에 계수를 곱해요.</p>
+      <table class="der"><thead><tr><th scope="col">체형과 계수</th><th scope="col">단계</th><th scope="col">계산 체중</th><th scope="col">하루(DER)</th></tr></thead>${[['저체중','warn',0,3],['적정','good',3,5],['과체중','warn',5,7],['비만','bad',7,9]].map(([n,cls,a,z])=>`<tbody>${rows.slice(a,z).map((r,i)=>row(r,i,n,cls,z-a)).join('')}</tbody>`).join('')}</table>
+      <p class="hint">단계마다 다른 것은 계수가 아니라 계산 체중이에요. 이상 체중을 쓰되, 1단계와 2단계는 지금보다 30% 무거운 체중까지만 올려요.</p>${own.length&&!c.slow&&Math.abs(rows[c.bcs-1].kcal-c.kcal)>=.5?note(`직접 정한 값(${own.join(', ')})이 있어서 급여표에는 이 표와 다른 ${fmt(c.kcal)} kcal를 써요.`):''}`;
+    return D.any||c.slow ? det('d-der','건강한 아이의 체형별 하루 칼로리(DER)',`${note([c.slow&&'지금은 급여표의 천천히 늘리는 계획이 먼저예요.',D.any&&`${D.name}이 있으면 수의사가 정한 양이 먼저예요.`].filter(Boolean).join(' '))}${t}`) : `<h3>체형별 하루 칼로리(DER)</h3>${t}`;
   },
   fsum(i){ const f = S.foods[i], g = foodPerG(f); return g ? `100g에 ${fmt(g*100)} kcal` : '칼로리를 넣어 주세요'; },
   rsum(i){ const c = recipeCalc(S.recipes[i]); return c.perG ? `100g에 ${fmt(c.perG*100)} kcal` : '재료와 양을 넣어 주세요'; },
   tsum(i){ const c = treatCalc(S.treats[i]); return !c.known ? '칼로리를 넣어 주세요' : c.missing ? '1개 무게를 넣어 주세요' : c.perPiece ? `1개에 ${fmt(c.perPiece,1)} kcal` : `100g에 ${fmt(c.perG*100)} kcal`; },
-  per(path){ const pl = planCalc(), s = pl?.src.find(s=>s.path===path); return s ? `한 끼<b>${fg(s.g/pl.meals)}g</b>` : ''; },
-  tper(i){ const t = S.treats[i], c = treatCalc(t); return c.daily ? `하루<b>${amtText(t)}</b>` : ''; },
+  per(path){ const pl = planCalc(), s = pl?.now.src.find(s=>s.path===path); return s ? `${pl.now.d&&pl.now.d+' '}한 끼<b>${fg(s.g/pl.meals)}g</b><small>하루 ${dayG(s,pl.meals)}g</small>` : ''; },
+  tper(i){ const t = S.treats[i], c = treatCalc(t); return petCalc()?.slow ? '지금은<b>쉬기</b>' : c.daily ? `하루<b>${amtText(t)}</b>` : ''; },
   nmf(i){ return esc(foodName(S.foods[i],i)); }, nmr(i){ return esc(recipeName(S.recipes[i],i)); }, nmt(i){ const t = S.treats[i]; return esc(t.name.trim()||(S.treats.length>1?`간식 ${i+1}`:'간식')); },
   food(i){
     const f = S.foods[i], g = foodPerG(f), k = num(f.kcal); if(!g) return '';
@@ -859,7 +932,7 @@ const OUT = {
   },
   recipe(i){
     const rc = S.recipes[i], c = recipeCalc(rc); if(!c.perG) return '';
-    let h = `<p class="r1"><b>완성된 화식 100g에 ${fmt(c.perG*100)} kcal</b></p>${c.finalG?`<p class="sub">전체 ${fmt(c.finalG)}g, ${fmt(c.totalK)} kcal</p>`:''}`;
+    let h = `<p class="r1"><b>완성된 화식 100g에 ${fmt(c.perG*100)} kcal</b></p>${c.finalG?`<p class="sub">만든 양 전체 ${fmt(c.finalG)}g, ${fmt(c.totalK)} kcal</p>`:''}`;
     if(rc.mode==='ratio' && Math.abs(c.sum-100)>0.5) h += note(`비율을 더하면 ${fmt(c.sum,1)}%예요. 100%로 맞춰서 계산했어요.`,'warn');
     if(rc.mode==='grams' && !num(rc.cooked)) h += note(`완성 무게가 비어 있어서 재료 무게를 더한 ${fmt(c.sumG)}g으로 계산했어요. 익히면 무게가 달라지니 완성 무게를 넣으면 더 정확해요.`);
     return h;
@@ -872,23 +945,28 @@ const OUT = {
     if(!c.ga) h += nutCheck(treatNut(S.treats[i]),c.perG);
     if(c.missing) h += note(`${S.treats[i].amtUnit==='ea'?'개수로':'g으로'} 계산하려면 1개 무게가 필요해요. 저울로 재거나, 포장지의 총 g을 개수로 나눠 넣어 주세요.`,'warn');
     if(c.ga) h += note(`성분으로 추정한 값이에요(100g에 약 ${fmt(c.perG*100)} kcal). 실제와 10%쯤 다를 수 있어요.${num(S.treats[i].moist)?'':' 수분이 비어 있으면 높게 나오니 꼭 넣어 주세요.'}`);
-    if(pc){ const b = pc.kcal*.1, m = [c.perPiece?`${fmt(b/c.perPiece,1)}개`:'', c.perG?`${fg(b/c.perG)}g`:''].filter(Boolean); if(m.length) h += note(`이 간식만 준다면 하루 최대 <b>${m.join('(')}${m.length>1?')':''}</b>까지예요. 간식은 하루 칼로리의 10%까지만 주세요.`); }
+    if(pc && !pc.slow){ const b = (pc.steps ? pc.steps[0].kcal : pc.kcal)*.1, m = [c.perPiece?`${fmt(b/c.perPiece,1)}개`:'', c.perG?`${fg(b/c.perG)}g`:''].filter(Boolean); if(m.length) h += note(`이 간식만 준다면 하루 최대 <b>${m.join('(')}${m.length>1?')':''}</b>까지예요. 간식은 하루 칼로리의 10%까지만 주세요.`); }
     return h;
   },
   hero(){
     const pl = planCalc();
     if(!pl) return `${bowl([],1)}<p>체중과 체형을 먼저 넣어 주세요.</p><button type="button" class="btn" data-act="tab:pet">${pic('scale')}체중과 체형 넣기</button>`;
-    if(!pl.src.length) return `${bowl([],1)}<p>하루 ${fmt(pl.T)} kcal예요. 사료나 화식을 넣으면 한 끼 양이 g으로 나와요.</p><button type="button" class="btn" data-act="tab:eat">${pic('bag')}먹는 것 넣기</button>`;
-    const line = (cls,k,name,sub,when,n,u) => `<div class="hr ${cls}">${tile(k)}<span class="n">${esc(name)}<small>${sub}</small></span><span class="g">${when} <b>${n}<small>${u}</small></b></span></div>`;
-    return `<div class="hg">${bowl(pl.src,pl.meals)}<div class="give">${pl.src.map(s=>line('h-'+s.hue,KIND[s.kind],s.name,`하루 ${fg(s.g)}g, ${fmt(s.kcal)} kcal`,'한 끼',fg(s.g/pl.meals),'g')).join('')}${pl.treats.filter(x=>x.c.daily>0).map(x=>line('t h-pink','treat',x.name,`${fmt(x.c.daily,1)} kcal`,'하루',fmt(num(x.t.amt),1),`${x.t.amtUnit==='ea'?'개':'g'}까지`)).join('')}</div></div>
-      <p class="fact"><span>${pic('clock')}하루 ${pl.meals}번</span> <span>${pic('scale')}주방저울로 재기</span> <span>${pic('calc')}모두 ${fmt(pl.T)}\u00a0kcal</span></p>`;
+    const c = pl.pc, st = pl.steps, m = pl.meals, top = c.slow ? note(HOLD,'bad') : c.bcs<=3 ? note(`저체중이에요. ${SLOW} <button type="button" class="txt noprint" data-act="eat:low">천천히 늘리는 계획 보기</button>`,'warn') : '';
+    if(!pl.src.length) return `${top}${bowl([],1)}<p>${pl.now.d&&pl.now.d+' '}하루 ${fmt(pl.now.kcal)} kcal예요. 사료나 화식을 넣으면 한 끼 양이 g으로 나와요.</p><button type="button" class="btn" data-act="tab:eat">${pic('bag')}먹는 것 넣기</button>`;
+    const one = (n,u) => `<span class="q1"><i>${pic('bowl')}한 끼</i> <b>${n}<small>${u}</small></b></span>`, day = (n,u) => `<span><i>${pic('cal')}하루 모두</i> <b>${n}<small>${u}</small></b></span>`;
+    const line = (cls,k,name,kcal,q) => `<div class="hr ${cls}">${tile(k)}<span class="n">${esc(name)}<small>하루 ${kcal} kcal</small></span> <span class="q">${q}</span></div>`;
+    const short = shortOf(pl.src), cell = (x,f) => x.src.map(s=>`<span class="h-${s.hue}">${pl.src.length>1?`<i>${esc(short(s))}</i> `:''}<b>${f(s)}</b>g</span>`).join('');
+    const base = `<div class="base"><b>하루 칼로리(DER)${st?' 기준':''}</b>${st?'':`<b class="v">${fmt(pl.T)} kcal</b>`}<p>${basis(c)}</p>${pl.treatK>=.5?`<p>간식 ${fmt(pl.treatK)} kcal를 뺀 나머지를 g으로 바꿨어요.</p>`:''}</div>`;
+    const days = () => `${pl.src.map(s=>`<div class="hr h-${s.hue}">${tile(KIND[s.kind])}<span class="n">${esc(s.name)}</span></div>`).join('')}<table class="days"><thead><tr><th scope="col">언제</th><th scope="col">한 끼</th><th scope="col">하루 모두</th></tr></thead><tbody>${st.map(x=>`<tr><th scope="row">${x.d}<small>${fmt(x.kcal)} kcal</small><small>${x.by}</small></th><td class="k">${cell(x,s=>fg(s.g/m))}</td><td>${cell(x,s=>dayG(s,m))}</td></tr>`).join('')}</tbody></table>`;
+    return `${top}<div class="hg${st?' st':''}">${bowl(pl.now.src,m,st&&(c.slow?'첫날':'첫 주'))}<div class="give">${base}${st ? days() : pl.src.map(s=>line('h-'+s.hue,KIND[s.kind],s.name,fmt(s.kcal),`${one(fg(s.g/pl.meals),'g')} ${day(dayG(s,pl.meals),'g')}`)).join('')}${pl.treats.filter(x=>x.c.daily>0).map(x=>line('t h-pink','treat',x.name,fmt(x.c.daily,1),day(fmt(num(x.t.amt),1),`${x.t.amtUnit==='ea'?'개':'g'}까지`))).join('')}</div></div>
+      <p class="fact"><span>${pic('clock')}하루 ${pl.meals}번${pl.meals>1?'에 나눠':''} 주기</span> <span>${pic('scale')}주방저울로 재기</span> ${c.slow ? `<span>${pic('treat')}간식은 쉬기</span>` : ''}</p>${c.slow?'<p>토하거나 남기면 다음 양으로 올리지 말고 병원에 알려 주세요.</p>':''}${c.slow&&!S.pet.eat?'<p class="noprint">1단계는 심하게 마른 상태라 천천히 늘려요. 그동안 잘 먹은 것이 확실하면 <button type="button" class="txt" data-act="eat:ok">보통 계획 보기</button></p>':''}`;
   },
   tk(i){ const t = S.treats[i], c = treatCalc(t); return !c.known||c.missing ? `<button type="button" class="txt" data-act="edit:${t.id}">칼로리 넣기</button>` : `하루 ${amtText(t)}, ${fmt(c.daily,1)} kcal`; },
   lim(){
     const pl = planCalc(); if(!pl) return '';
-    const max = pl.T*.1, over = pl.treatK>max+.05;
+    const max = pl.now.kcal*.1, over = pl.treatK>max+.05;
     return `<div class="meter ${over?'over':''}" role="img" aria-label="간식 한도 ${fmt(max)} kcal 가운데 ${fmt(pl.treatK)} kcal"><i style="width:${Math.min(100,pl.treatK/max*100)}%"></i></div>
-      <p class="sub" style="margin-top:8px">하루 간식 한도 ${fmt(max)} kcal 가운데 ${fmt(pl.treatK)} kcal를 써요.</p>${over?`<div style="margin-top:10px">${note(pl.treatK>=pl.T?'간식만으로 하루 칼로리를 넘었어요. 간식을 줄여 주세요.':'간식이 하루 칼로리의 10%를 넘었어요. 간식이 많으면 주식이 줄어 영양 균형이 깨져요.','bad')}</div>`:''}`;
+      <p class="sub" style="margin-top:8px">하루 간식 한도 ${fmt(max)} kcal 가운데 ${fmt(pl.treatK)} kcal를 써요.</p>${over?`<div style="margin-top:10px">${note(pl.treatK>=pl.now.kcal?'간식만으로 하루 칼로리를 넘었어요. 간식을 줄여 주세요.':'간식이 하루 칼로리의 10%를 넘었어요. 간식이 많으면 주식이 줄어 영양 균형이 깨져요.','bad')}</div>`:''}`;
   },
   bal(){
     const pl = planCalc(); if(!pl?.src.length) return '';
@@ -901,10 +979,41 @@ const OUT = {
     const pill = r => `<span class="pill ${r.t}">${r.t==='good'?MK.good:r.up?MK.up:r.down?MK.down:''}${r.l}</span>`;
     return `${say(a)}${fig}
       <div class="nrs ${a.rows.length>4?'r5':''}">${a.rows.map(r=>`<div class="nr ${r.cls||''}"><div class="hh"><h3>${pic(NPIC[r.name])}${r.name}</h3>${pill(r)}</div>${rangeBar(r)}<p class="sub">${r.txt}</p></div>`).join('')}</div>
-      <p class="hint">막대에서 색칠한 구간이 기준, 세로선이 지금이에요.${b.est?' 비어 있는 성분은 건식 사료의 보통값으로 계산했어요.':''}</p>
+      <p class="hint">${pl.steps?`${pl.steps[pl.steps.length-1].d} 먹는 하루 양으로 계산했어요. `:''}막대에서 색칠한 구간이 기준, 세로선이 지금이에요.${b.est?' 비어 있는 성분은 건식 사료의 보통값으로 계산했어요.':''}</p>
       ${miss.length?note(`${esc(miss[0].name)}${miss.length>1?' 등':''}의 성분을 몰라서 나머지와 비슷하다고 보고 계산했어요. <button type="button" class="txt noprint" data-act="nut:${miss[0].id}">성분 넣기</button>`):''}
       ${D.ckd && S.recipes.length ? note('화식으로 인을 낮추면서 다른 영양소까지 맞추기는 어려워요. 신장 환자용 레시피를 수의사에게 받으세요.','warn') : ''}
       <div class="noprint">${det('d-ref','이 기준은 어디서 왔나요?',refText(losing(pl.pc)))}</div>`;
+  },
+  how(){
+    const c = petCalc(); if(!c) return '<p class="sub">체중을 넣고 체형을 고르면 계산 과정을 보여 드려요.</p>';
+    const D = dx(), pl = planCalc(), s = pl.src.length===1 && pl.src[0], own = num(S.pet.target), pct = 100+(c.bcs-5)*10, kg = v => fmt(v,2), x = c.cat?1:0, a = (u,t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+    const by = c.bcs===5 ? '지금 체형이 이상적이라 지금 체중이 이상 체중이에요.' : `지금 ${kg(c.W)}kg이고 체형은 ${c.bcs}단계예요. 5단계에서 한 단계 ${pct>100?'올라갈':'내려갈'} 때마다 체중이 10%쯤 ${pct>100?'더':'덜'} 나가는 것으로 봐요. ${kg(c.W)} × 100 ÷ ${pct} = ${kg(c.ideal)}kg이에요.`;
+    const step = (t,p,more='') => `<li><h3>${t}</h3><p>${p}</p>${more}</li>`, f1 = c.factor.toFixed(1), adj = c.adj?` × ${fmt(1+c.adj/100,2)}(직접 조정)`:'', capped = c.aim<c.target-.005;
+    const fac = `<table class="fac"><tr><th scope="col">RER에 곱하는 수</th><th scope="col">강아지</th><th scope="col">고양이</th></tr>${Object.entries(FACTOR).map(([k,f])=>{ const g = c.up&&!MODE[k]; return `<tr><th scope="row" ${k===c.fk?'class="on"':''}>${g?f[2].replace('유지','살찌우기'):f[2]}</th>${[0,1].map(i=>`<td ${k===c.fk&&i===x?'class="on" aria-current="true"':''}>${Math.max(g?GAIN:0,f[i]).toFixed(1)}</td>`).join('')}</tr>`; }).join('')}</table>`;
+    const gainN = c.up ? ` 마른 아이를 살찌우는 계수는 ${ref('tvn')}에 1.2~1.8로 나와요. ${c.factor>1.8?`활동량이 많은 아이라 이보다 높은 유지 계수(${f1})를 그대로 써요.`:c.factor>FACTOR[c.fk][x]?`활동량이 적은 고양이의 유지 계수(${FACTOR[c.fk][x].toFixed(1)})는 이보다 낮아서 ${f1}로 올려 써요.`:`이 앱은 그 안에 있는 유지 계수(${f1})를 그대로 써요.`}` : '';
+    const rest = (w,r) => `70 × ${kg(w)}<sup>0.75</sup> = ${fmt(r)} kcal예요. 가만히 쉬어도 하루 동안 쓰는 열량이에요. 몸집이 두 배여도 쓰는 열량은 두 배까지 늘지 않아서 0.75제곱을 써요.`;
+    const heavy = `${capped ? `${own?'목표':'이상'} 체중은 ${kg(c.target)}kg이지만, 한 번에 올리지 않고 먼저 지금보다 30% 무거운 ${kg(c.aim)}kg으로 계산해요.` : `${own?'목표':'이상'} 체중 ${kg(c.aim)}kg으로 계산해요.`} 70 × ${kg(c.aim)}<sup>0.75</sup> × ${f1}${adj} = 하루 ${fmt(c.kcal)} kcal예요.`;
+    const ibdN = D.ibd ? note(`만성 염증성 장질환에만 쓰는 계수는 따로 두지 않았어요. ${a('https://academic.oup.com/jvim/article/40/1/aalaf017/8429723','미국수의내과학회(ACVIM) 2026년 합의문')}에도 장질환에 쓰는 계수가 없어서, 체형과 중성화로 고른 계수를 그대로 써요. ${!c.slow ? '잘 먹는 아이는 첫날부터 이 양을 다 줘요. ' : c.cat ? '' : `다시 먹이는 계획도 같아요. 단백질이 새는 장질환으로 입원한 강아지 5마리에게 RER의 25%에서 시작해 날마다 25%씩 늘린 ${ref('ple')}가 있어요. `}사료 종류는 ${a('https://todaysveterinarypractice.com/nutrition/diet-trials-for-chronic-enteropathy/','7~14일에 걸쳐')} 바꿔요.`) : '';
+    if(c.steps){
+      const z = pl.now, s0 = s && z.src[0], light = c.from<c.W;
+      return `<ol class="how">${step(`${light?own?'목표':'이상':'지금'} 체중 ${kg(c.from)}kg에서 시작`,light ? `통통한 아이는 지금 체중으로 계산하면 너무 많이 먹이게 돼요.${own?'':` ${by}`}` : c.slow ? '이상 체중으로 계산하면 굶던 몸에 너무 많아요. 그래서 지금 체중에 맞춰 시작해요.' : '바로 이상 체중으로 계산하면 첫날부터 갑자기 많아져요. 그래서 첫 주는 지금 체중에 맞춰 줘요.')}
+        ${step(`쉴 때 쓰는 열량(RER) ${fmt(c.r0)} kcal`,rest(c.from,c.r0))}
+        ${c.slow ? step(c.cat?'4일에 걸쳐 25%, 50%, 75%, 100%':'3일에 걸쳐 1/3, 2/3, 전부','굶던 몸에 갑자기 많이 들어오면 인, 칼륨, 마그네슘이 세포 속으로 몰려서 혈액에서 뚝 떨어져요. 이것이 리피딩신드롬이에요. 근육과 심장, 적혈구가 상할 수 있어서 조금씩 늘려요. 적게 시작해도 생길 수 있어서 날마다 피검사를 함께 봐요.')+step(`8일째부터 ${FN(c)} 계수 ${f1}`,`먹는 데 익숙해지면 움직이는 데 쓰는 열량까지 더해요. ${fmt(c.r0)} × ${f1}${adj} = 하루 ${fmt(c.d0)} kcal예요.${c.kcal-c.d0<.5?'':` 15일째부터는 살을 찌워요. ${heavy}`}${gainN}`,fac)
+          : step(`${SPN[S.pet.species]} 살찌우기 계수 ${f1}`,`쉴 때 쓰는 열량에 움직이고 소화하는 데 쓰는 열량을 더한 값이에요. ${fmt(c.r0)} × ${f1}${adj} = 하루 ${fmt(c.d0)} kcal예요.${gainN}`,fac)+step(`둘째 주부터 ${kg(c.aim)}kg으로`,`${heavy}${own?'':` ${by}`}`)}
+        ${step('하루 양을 한 끼 양으로',s0 ? `${z.d}의 ${pl.treatK?`${fmt(z.kcal)} kcal에서 간식 ${fmt(pl.treatK)} kcal를 뺀 `:''}${fmt(s0.kcal)} kcal를 ${s0.kind} 1g의 칼로리 ${kg(s0.perG)} kcal로 나누${pl.meals>1?`고, 하루 ${pl.meals}번이니 ${pl.meals}로 또 나누면 한 끼 ${fg(s0.g/pl.meals)}g이에요. 하루 모두 ${dayG(s0,pl.meals)}g이에요.`:`면 ${fg(s0.g)}g이에요. 하루에 한 번 주니 한 끼 양과 하루 양이 같아요.`}` : '하루 칼로리를 사료나 화식 1g의 칼로리로 나누면 하루 양이에요. 이것을 하루에 주는 횟수로 나누면 한 끼 양이에요.')}</ol>
+        ${ibdN}
+        <p>계산한 값은 출발점이에요. 아이마다 30%까지 다를 수 있어서, ${D.ibd||c.slow?'1~2주':'2주'}마다 체중과 체형을 다시 보고 맞춰요.</p>
+        <p class="sub">${c.slow&&c.cat ? `첫날 25%에서 며칠에 걸쳐 늘리는 것은 ${ref('hl')}을, 통통한 고양이를 이상 체중으로 계산하는 것은 ${ref('wsava')}를 따랐어요. 8일째부터는 ${ref('dog')}과 같은 순서로 올려요.` : `${c.slow?'날마다 늘리는 비율과 순서는':'지금 체중으로 한 주 먹이고 30%까지만 올리는 것은'} ${ref('dog')}을 따랐어요.${c.cat?' 고양이 자료를 찾지 못해서 같은 방법을 썼어요.':''}${c.up&&!c.slow?' 잘 먹는 아이라서 처음부터 살찌우기 계수를 곱한 것은 이 앱이 정했어요.':''}`} 식과 계수는 ${a('https://www.canadianveterinarians.net/media/iuqg3rfp/cline-2021-aaha-nutrition-and-weight-management-guidelines-for-dogs-and-cats-jaaha-2021.pdf','미국동물병원협회(AAHA) 2021년 지침')}과 ${a('https://www.msdvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals','MSD 수의 매뉴얼')}을 따랐어요.${c.bcs<5?' 마른 아이의 이상 체중은 통통한 아이에게 쓰는 식을 거꾸로 쓴 값이에요.':''}</p>`;
+    }
+    return `<ol class="how">${step(`${own?'목표':'이상'} 체중 ${kg(c.target)}kg`,own?`직접 정했거나, 다이어트를 시작할 때 고정한 목표예요. 지금 체형으로 계산한 이상 체중은 ${kg(c.ideal)}kg이에요.`:by)}
+      ${step(`쉴 때 쓰는 열량(RER) ${fmt(c.rer)} kcal`,`${rest(c.target,c.rer)}${c.W>c.target*1.01?' 지방은 근육보다 열량을 적게 쓰니, 지금 체중으로 계산하면 너무 많이 주게 돼요.':c.W<c.target*.99?' 살을 찌워야 하니 지금 체중보다 무거운 체중으로 계산해요.':''}`)}
+      ${step(`${SPN[S.pet.species]} ${MODE[c.mode]} 계수 ${c.factor.toFixed(1)}`,`${S.pet.goal!=='auto'?'진행 방식에서 직접 골랐어요.':c.mode==='loss'?'체형이 6단계 이상이라 감량 계수예요.':c.bcs<=3?'목표 체중이 지금보다 무겁지 않아서 유지 계수예요.':'체형이 4~5단계라 유지 계수예요.'} ${c.mode==='gentle'?'감량 계수보다 조금 더 주면서 천천히 빼요.':c.mode==='maintain'?'쉴 때 쓰는 열량에 움직이고 소화하는 데 쓰는 열량을 더한 값이에요. 중성화하면 덜 쓰고, 많이 움직이면 더 써요.':c.cat?'고양이는 움직이면서 쓰는 열량이 적어서, 쉴 때 쓰는 열량보다 조금 적게 줘야 살이 빠져요.':'쉴 때 쓰는 열량만큼만 주면, 움직이면서 쓰는 열량만큼 살이 빠져요.'}`,fac)}
+      ${step(`하루 칼로리(DER) ${fmt(c.kcal)} kcal`,`${fmt(c.rer)} × ${c.factor.toFixed(1)}${c.adj?` × ${fmt(1+c.adj/100,2)}(직접 조정)`:''} = ${fmt(c.kcal)} kcal예요. 한 끼가 아니라 하루에 먹는 것을 모두 더한 칼로리예요.`)}
+      ${step('하루 양을 한 끼 양으로',s?`${pl.treatK?`간식 ${fmt(pl.treatK)} kcal를 뺀 `:''}${fmt(pl.mainK)} kcal를 ${s.kind} 1g의 칼로리 ${kg(s.perG)} kcal로 나누${pl.meals>1?`고, 하루 ${pl.meals}번이니 ${pl.meals}로 또 나누면 한 끼 ${fg(s.g/pl.meals)}g이에요. 하루 모두 ${dayG(s,pl.meals)}g이에요.`:`면 ${fg(s.g)}g이에요. 하루에 한 번 주니 한 끼 양과 하루 양이 같아요.`}`:'하루 칼로리에서 간식을 빼고 사료나 화식 1g의 칼로리로 나누면 하루 양이에요. 이것을 하루에 주는 횟수로 나누면 한 끼 양이에요.')}</ol>
+      ${ibdN}
+      <p>계산한 값은 출발점이에요. 아이마다 30%까지 다를 수 있어서, ${D.ibd?'1~2주':'2주'}마다 체중을 재면서 맞춰요.</p>
+      <p class="sub">식과 계수는 ${a('https://www.canadianveterinarians.net/media/iuqg3rfp/cline-2021-aaha-nutrition-and-weight-management-guidelines-for-dogs-and-cats-jaaha-2021.pdf','미국동물병원협회(AAHA) 2021년 지침')}과 ${a('https://www.msdvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals','MSD 수의 매뉴얼')}을 따랐어요. "천천히 감량"과 활동량 많은 고양이의 계수는 두 자료의 범위 안에서 이 앱이 골랐고, 5단계보다 마른 아이의 이상 체중은 통통한 아이에게 쓰는 식을 거꾸로 쓴 값이에요. 살찌우기 계수는 유지 계수를 그대로 쓰되, ${ref('tvn')}에 나온 1.2~1.8보다 낮으면 1.2로 올렸어요.</p>
+      <p class="sub">칼로리가 안 적힌 사료와 간식은 100g당 3.5 × 조단백 + 8.5 × 조지방 + 3.5 × 탄수화물로 추정해요. 탄수화물은 100에서 조단백, 조지방, 조섬유, 조회분, 수분을 뺀 값이에요.</p>`;
   },
   sh(i){ const s = planCalc()?.src[i]; return s ? `${esc(s.name)}<b>${fmt(s.pct)}%</b>` : ''; },
   adj(){ const a = +S.pet.adj||0; return a ? `${a>0?'+':'−'}${fmt(Math.abs(a))}%` : '0%'; },
@@ -912,12 +1021,14 @@ const OUT = {
     const L = sorted(S), c = petCalc();
     if(!c) return '<p class="sub">아이 탭에서 체중과 체형을 먼저 넣어 주세요.</p>';
     const last = L[L.length-1], next = last ? md(addDays(last.d,14)) : '';
-    if(L.length<2) return `<p class="sub">${last?`${md(last.d)} ${esc(last.w)}kg에서 시작했어요. ${next}쯤 다시 재서 기록하면 빠지는 속도를 알려 드려요.`:'체중을 기록하면 빠지는 속도를 알려 드려요.'}</p>`;
+    if(L.length<2) return `<p class="sub">${last?`${md(last.d)} ${esc(last.w)}kg에서 시작했어요. ${next}쯤 다시 재서 기록하면 ${c.steps?'잘 늘고 있는지':'빠지는 속도를'} 알려 드려요.`:`체중을 기록하면 ${c.steps?'잘 늘고 있는지':'빠지는 속도를'} 알려 드려요.`}</p>`;
     let ref = L[0]; for(const e of L) if(dayDiff(e.d,last.d)>=10) ref = e;
     const days = dayDiff(ref.d,last.d), a = num(ref.w), b = num(last.w), rate = (a-b)/a*100/(days/7), sign = v => v>0?'−':v<0?'+':'';
+    const head = `<p class="goal">${days}일 동안 ${sign(a-b)}${fmt(Math.abs(a-b),2)}kg</p>`, ch = (b-a)/a*100;
+    if(c.slow) return head+(ch<=-1 ? note('체중이 줄었어요. 병원에서 다시 진찰받고 양을 늘릴지 정하세요.','bad') : ch>5 && days<=7 ? note('일주일 안에 5% 넘게 늘었어요. 살이 아니라 몸에 찬 물일 수 있으니 병원에 알려 주세요.','bad') : note('체중이 줄지 않았어요. 스스로 잘 먹게 되면 아이 탭에서 "잘 먹어요"로 바꿔 주세요.','good'));
     if(days<7) return `<p class="sub">기록 사이가 ${days}일이라 아직 판단하기 일러요. ${next}쯤 다시 재 주세요.</p>`;
-    const head = `<p class="goal">${days}일 동안 ${sign(a-b)}${fmt(Math.abs(a-b),2)}kg</p>`;
-    if(c.mode==='maintain'){ const ch = (b-a)/a*100; return head+(Math.abs(ch)<3 ? note('체중이 잘 유지되고 있어요.','good') : note(ch>0?'체중이 늘었어요. 아이 탭에서 체형을 다시 골라 보세요.':dx().ibd?'체중이 줄었어요. 장질환이 나빠지는 신호일 수 있으니 수의사와 확인하세요.':'체중이 줄었어요. 일부러 줄인 게 아니라면 수의사와 확인하세요.','warn')); }
+    if(c.up) return head+(ch>=1 ? note('체중이 늘고 있어요. 이제 급여표에서 둘째 주부터의 양을 주세요.','good') : note(ch<=-1 ? '체중이 줄었어요. 다 먹는데도 줄면 병원에서 이유를 먼저 찾아 주세요.' : '아직 늘지 않았어요. 둘째 주부터의 양을 주는데도 그대로면 양을 더 늘릴지 수의사와 정하세요.','warn'));
+    if(c.mode==='maintain'){ return head+(Math.abs(ch)<3 ? note('체중이 잘 유지되고 있어요.','good') : note(ch>0?'체중이 늘었어요. 아이 탭에서 체형을 다시 골라 보세요.':dx().ibd?'체중이 줄었어요. 장질환이 나빠지는 신호일 수 있으니 수의사와 확인하세요.':'체중이 줄었어요. 일부러 줄인 게 아니라면 수의사와 확인하세요.','warn')); }
     if(b<=c.target*1.01) return head+note('목표 체중이 됐어요. 이제 유지 칼로리로 바꿔 주세요.','good')+'<button type="button" class="btn pri" data-act="keep">유지 칼로리로 바꾸기</button>';
     const best = c.cat?'0.5~1%':'1~2%', per = `<p>일주일에 ${sign(rate)}${fmt(Math.abs(rate),1)}%예요. ${c.cat?'고양이':'강아지'}는 일주일에 ${best}가 알맞아요.</p>`, f = 1+c.adj/100;
     const go = (m,l) => `<button type="button" class="btn pri" data-act="adjmul:${m}">하루 칼로리 10% ${l} (${fmt(c.kcal)}에서 ${fmt(c.kcal*m)} kcal로)</button>`;
@@ -934,9 +1045,24 @@ const eg = () => S.example ? `<div class="eg noprint">${pic('dog')}<span>콩이�
 function card(kind,id,open,nm,sub,right,body){
   return `<div class="item h-${hue(kind,S[kind].findIndex(x=>x.id===id))} ${open?'on':''}" id="it-${id}"><button type="button" class="ih" data-act="open:${id}" aria-expanded="${open}">${tile(KIND[kind])}<span class="nm" data-out="${nm}"></span><span class="sb" data-out="${sub}"></span><span class="rt" data-out="${right}"></span>${I.chev}</button>${open?`<div class="ib">${body()}<div class="fin"><button type="button" class="del" data-act="del:${kind}:${id}">삭제</button><button type="button" class="btn pri" data-act="open:${id}">완료</button></div></div>`:''}</div>`;
 }
+// 며칠 못 먹은 아이를 다시 먹일 때 병원에서 볼 것. 글마다 근거가 다르니 고칠 때 SRC의 원문을 함께 볼 것
+function vetList(pl){
+  const c = pl.pc, D = dx(), b = balance(pl), pro = b.K>0 && b.K/b.T>=.8 ? Math.round(b.s[0]/b.K*100) : 0;
+  const L = [['먹이기 전',`${c.cat?'탈수와 낮은 칼륨을 먼저 바로잡고, 인과 티아민(비타민 B1)을 미리 채워요.':'탈수를 먼저 바로잡고, 티아민(비타민 B1)과 코발라민(비타민 B12)을 줘요.'} 이 앱에는 탈수를 바로잡은 뒤의 체중을 넣어요.`],
+    ['늘리는 동안','인, 칼륨, 마그네슘, 혈당, 적혈구 수치를 날마다 봐요. 떨어지면 4~6시간마다 봐요. 리피딩신드롬은 보통 다시 먹인 지 5일 안에 나타나요.'],
+    ['20% 넘게 떨어지면','인, 칼륨, 마그네슘 가운데 하나라도 그러면 리피딩신드롬을 의심해요. 주는 양을 바로 50~75% 줄이고 모자란 것을 채운 뒤, 4~7일에 걸쳐 다시 늘려요. 수치가 오르지 않으면 급여를 잠시 멈추기도 해요.'],
+    c.cat ? ['구역질하거나 토하면','그 끼니는 멈추고 한 끼 양을 절반으로 줄여요. 12시간 뒤부터 천천히 늘리되, 조금씩은 계속 먹여요.'] : ['구토나 설사가 심해지면','하루는 늘리지 않고 다시 봐요. 심하면 RER의 25%만큼 줄여요.'],
+    ...(c.cat ? [] : [['첫 주 체중','처음 체중을 지키는 것이 목표예요. 줄면 다시 진찰하고 양을 늘려요. 5% 넘게 늘면 양을 줄여요.']]),
+    ['적게 시작했어도','안심할 수 없어요. 하루에 1kg당 6 kcal로 시작한 고양이에게도 리피딩신드롬이 생긴 적이 있어요. 피검사를 거르지 마세요.'],
+    ...(c.hl ? [['지방간: 단백질',`줄이지 않아요. 칼로리의 30~40%가 단백질인 회복식이 맞고, 간성뇌증 증상이 있을 때만 줄여요.${pro?` 지금 먹는 것은 ${pro}%예요.`:''}${D.ckd?' 신장 처방식은 단백질이 적으니, 어느 병을 먼저 볼지 수의사가 정해요.':''}`],
+      ['지방간: 먹이는 길','스스로 안 먹으면 콧줄로 시작해 식도관으로 바꿔요. 심하면 식욕촉진제만으로는 낫지 않아요.'],
+      ['지방간: 수액과 약','수액에 포도당을 넣지 않고, 수액과 약의 양은 이상 체중으로 계산해요. 다이아제팜, 옥사제팜, 알프라졸람, 시프로헵타딘은 피해요.']] : [])];
+  return `<ul class="ck">${L.map(([t,x])=>`<li><h3>${t}</h3><p>${x}</p></li>`).join('')}</ul><p class="sub">출처: ${(c.cat ? ['rfs','hl','wsava'] : ['rfs','dog','ple']).map(ref).join(', ')}</p>`;
+}
+const HOW = () => det('d-how','어떻게 계산했나요?','<div data-out="how" style="display:grid;gap:14px"></div>');
 const VIEW = {
   start(){
-    return `<section class="start">${bowl([{kind:'사료',hue:'butter',g:1},{kind:'화식',hue:'coral',g:1}],1,'? g')}<h2>한 끼에 몇 g을 줘야 할까요?</h2><p>체중과 체형, 먹는 것을 넣으면 사료와 화식, 간식 양을 g으로 알려 드려요.</p>
+    return `<section class="start">${bowl([{kind:'사료',hue:'butter',g:1},{kind:'화식',hue:'coral',g:1}],1,'','? g')}<h2>한 끼에 몇 g을 줘야 할까요?</h2><p>체중과 체형, 먹는 것을 넣으면 사료와 화식, 간식 양을 g으로 알려 드려요.</p>
       <div class="who"><button type="button" class="h-mint" data-act="species:dog">${heroFig('dog')}강아지</button><button type="button" class="h-coral" data-act="species:cat">${heroFig('cat')}고양이</button></div>
       <button type="button" class="txt" data-act="sample">예시로 먼저 보기</button></section>`;
   },
@@ -959,8 +1085,9 @@ const VIEW = {
         ${[1,2,3,4,5,6,7,8,9].map(n=>`<label><input type="radio" name="bcs" id="bcs-${n}" value="${n}" ${+S.pet.bcs===n?'checked':''} aria-label="${n}단계 ${band(n)[0]}"><span class="c">${topFig(sp,n)}${n}</span></label>`).join('')}</div>
       <div data-out="bcsd"></div>
       ${det('d-bcs','9단계 기준표 모두 보기',`<div class="tbl">${BCS[sp].map((d,i)=>`<button type="button" data-act="bcs:${i+1}" data-bcs="${i+1}" aria-pressed="${+S.pet.bcs===i+1}"><b>${i+1}</b>${sideFig(sp,i+1,true)}<span><span class="pill ${band(i+1)[1]}">${band(i+1)[0]}</span><br>${d.join(' ')}</span></button>`).join('')}</div>`)}</section>
-    <section><h2>${pic('flag')}목표</h2><div class="res" data-out="goal"></div>
-      ${det('d-goal','목표 직접 정하기',`${seg('pet.goal','진행 방식',[['auto','자동'],['loss','감량'],['gentle','천천히 감량'],['maintain','유지']],{cls:'q4',hint:'자동은 체형이 6단계 이상이면 감량, 5단계 이하면 유지로 계산해요.'})}${inp('pet.target','목표 체중',{unit:'kg',ph:'비우면 자동',hint:'비워 두면 체형으로 계산한 이상 체중을 써요.'})}`)}</section>
+    <section><h2>${pic('flag')}목표</h2><div class="res ask" data-out="ask"></div><div class="res" data-out="goal"></div><div class="res" data-out="ders"></div>
+      ${HOW()}
+      ${det('d-goal','목표 직접 정하기',`${seg('pet.goal','진행 방식',[['auto','자동'],['loss','감량'],['gentle','천천히 감량'],['maintain','유지']],{cls:'q4',hint:'자동은 체형이 1~3단계면 살찌우기, 4~5단계면 유지, 6단계부터는 감량으로 계산해요. 며칠 못 먹은 아이는 무엇을 골라도 유지로 계산해요.'})}${inp('pet.target','목표 체중',{unit:'kg',ph:'비우면 자동',hint:'비워 두면 체형으로 계산한 이상 체중을 써요.'})}`)}</section>
     <section class="last"><button type="button" class="btn pri" data-act="next:eat">${pic('bowl')}다음: 먹는 것 넣기</button></section>`;
   },
   eat(){
@@ -989,17 +1116,17 @@ const VIEW = {
   },
   plan(){
     const pl = planCalc(), n = pl?pl.src.length:0;
-    return `<section class="hero">${eg()}<h2>${pic(S.pet.species)}${esc(who())} 한 끼</h2>${pl?`<p class="po">${toDate(today()).getFullYear()}년 ${md(today())}, 체중 ${fmt(pl.pc.W,2)}kg${pl.pc.mode!=='maintain'&&pl.pc.W>pl.pc.target?`, 목표 ${fmt(pl.pc.target,1)}kg`:''}</p>`:''}<div data-out="hero" style="display:grid;gap:12px"></div></section>
+    return `<section class="hero">${eg()}<h2>${pic(S.pet.species)}<span>${esc(who())}에게 줄 양</span></h2>${pl?`<p class="po">${toDate(today()).getFullYear()}년 ${md(today())}, 체중 ${fmt(pl.pc.W,2)}kg${pl.pc.mode!=='maintain'&&pl.pc.W>pl.pc.target?`, 목표 ${fmt(pl.pc.target,1)}kg`:''}</p>`:''}<div data-out="hero" style="display:grid;gap:12px"></div></section>
     ${n?`<section class="last noprint"><div class="btns"><button type="button" class="btn pri" data-act="share">${pic('send')}${canShare?'급여표 보내기':'급여표 복사하기'}</button>${HOSTED||!window.claude?`<button type="button" class="btn" data-act="print">${pic('print')}인쇄하기</button>`:''}</div><p class="sub">${canShare?'카카오톡이나 문자로 가족에게 보낼 수 있어요.':'복사해서 카카오톡이나 문자에 붙여 넣으세요.'}</p></section>`:''}
-    ${n?`<section id="bal"><div class="hh"><h2>${pic('pie')}영양소 비율</h2>${dx().any?`<span class="pill info">${dx().name} 기준</span>`:''}</div><div class="bal" data-out="bal"></div></section>`:''}
-    ${pl?`<section class="noprint"><h2>${pic('treat')}간식</h2>${noTreat()}${S.treats.map((t,i)=>`<div class="tr h-pink">${tile('treat')}<span class="n"><span data-out="nmt:${i}"></span><small data-out="tk:${i}"></small></span>${stp(`treats.${i}.amt`,'하루 간식 양')}</div>`).join('')}<div data-out="lim"></div>
-      ${S.treats.length?'<p class="sub noprint">간식을 늘리면 한 끼 양이 그만큼 줄어요.</p>':`<button type="button" class="btn add h-pink noprint" data-act="gotreat">${I.plus}간식 추가</button>`}</section>
-    <section class="noprint"><h2>${pic('clock')}나눠 주기</h2>${seg('pet.meals','하루에 몇 번 주나요?',[1,2,3,4].map(n=>[n,n+'번',`<span class="bw">${pic('bowl').repeat(n)}</span>`]),{cls:'up'})}
+    ${pl?.pc.slow?`<section><h2>${pic('heart')}병원에서 확인할 것</h2>${vetList(pl)}</section>`:''}
+    ${n?`<section id="bal" class="${pl.pc.slow?'noprint':''}"><div class="hh"><h2>${pic('pie')}영양소 비율</h2>${dx().any?`<span class="pill info">${dx().name} 기준</span>`:''}</div><div class="bal" data-out="bal"></div></section>`:''}
+    ${pl?`${pl.pc.slow?'':`<section class="noprint"><h2>${pic('treat')}간식</h2>${noTreat()}${S.treats.map((t,i)=>`<div class="tr h-pink">${tile('treat')}<span class="n"><span data-out="nmt:${i}"></span><small data-out="tk:${i}"></small></span>${stp(`treats.${i}.amt`,'하루 간식 양')}</div>`).join('')}<div data-out="lim"></div>
+      ${S.treats.length?'<p class="sub noprint">간식을 늘리면 한 끼 양이 그만큼 줄어요.</p>':`<button type="button" class="btn add h-pink noprint" data-act="gotreat">${I.plus}간식 추가</button>`}</section>`}
+    <section class="noprint"><h2>${pic('clock')}나눠 주기</h2>${pl.pc.slow?'<p>다시 먹이는 동안은 하루 4번으로 나눠 계산해요. 처음 며칠은 3시간쯤마다 더 조금씩 나눠 줘도 돼요.</p>':seg('pet.meals','하루에 몇 번 주나요?',[1,2,3,4].map(n=>[n,n+'번',`<span class="bw">${pic('bowl').repeat(n)}</span>`]),{cls:'up'})}
       ${n===2?`<div class="fld"><span class="lab">칼로리 비율</span><div class="sl"><div class="ends"><span data-out="sh:0"></span><span data-out="sh:1"></span></div><input type="range" id="share-0" data-share="0" min="0" max="100" step="5" style="--a:var(--m-${pl.src[0].hue});--b:var(--m-${pl.src[1].hue})" value="${Math.round(pl.src[0].pct)}" aria-label="${esc(pl.src[0].name)} 비율"></div></div>`
         :n>2?`<div class="fld"><span class="lab">칼로리 비율</span>${pl.src.map((s,i)=>`<div class="sl"><div class="ends"><span data-out="sh:${i}"></span></div><input type="range" id="share-${i}" data-share="${i}" min="0" max="100" step="5" style="--a:var(--m-${s.hue});--b:var(--line)" value="${Math.round(s.pct)}" aria-label="${esc(s.name)} 비율"></div>`).join('')}</div>`:''}
-      ${det('d-adj','하루 칼로리 직접 조정하기',`<div class="stp" style="max-width:260px"><button type="button" data-act="adjstep:-5" aria-label="칼로리 5% 줄이기">−</button><output data-out="adj"></output><button type="button" data-act="adjstep:5" aria-label="칼로리 5% 늘리기">+</button></div><p class="sub">체중 기록 탭에서 빠지는 속도를 보고 조정하는 것이 좋아요.</p>`)}</section>
-    <section class="noprint">${det('d-how','어떻게 계산했나요?',`<p>기초 에너지(RER)는 70 × 목표 체중(kg)<sup>0.75</sup>이에요. ${`지금은 ${fmt(pl.pc.rer)} × ${pl.pc.factor}${pl.pc.adj?` × ${fmt(1+pl.pc.adj/100,2)}`:''} = ${fmt(pl.T)} kcal`}예요.</p>
-      <ul><li>감량: 강아지 1.0배, 고양이 0.8배. 천천히 감량: 강아지 1.2배, 고양이 1.0배</li><li>유지: 강아지는 중성화 1.6, 안 하면 1.8, 활동 적으면 1.4, 많으면 2.0배. 고양이는 1.2, 1.4, 1.0, 1.6배</li><li>이상 체중: 지금 체중 × 100 ÷ (100 + (체형 단계 − 5) × 10)</li><li>성분으로 추정: 100g당 3.5 × 조단백 + 8.5 × 조지방 + 3.5 × 탄수화물. 탄수화물은 100에서 조단백, 조지방, 조섬유, 조회분, 수분을 뺀 값</li></ul>`)}</section>`:''}`;
+      ${pl.pc.slow?'':det('d-adj','하루 칼로리 직접 조정하기',`<div class="stp" style="max-width:260px"><button type="button" data-act="adjstep:-5" aria-label="칼로리 5% 줄이기">−</button><output data-out="adj"></output><button type="button" data-act="adjstep:5" aria-label="칼로리 5% 늘리기">+</button></div><p class="sub">체중 기록 탭에서 ${pl.steps?'체중이 느는 것을':'빠지는 속도를'} 보고 조정하는 것이 좋아요.</p>`)}</section>
+    <section class="noprint">${HOW()}</section>`:''}`;
   },
   log(){
     const L = sorted(S).reverse();
@@ -1073,11 +1200,13 @@ sheet.addEventListener('close',()=>{ UI.sheet = ''; });
 /* ---------- 급여표 보내기, 링크로 주고받기 ---------- */
 const canShare = HOSTED && !!navigator.share && matchMedia('(pointer:coarse)').matches;
 function planText(){
-  const pl = planCalc(), c = pl.pc, lines = [`${who()} 급여표 (${md(today())})`,`체중 ${fmt(c.W,2)}kg${c.mode!=='maintain'&&c.W>c.target?`, 목표 ${fmt(c.target,1)}kg`:''}`,`하루 ${fmt(pl.T)} kcal, ${pl.meals}번에 나눠 주세요`,''];
-  pl.src.forEach(s=>lines.push(`${s.name}: 한 끼 ${fg(s.g/pl.meals)}g (하루 ${fg(s.g)}g)`));
-  pl.treats.filter(x=>x.c.daily>0).forEach(x=>{ const t = x.t, a = num(t.amt), pg = num(t.pieceG); lines.push(`${x.name}: 하루 ${fmt(a,1)}${t.amtUnit==='ea'?`개${pg?`(${fg(a*pg)}g)`:''}`:'g'}까지`); });
+  const pl = planCalc(), c = pl.pc, lines = [`${who()} 급여표 (${md(today())})`,`체중 ${fmt(c.W,2)}kg${c.mode!=='maintain'&&c.W>c.target?`, 목표 ${fmt(c.target,1)}kg`:''}`,pl.steps ? `${c.slow?'다시 먹이는 계획이에요. ':''}하루 ${pl.meals}번${pl.meals>1?'에 나눠':''} 주세요` : `하루 모두 ${fmt(pl.T)} kcal(DER)${pl.meals>1?`, ${pl.meals}번에 나눠 주세요`:', 한 번에 주세요'}`,`하루 칼로리(DER) 기준: ${basis(c)}`,''];
+  const short = shortOf(pl.src), g3 = (x,f) => x.src.map(s=>`${x.src.length>1?short(s)+' ':''}${f(s)}g`).join(' + ');
+  if(pl.steps){ lines.push(...pl.src.map(s=>s.name)); pl.steps.forEach(x=>lines.push(`${x.d}: 한 끼 ${g3(x,s=>fg(s.g/pl.meals))}, 하루 모두 ${g3(x,s=>dayG(s,pl.meals))} (${fmt(x.kcal)} kcal)`)); }
+  else pl.src.forEach(s=>lines.push(`${s.name}: 한 끼 ${fg(s.g/pl.meals)}g, 하루 모두 ${dayG(s,pl.meals)}g`));
+  pl.treats.filter(x=>x.c.daily>0).forEach(x=>{ const t = x.t, a = num(t.amt), pg = num(t.pieceG); lines.push(`${x.name}: 하루 모두 ${fmt(a,1)}${t.amtUnit==='ea'?`개${pg?`(${fg(a*pg)}g)`:''}`:'g'}까지`); });
   const b = balance(pl), D = dx(), known = b.K/b.T>=.8, p = pct100([...b.s,b.T-b.K]), more = [known&&`칼로리 비율: 단백질 ${p[0]}%, 지방 ${p[1]}%, 탄수화물 ${p[2]}%${p[3]?`, 성분 모름 ${p[3]}%`:''}`,D.any&&(known||D.ibd)&&`${D.name} 기준: ${(known?assess(pl,b):gut(pl)).head}`].filter(Boolean); if(more.length) lines.push('',...more);
-  lines.push('','주방저울로 재서 주고, 2주 뒤에 체중을 다시 재 주세요.');
+  lines.push('',c.slow ? '주방저울로 재서 주고, 간식은 쉬어 주세요. 토하거나 남기면 다음 양으로 올리지 말고 병원에 알려 주세요.' : '주방저울로 재서 주고, 2주 뒤에 체중을 다시 재 주세요.'); if(c.slow) lines.push(HOLD); else if(c.bcs<=3) lines.push(SLOW);
   if(HOSTED) lines.push('',`앱에서 이 급여표 열기: ${linkFor(S)}`);
   return lines.join('\n').replace(/\u00a0/g,' ');
 }
@@ -1191,6 +1320,8 @@ const ACT = {
   sample(){ DB.list = DB.list.filter(p=>p.pet.species && !p.example); const p = samplePet(); DB.list.push(p); use(p.id); UI.tab = 'plan'; save(); render(true); },
   mine(){ DB.list = DB.list.filter(p=>!p.example); const p = newPet(); DB.list.push(p); use(p.id); UI.tab = 'pet'; save(); render(true); },
   dx(k){ const p = S.pet, d = dx(); if(!k) p.cond = p.ibd = ''; else if(k==='ibd') p.ibd = d.ibd ? '' : 'cie'; else { const a = d.panc!==(k==='panc'), c = d.ckd!==(k==='ckd'); p.cond = a&&c ? 'both' : a ? 'panc' : c ? 'ckd' : ''; } save(); render(); },
+  eat(v){ S.pet.eat = v; save(); render(); },
+  fat(v){ ACT.eat(v); },
   bcs(n){ if(n<1||n>9) return; S.pet.bcs = +n; save(); outputs(); },
   adjset(n){ S.pet.adj = +n; S.pet.adjOn = ''; save(); outputs(); },
   adjstep(n){ const a = (+S.pet.adj||0)+ +n; if(a<-20) return toast('20%보다 더 줄이려면 수의사와 상의하세요.'); S.pet.adj = Math.min(30,a); save(); outputs(); },
