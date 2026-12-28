@@ -1,4 +1,4 @@
-// 모든 페이지가 함께 쓰는 동작: 휴대폰 메뉴 닫기, 홈의 장비 더 보기, 길찾기 지도 창.
+// 모든 페이지가 함께 쓰는 동작: 휴대폰 메뉴 닫기, 홈의 장비 더 보기, 길찾기 지도 창, 쇼츠 재생 창.
 // 이 파일이 없어도 메뉴는 열리고 장비는 모두 보인다.
 (() => {
   const menu = document.querySelector('.mnb');
@@ -56,6 +56,42 @@
       e.preventDefault();
       if (!d) build();
       d.showModal();
+    });
+  }
+
+  // 쇼츠 카드: 누르면 창을 띄워 그 자리에서 재생한다. 유튜브는 누를 때만 불러오고, 닫으면 지운다. 창을 못 띄우면 유튜브로 간다.
+  if (window.HTMLDialogElement) {
+    let v;
+    const build = () => {
+      v = document.createElement('dialog');
+      v.className = 'mapd vidd';
+      v.setAttribute('aria-labelledby', 'vidd-t');
+      v.innerHTML = `<div class="mapd-h"><h2 id="vidd-t">쇼츠 영상</h2><button type="button" aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="mapd-f"><div><a class="btn pri" href="tel:024008575">전화 문의</a><a class="btn" target="_blank" rel="noopener noreferrer">유튜브로 보기</a></div></div>`;
+      document.body.append(v);
+      v.querySelector('button').addEventListener('click', () => v.close());
+      v.addEventListener('close', () => v.querySelector('iframe')?.remove());
+      v.addEventListener('click', e => {
+        const r = v.getBoundingClientRect();
+        if (e.target === v && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) v.close();
+      });
+    };
+    document.querySelectorAll('a.vd').forEach(a => {
+      const id = a.href.split('/shorts/')[1];
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!v) build();
+        const f = document.createElement('iframe');
+        f.title = a.querySelector('b').textContent;
+        f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`;
+        v.querySelector('.mapd-h').after(f);
+        v.querySelector('.btn:not(.pri)').href = a.href;
+        v.showModal();
+      });
     });
   }
 })();

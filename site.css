@@ -480,6 +480,20 @@ body:not(.sub) .back,body.sub #feebox>summary,body.sub #pvbox>summary{display:no
 .mapd-f div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mapd-f .btn{min-height:44px;padding:0 8px;font-size:var(--t7)}
 @media(prefers-reduced-motion:no-preference){.mapd[open]{animation:mapd .22s ease-out}@keyframes mapd{from{transform:translateY(36px);opacity:0}}}
 
+/* 쇼츠 영상: 표지 카드와, 누르면 뜨는 재생 창 */
+.vds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.vd{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;height:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;transition:border-color .2s}
+.vd:hover{border-color:var(--acc)}
+.vd-t{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:12px;background:var(--soft)}
+.vd-t img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.vd-t::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(11,27,54,.78)}
+.vd-t::after{content:"";position:absolute;z-index:2;left:50%;top:50%;margin:-9px 0 0 -5px;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:#fff}
+.vd small{display:block;margin-bottom:4px;color:var(--mute);font-size:var(--t8);font-weight:700}
+.vd b{display:block;font-weight:800;line-height:1.45;text-wrap:balance}
+.vd em{display:block;margin-top:4px;color:var(--acc);font-style:normal;font-weight:700;font-size:var(--t7)}
+.vidd{width:min(340px,calc(100vw - 32px),calc((100dvh - 156px)*9/16));min-width:220px}
+.vidd iframe{height:auto;aspect-ratio:9/16;background:#0b1b36}
+
 /* 스크롤할 때 나타나는 움직임 */
 .pimg{will-change:transform;transform:scale(1.14)}
 @media(max-width:860px){.doc>.pimg,.ctr>.pimg{transform:none!important;will-change:auto}}
