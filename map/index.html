@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- 지도에 필요한 카카오 주소만 연다. 광고 식별·통계 주소(webid.ad.daum.net, stat.tiara.daum.net)로는 보내지 않는다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://*.kakaocdn.net https://*.daumcdn.net https://*.kakao.com; style-src 'unsafe-inline' https://*.kakaocdn.net https://*.daumcdn.net; img-src 'self' data: https://*.kakaocdn.net https://*.daumcdn.net https://*.kakao.com; font-src https://*.kakaocdn.net https://*.daumcdn.net; connect-src https://*.kakaocdn.net https://*.daumcdn.net https://*.kakao.com">
+<title>송파바로동물병원 약도</title>
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#eef2f7;color:#4f5c6e;font:16px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#w{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;word-break:keep-all}
+.root_daum_roughmap{position:relative;width:100%!important;background:#fff}
+</style>
+</head>
+<body>
+<!-- 홈페이지의 길찾기 창 안에만 뜨는 카카오맵 약도. 코드는 카카오맵 '지도 퍼가기'에서 받은 것이고, 크기만 창에 맞춘다. -->
+<p id="w" role="status">지도를 불러오는 중입니다.</p>
+<div id="daumRoughmapContainer1798440991498" class="root_daum_roughmap root_daum_roughmap_landing"></div>
+<script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+<script>
+(() => {
+  const w = document.getElementById('w'), box = document.getElementById('daumRoughmapContainer1798440991498'), BAR = 32; // 지도 아래 카카오맵 줄의 높이
+  const fail = () => { if (!box.children.length) w.textContent = '지도를 불러오지 못했습니다. 아래 네이버 지도나 카카오맵 단추를 눌러 주세요.'; };
+  try {
+    new daum.roughmap.Lander({ timestamp: '1798440991498', key: '6sqapffw8uk', mapWidth: String(innerWidth), mapHeight: String(Math.max(160, innerHeight - BAR)) }).render();
+    setTimeout(fail, 8000);
+  } catch { fail(); }
+})();
+</script>
+</body>
+</html>
