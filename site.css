@@ -501,3 +501,5 @@ body:not(.sub) .back,body.sub #feebox>summary,body.sub #pvbox>summary{display:no
 .px-on .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 .px-on .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ph-media,.ph-shots img,.pimg,.px-band-text,.px-bg img,.px-layer,.px-band-media,.px-years,.hero .px-copy,.hero .hours,.dz>img,.dz p,.eqb-shot,.pg-head>.wrap{transform:none!important;opacity:1!important}}
+.pg-trust{max-width:36em;margin:18px 0 0;color:#fff!important;font-weight:600;font-size:var(--t8);word-break:keep-all;text-wrap:balance}
+.hero h1 .tag{letter-spacing:0;line-height:1.5}.hero h1 [data-k="hero.h1"]{display:block;white-space:pre-line}
