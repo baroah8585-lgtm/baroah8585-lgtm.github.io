@@ -573,24 +573,26 @@ const nutDet = (p,x) => det(`d-nut-${x.id}`,has(x.p)?'성분 보기':'성분도 
 const FACTOR = {loss:[1,.8,'감량'],gentle:[1.2,1,'천천히 감량'],low:[1.4,1,'유지, 활동량 적음'],y:[1.6,1.2,'유지, 중성화함'],n:[1.8,1.4,'유지, 중성화 안 함'],high:[2,1.6,'유지, 활동량 많음']}, MODE = {loss:'감량',gentle:'천천히 감량',maintain:'유지'};
 /* 못 먹던 아이(slow)와 마른 아이(up)는 지금 체중에서 시작해 단계마다 올린다. 이상 체중이 지금보다 가벼우면 이상 체중에서 시작한다.
    못 먹던 아이에게는 감량할 때 줄여 둔 조정 값(adj)을 쓰지 않는다.
+   stay는 신부전이 있는 6단계 이상 아이. 저절로 감량하지 않고 이상 체중에 유지 계수를 곱한다. 감량하면서 체중 기록을 보고 바꾼 조정 값(adjOn이 있는 adj)도 쓰지 않는다. 진행 방식에서 감량을 직접 고르면 그대로 따른다.
+   KIDF는 신부전이 있는 아이의 하루 칼로리가 RER의 몇 배인지(dvm360 2019, 고양이는 Today's Veterinary Nurse 2016에도 같은 값). 계산에는 쓰지 않고, 고른 계수가 이 안에 드는지 설명할 때만 쓴다.
    RAMP는 첫날부터 RER의 몇 배를 주는지. 강아지는 ASPCApro의 마른 강아지 급여법(1/3, 2/3, 전부, 7일 뒤 DER, 14일 뒤 이상 체중 DER), 고양이는 MSD 수의 매뉴얼 지방간 편(25%에서 3~5일에 걸쳐 전부). UP은 살을 찌울 때 한 번에 올리는 한도로, ASPCApro가 이상 체중을 지금보다 20~30% 무겁게 잡는 것을 따랐다.
    GAIN은 살찌우기 계수의 가장 낮은 값. Today's Veterinary Nurse 2022의 표에 이상 체중 RER의 1.2~1.8배로 나온다. 유지 계수가 이보다 낮은 것(활동량이 적은 고양이 1.0)만 올려 쓴다 */
-const RAMP = {dog:[1/3,2/3,1],cat:[.25,.5,.75,1]}, RAMPN = {dog:['의 1/3','의 2/3',' 전부'],cat:['의 25%','의 50%','의 75%',' 전부']}, UP = 1.3, GAIN = 1.2;
+const RAMP = {dog:[1/3,2/3,1],cat:[.25,.5,.75,1]}, RAMPN = {dog:['의 1/3','의 2/3',' 전부'],cat:['의 25%','의 50%','의 75%',' 전부']}, UP = 1.3, GAIN = 1.2, KIDF = {dog:[1.1,1.6],cat:[1.1,1.4]};
 // 요즘 밥을 먹는지. 고르지 않았으면 1단계(심하게 마름)는 굶은 아이로 본다. ASPCApro는 먹던 기록이 없는 마른 강아지를 이렇게 시작한다
 const eatOf = p => p.eat || (+p.bcs===1 ? 'low' : 'ok');
 function petCalc(o){   // o를 주면 그 값만 바꿔서 계산한다(체형별 표)
   const p = o ? {...S.pet,...o} : S.pet, W = num(p.weight), bcs = +p.bcs, cat = p.species==='cat';
   if(!W || !bcs || !p.species) return null;
   const ideal = W*100/(100+(bcs-5)*10);
-  const target = num(p.target) || ideal, slow = eatOf(p)!=='ok';
-  const mode = slow ? 'maintain' : p.goal==='auto' ? (bcs>=6 ? 'loss' : 'maintain') : p.goal;
+  const target = num(p.target) || ideal, slow = eatOf(p)!=='ok', stay = !slow && p.goal==='auto' && bcs>=6 && (p.cond==='ckd'||p.cond==='both');
+  const mode = slow||stay ? 'maintain' : p.goal==='auto' ? (bcs>=6 ? 'loss' : 'maintain') : p.goal;
   const fk = mode!=='maintain' ? mode : p.activity==='low'||p.activity==='high' ? p.activity : p.neutered==='y' ? 'y' : 'n';
   const up = mode==='maintain' && bcs<=3 && target>W, factor = Math.max(up?GAIN:0,FACTOR[fk][cat?1:0]), aim = up ? Math.min(target,W*UP) : target, from = Math.min(W,target);
   const rer = 70*Math.pow(aim,0.75), r0 = 70*Math.pow(from,0.75);
-  const adj = slow ? 0 : parseFloat(p.adj) || 0, kcal = rer*factor*(1+adj/100), d0 = r0*factor*(1+adj/100);
+  const adj = slow || stay&&p.adjOn ? 0 : parseFloat(p.adj) || 0, kcal = rer*factor*(1+adj/100), d0 = r0*factor*(1+adj/100);
   const der = (d,kcal,w) => ({d,kcal,der:1,by:`${fmt(w,1)}kg의 RER ×\u00a0${factor.toFixed(1)}${adj?` ×\u00a0${fmt(1+adj/100,2)}`:''}`});
   const ramp = RAMP[p.species], n = ramp.length, steps = slow ? [...ramp.map((f,i)=>({d:i<n-1 ? `${i+1}일째` : `${n}~7일째`,kcal:r0*f,by:'RER'+RAMPN[p.species][i]})),...(kcal-d0<.5 ? [der('8일째부터',kcal,from)] : [der('8~14일째',d0,from),der('15일째부터',kcal,aim)])] : up ? [der('첫 주',d0,from),der('둘째 주부터',kcal,aim)] : null;
-  return {W,bcs,cat,ideal,target,mode,fk,factor,rer,adj,kcal,slow,hl:cat&&p.eat==='hl',up,aim,from,r0,d0,steps};
+  return {W,bcs,cat,ideal,target,mode,fk,factor,rer,adj,kcal,slow,stay,hl:cat&&p.eat==='hl',up,aim,from,r0,d0,steps};
 }
 function foodPerG(f){
   if(f.mode==='label'){ const k = num(f.kcal); return f.unit==='kg' ? k/1000 : k/100; }
@@ -858,7 +860,8 @@ function bowl(src,per,pre,txt){   // 사료는 동그란 알갱이, 화식은 �
 /* ---------- 값이 바뀔 때마다 다시 쓰는 부분 ---------- */
 const SLOW = '며칠 못 먹은 아이라면 이 양을 바로 주지 말고 병원에 먼저 알려 주세요.';   // 잘 먹는 저체중 아이에게
 const HOLD = '병원에서 검사하면서 늘리는 계획이에요. 집에서 혼자 시작하지 마세요. 기운이 없거나 비틀거리거나 숨이 가쁘거나 잇몸이 창백하면 바로 병원에 가세요.';   // 며칠 못 먹은 아이에게
-const SRC = {dog:['https://www.aspcapro.org/resource/feeding-protocol-nutrition-best-practices-emaciated-dogs','ASPCApro의 마른 강아지 급여법'],hl:['https://www.msdvetmanual.com/digestive-system/hepatic-diseases-of-small-animals/feline-hepatic-lipidosis','MSD 수의 매뉴얼의 고양이 지방간 편'],wsava:['https://www.vin.com/doc/?id=5124420','세계소동물수의사회(WSAVA) 학회 발표'],rfs:['https://www.mspca.org/clinical/refeeding-syndrome/','MSPCA-Angell 동물병원의 리피딩신드롬 글'],ple:['https://pmc.ncbi.nlm.nih.gov/articles/PMC9219819/','2022년 연구'],tvn:['https://todaysveterinarynurse.com/nutrition/veterinary-energy-calculations-and-proper-caloric-intake/','미국 수의간호 학술지(Today\'s Veterinary Nurse) 2022년 글']};
+const STAY = '신부전이 있어서 살을 빼는 양이 아니라 유지하는 양이에요.';   // 신부전이 있는 6단계 이상 아이에게
+const SRC = {dog:['https://www.aspcapro.org/resource/feeding-protocol-nutrition-best-practices-emaciated-dogs','ASPCApro의 마른 강아지 급여법'],hl:['https://www.msdvetmanual.com/digestive-system/hepatic-diseases-of-small-animals/feline-hepatic-lipidosis','MSD 수의 매뉴얼의 고양이 지방간 편'],wsava:['https://www.vin.com/doc/?id=5124420','세계소동물수의사회(WSAVA) 학회 발표'],rfs:['https://www.mspca.org/clinical/refeeding-syndrome/','MSPCA-Angell 동물병원의 리피딩신드롬 글'],ple:['https://pmc.ncbi.nlm.nih.gov/articles/PMC9219819/','2022년 연구'],tvn:['https://todaysveterinarynurse.com/nutrition/veterinary-energy-calculations-and-proper-caloric-intake/','미국 수의간호 학술지(Today\'s Veterinary Nurse) 2022년 글'],kid:['https://www.dvm360.com/view/nutritional-management-chronic-kidney-disease','미국 수의 전문지(dvm360) 2019년 글'],kidDog:['https://pubmed.ncbi.nlm.nih.gov/22092621/','2011년 강아지 연구'],kidCat:['https://pubmed.ncbi.nlm.nih.gov/27527534/','2016년 고양이 연구']};
 const ref = k => `<a href="${SRC[k][0]}" target="_blank" rel="noopener">${SRC[k][1]}</a>`;
 const nutCheck = (n,perG) => n && Math.abs(n.k/perG-1)>.35 ? note(`성분으로 계산하면 100g에 약 ${fmt(n.k*100)} kcal라서 적힌 칼로리와 많이 달라요. 성분이나 단위를 확인해 주세요.`,'warn') : '';
 const OUT = {
@@ -886,7 +889,7 @@ const OUT = {
   },
   goal(){
     const c = petCalc(); if(!c) return '<p class="sub">체중을 넣고 체형을 고르면 목표 체중과 하루 칼로리가 나와요.</p>';
-    let h = '';
+    let h = ''; const D = dx();
     if((c.cat && c.W>15) || c.W>90) h += note('체중이 맞는지 확인해 주세요. 소수점이 빠지면 크게 달라져요.','warn');
     const own = num(S.pet.target), f1 = c.factor.toFixed(1), by = c.adj?` × 조정 ${fmt(1+c.adj/100,2)}`:'', w0 = c.from===c.W ? '지금' : own ? '목표' : '이상';
     if(c.slow) h += `<p class="goal">다시 먹는 것이 먼저예요</p><p>첫날은 하루 <b>${fmt(c.steps[0].kcal)} kcal</b>만 주고, ${c.cat?4:3}일째에 <b>${fmt(c.r0)} kcal</b>까지 늘려요.</p><p class="sub">${w0} 체중 ${fmt(c.from,1)}kg의 RER ${fmt(c.r0)} kcal를 ${c.cat?'4일에 걸쳐 25%, 50%, 75%, 100%로':'3일에 걸쳐 1/3, 2/3, 전부로'} 늘려요. 8일째부터는 RER × ${FN(c)} 계수 ${f1}${by} = 하루 ${fmt(c.d0)} kcal예요.</p>`;
@@ -899,20 +902,21 @@ const OUT = {
     if(c.adj) h += note(`하루 칼로리를 ${c.adj>0?'+':'−'}${fmt(Math.abs(c.adj))}% 조정한 값이에요. <button type="button" class="txt" data-act="adjset:0">조정 없애기</button>`);
     if(num(S.pet.target) && Math.abs(c.ideal/c.target-1)>.07) h += note(`지금 체형으로 보면 이상 체중은 약 ${fmt(c.ideal,1)}kg예요. <button type="button" class="txt" data-act="retarget">목표를 이 값으로 바꾸기</button>`);
     if(c.bcs<=3) h += note('저체중이에요. 다이어트 대상이 아니니, 살이 빠진 이유를 수의사와 먼저 확인하세요.','warn');
-    if(c.slow && c.bcs>=6) h += note('통통해도 지금은 살을 빼지 않아요. 감량은 다 나은 뒤에 시작하세요.','warn');
-    if(c.bcs>=8 && !c.slow) h += note('비만 단계는 관절, 호흡, 당뇨 위험이 커요. 검진을 받고 감량을 시작하세요.','warn');
+    if(c.slow && c.bcs>=6) h += note(`통통해도 지금은 살을 빼지 않아요. ${D.ckd?'신부전이 있으니 나중에 살을 뺄지도 수의사와 정하세요.':'감량은 다 나은 뒤에 시작하세요.'}`,'warn');
+    if(c.stay) h += note(`체형은 ${c.bcs}단계지만 살을 빼지 않고 유지 칼로리로 계산했어요. 신부전이 있으면 잘 먹고 체중을 지키는 것이 먼저예요. 수의사와 감량하기로 했으면 아래 "목표 직접 정하기"에서 고르세요.`);
+    if(c.bcs>=8 && !c.slow) h += note(`비만 단계는 관절, 호흡, 당뇨 위험이 커요. ${D.ckd&&c.mode==='maintain'?'신부전이 있으니 살을 뺄지는 검진을 받고 수의사와 정하세요.':'검진을 받고 감량을 시작하세요.'}`,'warn');
     if(c.cat && c.mode!=='maintain') h += note('고양이는 굶거나 급하게 줄이면 지방간이 올 수 있어요. 하루 넘게 먹지 않으면 바로 병원에 가세요.','bad');
-    return h+careNote(dx());
+    return h+careNote(D);
   },
   // 건강하고 잘 먹는 아이의 체형별 하루 칼로리. 계수는 저체중, 적정, 과체중부터로 나뉘고 단계마다의 차이는 계산 체중으로 들어간다. 병이 있거나 다시 먹이는 중이면 접어 둔다
   ders(){
     const c = petCalc(); if(!c) return '';
-    const p = S.pet, D = dx(), rows = [1,2,3,4,5,6,7,8,9].map(n=>petCalc({bcs:n,eat:'ok',goal:'auto',target:'',adj:0})), own = [num(p.target)&&'목표 체중',p.goal!=='auto'&&'진행 방식',c.adj&&'칼로리 조정'].filter(Boolean);
+    const p = S.pet, D = dx(), free = {eat:'ok',goal:'auto',target:'',adj:0}, rows = [1,2,3,4,5,6,7,8,9].map(n=>petCalc({...free,bcs:n,cond:''})), own = [num(p.target)&&'목표 체중',p.goal!=='auto'&&'진행 방식',c.adj&&'칼로리 조정'].filter(Boolean);
     const row = (r,i,n,cls,m) => `<tr${r.bcs===c.bcs?' class="on" aria-current="true"':''}>${i?'':`<th scope="rowgroup" rowspan="${m}" class="bd ${cls}">${n}<small>${FN(r)}</small><b>×\u00a0${r.factor.toFixed(1)}</b></th>`}<th scope="row">${r.bcs}단계</th><td>${fmt(r.aim,1)}kg</td><td><b>${fmt(r.kcal)}</b> kcal${r.steps?`<small>첫 주 ${fmt(r.d0)}</small>`:''}</td></tr>`;
     const t = `<p class="sub">건강하고 잘 먹는 ${fmt(c.W,2)}kg ${SPN[p.species]}(${p.neutered==='y'?'중성화함':'중성화 안 함'}, 활동량 ${({low:'적음',high:'많음'})[p.activity]||'보통'}) 기준이에요. 계산 체중의 RER에 계수를 곱해요.</p>
       <table class="der"><thead><tr><th scope="col">체형과 계수</th><th scope="col">단계</th><th scope="col">계산 체중</th><th scope="col">하루(DER)</th></tr></thead>${[['저체중','warn',0,3],['적정','good',3,5],['과체중','warn',5,7],['비만','bad',7,9]].map(([n,cls,a,z])=>`<tbody>${rows.slice(a,z).map((r,i)=>row(r,i,n,cls,z-a)).join('')}</tbody>`).join('')}</table>
-      <p class="hint">단계마다 다른 것은 계수가 아니라 계산 체중이에요. 이상 체중을 쓰되, 1단계와 2단계는 지금보다 30% 무거운 체중까지만 올려요.</p>${own.length&&!c.slow&&Math.abs(rows[c.bcs-1].kcal-c.kcal)>=.5?note(`직접 정한 값(${own.join(', ')})이 있어서 급여표에는 이 표와 다른 ${fmt(c.kcal)} kcal를 써요.`):''}`;
-    return D.any||c.slow ? det('d-der','건강한 아이의 체형별 하루 칼로리(DER)',`${note([c.slow&&'지금은 급여표의 천천히 늘리는 계획이 먼저예요.',D.any&&`${D.name}이 있으면 수의사가 정한 양이 먼저예요.`].filter(Boolean).join(' '))}${t}`) : `<h3>체형별 하루 칼로리(DER)</h3>${t}`;
+      <p class="hint">단계마다 다른 것은 계수가 아니라 계산 체중이에요. 이상 체중을 쓰되, 1단계와 2단계는 지금보다 30% 무거운 체중까지만 올려요.</p>${own.length&&!c.slow&&Math.abs(rows[c.bcs-1].kcal-c.kcal)>=.5&&(!c.stay||Math.abs(petCalc(free).kcal-c.kcal)>=.5)?note(`직접 정한 값(${own.join(', ')})이 있어서 급여표에는 이 표와 다른 ${fmt(c.kcal)} kcal를 써요.`):''}`;
+    return D.any||c.slow ? det('d-der','건강한 아이의 체형별 하루 칼로리(DER)',`${note([c.slow&&'지금은 급여표의 천천히 늘리는 계획이 먼저예요.',D.any&&`${D.name}이 있으면 수의사가 정한 양이 먼저예요.`,D.ckd&&!c.slow&&p.goal==='auto'&&'급여표는 이 표와 달리 6단계부터도 감량 계수 대신 유지 계수를 써요.'].filter(Boolean).join(' '))}${t}`) : `<h3>체형별 하루 칼로리(DER)</h3>${t}`;
   },
   fsum(i){ const f = S.foods[i], g = foodPerG(f); return g ? `100g에 ${fmt(g*100)} kcal` : '칼로리를 넣어 주세요'; },
   rsum(i){ const c = recipeCalc(S.recipes[i]); return c.perG ? `100g에 ${fmt(c.perG*100)} kcal` : '재료와 양을 넣어 주세요'; },
@@ -956,7 +960,7 @@ const OUT = {
     const one = (n,u) => `<span class="q1"><i>${pic('bowl')}한 끼</i> <b>${n}<small>${u}</small></b></span>`, day = (n,u) => `<span><i>${pic('cal')}하루 모두</i> <b>${n}<small>${u}</small></b></span>`;
     const line = (cls,k,name,kcal,q) => `<div class="hr ${cls}">${tile(k)}<span class="n">${esc(name)}<small>하루 ${kcal} kcal</small></span> <span class="q">${q}</span></div>`;
     const short = shortOf(pl.src), cell = (x,f) => x.src.map(s=>`<span class="h-${s.hue}">${pl.src.length>1?`<i>${esc(short(s))}</i> `:''}<b>${f(s)}</b>g</span>`).join('');
-    const base = `<div class="base"><b>하루 칼로리(DER)${st?' 기준':''}</b>${st?'':`<b class="v">${fmt(pl.T)} kcal</b>`}<p>${basis(c)}</p>${pl.treatK>=.5?`<p>간식 ${fmt(pl.treatK)} kcal를 뺀 나머지를 g으로 바꿨어요.</p>`:''}</div>`;
+    const base = `<div class="base"><b>하루 칼로리(DER)${st?' 기준':''}</b>${st?'':`<b class="v">${fmt(pl.T)} kcal</b>`}<p>${basis(c)}</p>${c.stay?`<p>${STAY}</p>`:''}${pl.treatK>=.5?`<p>간식 ${fmt(pl.treatK)} kcal를 뺀 나머지를 g으로 바꿨어요.</p>`:''}</div>`;
     const days = () => `${pl.src.map(s=>`<div class="hr h-${s.hue}">${tile(KIND[s.kind])}<span class="n">${esc(s.name)}</span></div>`).join('')}<table class="days"><thead><tr><th scope="col">언제</th><th scope="col">한 끼</th><th scope="col">하루 모두</th></tr></thead><tbody>${st.map(x=>`<tr><th scope="row">${x.d}<small>${fmt(x.kcal)} kcal</small><small>${x.by}</small></th><td class="k">${cell(x,s=>fg(s.g/m))}</td><td>${cell(x,s=>dayG(s,m))}</td></tr>`).join('')}</tbody></table>`;
     return `${top}<div class="hg${st?' st':''}">${bowl(pl.now.src,m,st&&(c.slow?'첫날':'첫 주'))}<div class="give">${base}${st ? days() : pl.src.map(s=>line('h-'+s.hue,KIND[s.kind],s.name,fmt(s.kcal),`${one(fg(s.g/pl.meals),'g')} ${day(dayG(s,pl.meals),'g')}`)).join('')}${pl.treats.filter(x=>x.c.daily>0).map(x=>line('t h-pink','treat',x.name,fmt(x.c.daily,1),day(fmt(num(x.t.amt),1),`${x.t.amtUnit==='ea'?'개':'g'}까지`))).join('')}</div></div>
       <p class="fact"><span>${pic('clock')}하루 ${pl.meals}번${pl.meals>1?'에 나눠':''} 주기</span> <span>${pic('scale')}주방저울로 재기</span> ${c.slow ? `<span>${pic('treat')}간식은 쉬기</span>` : ''}</p>${c.slow?'<p>토하거나 남기면 다음 양으로 올리지 말고 병원에 알려 주세요.</p>':''}${c.slow&&!S.pet.eat?'<p class="noprint">1단계는 심하게 마른 상태라 천천히 늘려요. 그동안 잘 먹은 것이 확실하면 <button type="button" class="txt" data-act="eat:ok">보통 계획 보기</button></p>':''}`;
@@ -994,6 +998,8 @@ const OUT = {
     const rest = (w,r) => `70 × ${kg(w)}<sup>0.75</sup> = ${fmt(r)} kcal예요. 가만히 쉬어도 하루 동안 쓰는 열량이에요. 몸집이 두 배여도 쓰는 열량은 두 배까지 늘지 않아서 0.75제곱을 써요.`;
     const heavy = `${capped ? `${own?'목표':'이상'} 체중은 ${kg(c.target)}kg이지만, 한 번에 올리지 않고 먼저 지금보다 30% 무거운 ${kg(c.aim)}kg으로 계산해요.` : `${own?'목표':'이상'} 체중 ${kg(c.aim)}kg으로 계산해요.`} 70 × ${kg(c.aim)}<sup>0.75</sup> × ${f1}${adj} = 하루 ${fmt(c.kcal)} kcal예요.`;
     const ibdN = D.ibd ? note(`만성 염증성 장질환에만 쓰는 계수는 따로 두지 않았어요. ${a('https://academic.oup.com/jvim/article/40/1/aalaf017/8429723','미국수의내과학회(ACVIM) 2026년 합의문')}에도 장질환에 쓰는 계수가 없어서, 체형과 중성화로 고른 계수를 그대로 써요. ${!c.slow ? '잘 먹는 아이는 첫날부터 이 양을 다 줘요. ' : c.cat ? '' : `다시 먹이는 계획도 같아요. 단백질이 새는 장질환으로 입원한 강아지 5마리에게 RER의 25%에서 시작해 날마다 25%씩 늘린 ${ref('ple')}가 있어요. `}사료 종류는 ${a('https://todaysveterinarypractice.com/nutrition/diet-trials-for-chronic-enteropathy/','7~14일에 걸쳐')} 바꿔요.`) : '';
+    const eff = c.factor*(1+c.adj/100), [k0,k1] = KIDF[S.pet.species], fit = eff<k0-.001 ? c.mode==='maintain' ? '이보다 조금 낮아요. 체중이 빠지면 양을 늘릴지 수의사와 정하세요.' : '이보다 낮아요. 수의사와 정한 양인지 꼭 확인하세요.' : eff>k1+.001 ? '이보다 높아요. 체중이 늘면 양을 줄일지 수의사와 정하세요.' : '이 안에 있어요.';
+    const ckdN = D.ckd ? note(`신부전이 있는 ${SPN[S.pet.species]}의 계수는 ${ref('kid')}에 ${k0}~${k1}${/[2459]$/.test(k1)?'로':'으로'} 나와요. ${c.slow?'8일째부터 쓰는':'지금'} 계수(${f1}${c.adj?` × ${fmt(1+c.adj/100,2)}`:''})는 ${fit} 어떤 체중에 곱하는지는 그 글에 없어서, 계산 체중은 다른 아이와 같은 방법으로 정했어요. ${c.cat?`${ref('kidCat')}에서는 신부전을 진단받을 때 가볍거나 체중이 빠진 고양이의 경과가 더 나빴어요.`:`${ref('kidDog')}에서는 신부전을 진단받을 때 마른 강아지의 경과가 더 나빴어요.`} 그래서 신부전이 있으면 6단계부터도 저절로 감량하지 않아요.`) : '';
     if(c.steps){
       const z = pl.now, s0 = s && z.src[0], light = c.from<c.W;
       return `<ol class="how">${step(`${light?own?'목표':'이상':'지금'} 체중 ${kg(c.from)}kg에서 시작`,light ? `통통한 아이는 지금 체중으로 계산하면 너무 많이 먹이게 돼요.${own?'':` ${by}`}` : c.slow ? '이상 체중으로 계산하면 굶던 몸에 너무 많아요. 그래서 지금 체중에 맞춰 시작해요.' : '바로 이상 체중으로 계산하면 첫날부터 갑자기 많아져요. 그래서 첫 주는 지금 체중에 맞춰 줘요.')}
@@ -1001,34 +1007,34 @@ const OUT = {
         ${c.slow ? step(c.cat?'4일에 걸쳐 25%, 50%, 75%, 100%':'3일에 걸쳐 1/3, 2/3, 전부','굶던 몸에 갑자기 많이 들어오면 인, 칼륨, 마그네슘이 세포 속으로 몰려서 혈액에서 뚝 떨어져요. 이것이 리피딩신드롬이에요. 근육과 심장, 적혈구가 상할 수 있어서 조금씩 늘려요. 적게 시작해도 생길 수 있어서 날마다 피검사를 함께 봐요.')+step(`8일째부터 ${FN(c)} 계수 ${f1}`,`먹는 데 익숙해지면 움직이는 데 쓰는 열량까지 더해요. ${fmt(c.r0)} × ${f1}${adj} = 하루 ${fmt(c.d0)} kcal예요.${c.kcal-c.d0<.5?'':` 15일째부터는 살을 찌워요. ${heavy}`}${gainN}`,fac)
           : step(`${SPN[S.pet.species]} 살찌우기 계수 ${f1}`,`쉴 때 쓰는 열량에 움직이고 소화하는 데 쓰는 열량을 더한 값이에요. ${fmt(c.r0)} × ${f1}${adj} = 하루 ${fmt(c.d0)} kcal예요.${gainN}`,fac)+step(`둘째 주부터 ${kg(c.aim)}kg으로`,`${heavy}${own?'':` ${by}`}`)}
         ${step('하루 양을 한 끼 양으로',s0 ? `${z.d}의 ${pl.treatK?`${fmt(z.kcal)} kcal에서 간식 ${fmt(pl.treatK)} kcal를 뺀 `:''}${fmt(s0.kcal)} kcal를 ${s0.kind} 1g의 칼로리 ${kg(s0.perG)} kcal로 나누${pl.meals>1?`고, 하루 ${pl.meals}번이니 ${pl.meals}로 또 나누면 한 끼 ${fg(s0.g/pl.meals)}g이에요. 하루 모두 ${dayG(s0,pl.meals)}g이에요.`:`면 ${fg(s0.g)}g이에요. 하루에 한 번 주니 한 끼 양과 하루 양이 같아요.`}` : '하루 칼로리를 사료나 화식 1g의 칼로리로 나누면 하루 양이에요. 이것을 하루에 주는 횟수로 나누면 한 끼 양이에요.')}</ol>
-        ${ibdN}
+        ${ckdN}${ibdN}
         <p>계산한 값은 출발점이에요. 아이마다 30%까지 다를 수 있어서, ${D.ibd||c.slow?'1~2주':'2주'}마다 체중과 체형을 다시 보고 맞춰요.</p>
         <p class="sub">${c.slow&&c.cat ? `첫날 25%에서 며칠에 걸쳐 늘리는 것은 ${ref('hl')}을, 통통한 고양이를 이상 체중으로 계산하는 것은 ${ref('wsava')}를 따랐어요. 8일째부터는 ${ref('dog')}과 같은 순서로 올려요.` : `${c.slow?'날마다 늘리는 비율과 순서는':'지금 체중으로 한 주 먹이고 30%까지만 올리는 것은'} ${ref('dog')}을 따랐어요.${c.cat?' 고양이 자료를 찾지 못해서 같은 방법을 썼어요.':''}${c.up&&!c.slow?' 잘 먹는 아이라서 처음부터 살찌우기 계수를 곱한 것은 이 앱이 정했어요.':''}`} 식과 계수는 ${a('https://www.canadianveterinarians.net/media/iuqg3rfp/cline-2021-aaha-nutrition-and-weight-management-guidelines-for-dogs-and-cats-jaaha-2021.pdf','미국동물병원협회(AAHA) 2021년 지침')}과 ${a('https://www.msdvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals','MSD 수의 매뉴얼')}을 따랐어요.${c.bcs<5?' 마른 아이의 이상 체중은 통통한 아이에게 쓰는 식을 거꾸로 쓴 값이에요.':''}</p>`;
     }
     return `<ol class="how">${step(`${own?'목표':'이상'} 체중 ${kg(c.target)}kg`,own?`직접 정했거나, 다이어트를 시작할 때 고정한 목표예요. 지금 체형으로 계산한 이상 체중은 ${kg(c.ideal)}kg이에요.`:by)}
       ${step(`쉴 때 쓰는 열량(RER) ${fmt(c.rer)} kcal`,`${rest(c.target,c.rer)}${c.W>c.target*1.01?' 지방은 근육보다 열량을 적게 쓰니, 지금 체중으로 계산하면 너무 많이 주게 돼요.':c.W<c.target*.99?' 살을 찌워야 하니 지금 체중보다 무거운 체중으로 계산해요.':''}`)}
-      ${step(`${SPN[S.pet.species]} ${MODE[c.mode]} 계수 ${c.factor.toFixed(1)}`,`${S.pet.goal!=='auto'?'진행 방식에서 직접 골랐어요.':c.mode==='loss'?'체형이 6단계 이상이라 감량 계수예요.':c.bcs<=3?'목표 체중이 지금보다 무겁지 않아서 유지 계수예요.':'체형이 4~5단계라 유지 계수예요.'} ${c.mode==='gentle'?'감량 계수보다 조금 더 주면서 천천히 빼요.':c.mode==='maintain'?'쉴 때 쓰는 열량에 움직이고 소화하는 데 쓰는 열량을 더한 값이에요. 중성화하면 덜 쓰고, 많이 움직이면 더 써요.':c.cat?'고양이는 움직이면서 쓰는 열량이 적어서, 쉴 때 쓰는 열량보다 조금 적게 줘야 살이 빠져요.':'쉴 때 쓰는 열량만큼만 주면, 움직이면서 쓰는 열량만큼 살이 빠져요.'}`,fac)}
+      ${step(`${SPN[S.pet.species]} ${MODE[c.mode]} 계수 ${c.factor.toFixed(1)}`,`${S.pet.goal!=='auto'?'진행 방식에서 직접 골랐어요.':c.stay?`체형은 ${c.bcs}단계지만, 신부전이 있어서 감량 계수 대신 유지 계수를 써요.`:c.mode==='loss'?'체형이 6단계 이상이라 감량 계수예요.':c.bcs<=3?'목표 체중이 지금보다 무겁지 않아서 유지 계수예요.':'체형이 4~5단계라 유지 계수예요.'} ${c.mode==='gentle'?'감량 계수보다 조금 더 주면서 천천히 빼요.':c.mode==='maintain'?'쉴 때 쓰는 열량에 움직이고 소화하는 데 쓰는 열량을 더한 값이에요. 중성화하면 덜 쓰고, 많이 움직이면 더 써요.':c.cat?'고양이는 움직이면서 쓰는 열량이 적어서, 쉴 때 쓰는 열량보다 조금 적게 줘야 살이 빠져요.':'쉴 때 쓰는 열량만큼만 주면, 움직이면서 쓰는 열량만큼 살이 빠져요.'}`,fac)}
       ${step(`하루 칼로리(DER) ${fmt(c.kcal)} kcal`,`${fmt(c.rer)} × ${c.factor.toFixed(1)}${c.adj?` × ${fmt(1+c.adj/100,2)}(직접 조정)`:''} = ${fmt(c.kcal)} kcal예요. 한 끼가 아니라 하루에 먹는 것을 모두 더한 칼로리예요.`)}
       ${step('하루 양을 한 끼 양으로',s?`${pl.treatK?`간식 ${fmt(pl.treatK)} kcal를 뺀 `:''}${fmt(pl.mainK)} kcal를 ${s.kind} 1g의 칼로리 ${kg(s.perG)} kcal로 나누${pl.meals>1?`고, 하루 ${pl.meals}번이니 ${pl.meals}로 또 나누면 한 끼 ${fg(s.g/pl.meals)}g이에요. 하루 모두 ${dayG(s,pl.meals)}g이에요.`:`면 ${fg(s.g)}g이에요. 하루에 한 번 주니 한 끼 양과 하루 양이 같아요.`}`:'하루 칼로리에서 간식을 빼고 사료나 화식 1g의 칼로리로 나누면 하루 양이에요. 이것을 하루에 주는 횟수로 나누면 한 끼 양이에요.')}</ol>
-      ${ibdN}
+      ${ckdN}${ibdN}
       <p>계산한 값은 출발점이에요. 아이마다 30%까지 다를 수 있어서, ${D.ibd?'1~2주':'2주'}마다 체중을 재면서 맞춰요.</p>
       <p class="sub">식과 계수는 ${a('https://www.canadianveterinarians.net/media/iuqg3rfp/cline-2021-aaha-nutrition-and-weight-management-guidelines-for-dogs-and-cats-jaaha-2021.pdf','미국동물병원협회(AAHA) 2021년 지침')}과 ${a('https://www.msdvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals','MSD 수의 매뉴얼')}을 따랐어요. "천천히 감량"과 활동량 많은 고양이의 계수는 두 자료의 범위 안에서 이 앱이 골랐고, 5단계보다 마른 아이의 이상 체중은 통통한 아이에게 쓰는 식을 거꾸로 쓴 값이에요. 살찌우기 계수는 유지 계수를 그대로 쓰되, ${ref('tvn')}에 나온 1.2~1.8보다 낮으면 1.2로 올렸어요.</p>
       <p class="sub">칼로리가 안 적힌 사료와 간식은 100g당 3.5 × 조단백 + 8.5 × 조지방 + 3.5 × 탄수화물로 추정해요. 탄수화물은 100에서 조단백, 조지방, 조섬유, 조회분, 수분을 뺀 값이에요.</p>`;
   },
   sh(i){ const s = planCalc()?.src[i]; return s ? `${esc(s.name)}<b>${fmt(s.pct)}%</b>` : ''; },
-  adj(){ const a = +S.pet.adj||0; return a ? `${a>0?'+':'−'}${fmt(Math.abs(a))}%` : '0%'; },
+  adj(){ const a = petCalc()?.adj||0; return a ? `${a>0?'+':'−'}${fmt(Math.abs(a))}%` : '0%'; },
   verdict(){
     const L = sorted(S), c = petCalc();
     if(!c) return '<p class="sub">아이 탭에서 체중과 체형을 먼저 넣어 주세요.</p>';
     const last = L[L.length-1], next = last ? md(addDays(last.d,14)) : '';
-    if(L.length<2) return `<p class="sub">${last?`${md(last.d)} ${esc(last.w)}kg에서 시작했어요. ${next}쯤 다시 재서 기록하면 ${c.steps?'잘 늘고 있는지':'빠지는 속도를'} 알려 드려요.`:`체중을 기록하면 ${c.steps?'잘 늘고 있는지':'빠지는 속도를'} 알려 드려요.`}</p>`;
+    if(L.length<2) return `<p class="sub">${last?`${md(last.d)} ${esc(last.w)}kg에서 시작했어요. ${next}쯤 다시 재서 기록하면 ${c.steps?'잘 늘고 있는지':c.stay?'잘 유지되는지':'빠지는 속도를'} 알려 드려요.`:`체중을 기록하면 ${c.steps?'잘 늘고 있는지':c.stay?'잘 유지되는지':'빠지는 속도를'} 알려 드려요.`}</p>`;
     let ref = L[0]; for(const e of L) if(dayDiff(e.d,last.d)>=10) ref = e;
     const days = dayDiff(ref.d,last.d), a = num(ref.w), b = num(last.w), rate = (a-b)/a*100/(days/7), sign = v => v>0?'−':v<0?'+':'';
     const head = `<p class="goal">${days}일 동안 ${sign(a-b)}${fmt(Math.abs(a-b),2)}kg</p>`, ch = (b-a)/a*100;
     if(c.slow) return head+(ch<=-1 ? note('체중이 줄었어요. 병원에서 다시 진찰받고 양을 늘릴지 정하세요.','bad') : ch>5 && days<=7 ? note('일주일 안에 5% 넘게 늘었어요. 살이 아니라 몸에 찬 물일 수 있으니 병원에 알려 주세요.','bad') : note('체중이 줄지 않았어요. 스스로 잘 먹게 되면 아이 탭에서 "잘 먹어요"로 바꿔 주세요.','good'));
     if(days<7) return `<p class="sub">기록 사이가 ${days}일이라 아직 판단하기 일러요. ${next}쯤 다시 재 주세요.</p>`;
     if(c.up) return head+(ch>=1 ? note('체중이 늘고 있어요. 이제 급여표에서 둘째 주부터의 양을 주세요.','good') : note(ch<=-1 ? '체중이 줄었어요. 다 먹는데도 줄면 병원에서 이유를 먼저 찾아 주세요.' : '아직 늘지 않았어요. 둘째 주부터의 양을 주는데도 그대로면 양을 더 늘릴지 수의사와 정하세요.','warn'));
-    if(c.mode==='maintain'){ return head+(Math.abs(ch)<3 ? note('체중이 잘 유지되고 있어요.','good') : note(ch>0?'체중이 늘었어요. 아이 탭에서 체형을 다시 골라 보세요.':dx().ibd?'체중이 줄었어요. 장질환이 나빠지는 신호일 수 있으니 수의사와 확인하세요.':'체중이 줄었어요. 일부러 줄인 게 아니라면 수의사와 확인하세요.','warn')); }
+    if(c.mode==='maintain'){ return head+(Math.abs(ch)<3 ? note('체중이 잘 유지되고 있어요.','good') : note(ch>0?'체중이 늘었어요. 아이 탭에서 체형을 다시 골라 보세요.':dx().ibd?'체중이 줄었어요. 장질환이 나빠지는 신호일 수 있으니 수의사와 확인하세요.':dx().ckd?'체중이 줄었어요. 신부전이 있으면 체중을 지키는 것이 먼저니 수의사와 확인하세요.':'체중이 줄었어요. 일부러 줄인 게 아니라면 수의사와 확인하세요.','warn')); }
     if(b<=c.target*1.01) return head+note('목표 체중이 됐어요. 이제 유지 칼로리로 바꿔 주세요.','good')+'<button type="button" class="btn pri" data-act="keep">유지 칼로리로 바꾸기</button>';
     const best = c.cat?'0.5~1%':'1~2%', per = `<p>일주일에 ${sign(rate)}${fmt(Math.abs(rate),1)}%예요. ${c.cat?'고양이':'강아지'}는 일주일에 ${best}가 알맞아요.</p>`, f = 1+c.adj/100;
     const go = (m,l) => `<button type="button" class="btn pri" data-act="adjmul:${m}">하루 칼로리 10% ${l} (${fmt(c.kcal)}에서 ${fmt(c.kcal*m)} kcal로)</button>`;
@@ -1087,7 +1093,7 @@ const VIEW = {
       ${det('d-bcs','9단계 기준표 모두 보기',`<div class="tbl">${BCS[sp].map((d,i)=>`<button type="button" data-act="bcs:${i+1}" data-bcs="${i+1}" aria-pressed="${+S.pet.bcs===i+1}"><b>${i+1}</b>${sideFig(sp,i+1,true)}<span><span class="pill ${band(i+1)[1]}">${band(i+1)[0]}</span><br>${d.join(' ')}</span></button>`).join('')}</div>`)}</section>
     <section><h2>${pic('flag')}목표</h2><div class="res ask" data-out="ask"></div><div class="res" data-out="goal"></div><div class="res" data-out="ders"></div>
       ${HOW()}
-      ${det('d-goal','목표 직접 정하기',`${seg('pet.goal','진행 방식',[['auto','자동'],['loss','감량'],['gentle','천천히 감량'],['maintain','유지']],{cls:'q4',hint:'자동은 체형이 1~3단계면 살찌우기, 4~5단계면 유지, 6단계부터는 감량으로 계산해요. 며칠 못 먹은 아이는 무엇을 골라도 유지로 계산해요.'})}${inp('pet.target','목표 체중',{unit:'kg',ph:'비우면 자동',hint:'비워 두면 체형으로 계산한 이상 체중을 써요.'})}`)}</section>
+      ${det('d-goal','목표 직접 정하기',`${seg('pet.goal','진행 방식',[['auto','자동'],['loss','감량'],['gentle','천천히 감량'],['maintain','유지']],{cls:'q4',hint:`자동은 체형이 1~3단계면 살찌우기, ${d.ckd?'4단계부터는 유지로 계산해요. 신부전이 있어서 6단계부터도 저절로 감량하지 않아요.':'4~5단계면 유지, 6단계부터는 감량으로 계산해요.'} 며칠 못 먹은 아이는 무엇을 골라도 유지로 계산해요.`})}${inp('pet.target','목표 체중',{unit:'kg',ph:'비우면 자동',hint:'비워 두면 체형으로 계산한 이상 체중을 써요.'})}`)}</section>
     <section class="last"><button type="button" class="btn pri" data-act="next:eat">${pic('bowl')}다음: 먹는 것 넣기</button></section>`;
   },
   eat(){
@@ -1125,13 +1131,13 @@ const VIEW = {
     <section class="noprint"><h2>${pic('clock')}나눠 주기</h2>${pl.pc.slow?'<p>다시 먹이는 동안은 하루 4번으로 나눠 계산해요. 처음 며칠은 3시간쯤마다 더 조금씩 나눠 줘도 돼요.</p>':seg('pet.meals','하루에 몇 번 주나요?',[1,2,3,4].map(n=>[n,n+'번',`<span class="bw">${pic('bowl').repeat(n)}</span>`]),{cls:'up'})}
       ${n===2?`<div class="fld"><span class="lab">칼로리 비율</span><div class="sl"><div class="ends"><span data-out="sh:0"></span><span data-out="sh:1"></span></div><input type="range" id="share-0" data-share="0" min="0" max="100" step="5" style="--a:var(--m-${pl.src[0].hue});--b:var(--m-${pl.src[1].hue})" value="${Math.round(pl.src[0].pct)}" aria-label="${esc(pl.src[0].name)} 비율"></div></div>`
         :n>2?`<div class="fld"><span class="lab">칼로리 비율</span>${pl.src.map((s,i)=>`<div class="sl"><div class="ends"><span data-out="sh:${i}"></span></div><input type="range" id="share-${i}" data-share="${i}" min="0" max="100" step="5" style="--a:var(--m-${s.hue});--b:var(--line)" value="${Math.round(s.pct)}" aria-label="${esc(s.name)} 비율"></div>`).join('')}</div>`:''}
-      ${pl.pc.slow?'':det('d-adj','하루 칼로리 직접 조정하기',`<div class="stp" style="max-width:260px"><button type="button" data-act="adjstep:-5" aria-label="칼로리 5% 줄이기">−</button><output data-out="adj"></output><button type="button" data-act="adjstep:5" aria-label="칼로리 5% 늘리기">+</button></div><p class="sub">체중 기록 탭에서 ${pl.steps?'체중이 느는 것을':'빠지는 속도를'} 보고 조정하는 것이 좋아요.</p>`)}</section>
+      ${pl.pc.slow?'':det('d-adj','하루 칼로리 직접 조정하기',`<div class="stp" style="max-width:260px"><button type="button" data-act="adjstep:-5" aria-label="칼로리 5% 줄이기">−</button><output data-out="adj"></output><button type="button" data-act="adjstep:5" aria-label="칼로리 5% 늘리기">+</button></div><p class="sub">체중 기록 탭에서 ${pl.steps?'체중이 느는 것을':pl.pc.stay?'체중이 유지되는지':'빠지는 속도를'} 보고 조정하는 것이 좋아요.</p>`)}</section>
     <section class="noprint">${HOW()}</section>`:''}`;
   },
   log(){
     const L = sorted(S).reverse();
     return `${eg()}<section><h2>${pic('scale')}체중 기록하기</h2><div class="two">${inp('ui.logW','체중',{unit:'kg'})}${inp('ui.logD','잰 날짜',{date:1})}</div><button type="button" class="btn pri" data-act="record">기록하기</button><p class="sub">${dx().ibd?'1~2주':'2주'}에 한 번, 같은 체중계로 아침밥 먹기 전에 재 주세요.${dx().ibd?' 일부러 줄인 것이 아닌데 5% 넘게 빠지면 병원에 알려 주세요.':''}</p>${IOS&&!HOME?note('아이폰 사파리는 일주일 넘게 열지 않은 사이트의 기록을 지울 수 있어요. 공유 버튼에서 "홈 화면에 추가"를 누르고, 그 아이콘으로 열어 주세요.','warn'):''}</section>
-    <section><h2>${pic('graph')}빠지는 속도</h2>${L.length>1?'<div class="cw"><svg id="chart" tabindex="0" role="img" aria-label="체중 변화 그래프. 아래 목록에 같은 값이 있어요."></svg><div class="tip" id="tip" hidden></div></div>':''}<div class="res" data-out="verdict"></div></section>
+    <section><h2>${pic('graph')}${petCalc()?.stay?'체중 변화':'빠지는 속도'}</h2>${L.length>1?'<div class="cw"><svg id="chart" tabindex="0" role="img" aria-label="체중 변화 그래프. 아래 목록에 같은 값이 있어요."></svg><div class="tip" id="tip" hidden></div></div>':''}<div class="res" data-out="verdict"></div></section>
     ${L.length?`<section><h2>${pic('cal')}기록</h2><div class="lg">${L.map(e=>`<div><span>${toDate(e.d).getFullYear()}년 ${md(e.d)}</span><b>${esc(e.w)}kg</b><button type="button" class="ico" data-act="dellog:${e.d}" aria-label="${md(e.d)} 기록 지우기">${I.x}</button></div>`).join('')}</div></section>`:''}`;
   }
 };
@@ -1200,7 +1206,7 @@ sheet.addEventListener('close',()=>{ UI.sheet = ''; });
 /* ---------- 급여표 보내기, 링크로 주고받기 ---------- */
 const canShare = HOSTED && !!navigator.share && matchMedia('(pointer:coarse)').matches;
 function planText(){
-  const pl = planCalc(), c = pl.pc, lines = [`${who()} 급여표 (${md(today())})`,`체중 ${fmt(c.W,2)}kg${c.mode!=='maintain'&&c.W>c.target?`, 목표 ${fmt(c.target,1)}kg`:''}`,pl.steps ? `${c.slow?'다시 먹이는 계획이에요. ':''}하루 ${pl.meals}번${pl.meals>1?'에 나눠':''} 주세요` : `하루 모두 ${fmt(pl.T)} kcal(DER)${pl.meals>1?`, ${pl.meals}번에 나눠 주세요`:', 한 번에 주세요'}`,`하루 칼로리(DER) 기준: ${basis(c)}`,''];
+  const pl = planCalc(), c = pl.pc, lines = [`${who()} 급여표 (${md(today())})`,`체중 ${fmt(c.W,2)}kg${c.mode!=='maintain'&&c.W>c.target?`, 목표 ${fmt(c.target,1)}kg`:''}`,pl.steps ? `${c.slow?'다시 먹이는 계획이에요. ':''}하루 ${pl.meals}번${pl.meals>1?'에 나눠':''} 주세요` : `하루 모두 ${fmt(pl.T)} kcal(DER)${pl.meals>1?`, ${pl.meals}번에 나눠 주세요`:', 한 번에 주세요'}`,`하루 칼로리(DER) 기준: ${basis(c)}`,...(c.stay?[STAY]:[]),''];
   const short = shortOf(pl.src), g3 = (x,f) => x.src.map(s=>`${x.src.length>1?short(s)+' ':''}${f(s)}g`).join(' + ');
   if(pl.steps){ lines.push(...pl.src.map(s=>s.name)); pl.steps.forEach(x=>lines.push(`${x.d}: 한 끼 ${g3(x,s=>fg(s.g/pl.meals))}, 하루 모두 ${g3(x,s=>dayG(s,pl.meals))} (${fmt(x.kcal)} kcal)`)); }
   else pl.src.forEach(s=>lines.push(`${s.name}: 한 끼 ${fg(s.g/pl.meals)}g, 하루 모두 ${dayG(s,pl.meals)}g`));
@@ -1297,8 +1303,8 @@ function use(id){ S = DB.list.find(p=>p.id===id) || DB.list[0]; DB.cur = S.id; }
 function need(id,msg){ const el = document.getElementById(id); if(el){ el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } toast(msg); }
 function reveal(id,block='start'){ $('#it-'+id)?.scrollIntoView({block}); }
 
-/* ---------- 체중을 고치면 기록에도 남긴다. 감량 중에는 목표 체중을 처음 값으로 고정한다 ---------- */
-function pin(c){ if(c && c.mode!=='maintain' && !num(S.pet.target)) S.pet.target = String(+c.target.toFixed(c.target<5?2:1)); }
+/* ---------- 체중을 고치면 기록에도 남긴다. 감량 중이거나 신부전이 있어 유지하는 동안에는 목표 체중을 처음 값으로 고정한다(살이 빠질수록 양이 줄어들지 않게) ---------- */
+function pin(c){ if(c && (c.mode!=='maintain'||c.stay) && !num(S.pet.target)) S.pet.target = String(+c.target.toFixed(c.target<5?2:1)); }
 let before = null, typed = false;
 function syncWeight(){
   if(!typed) return; typed = false;
@@ -1324,7 +1330,7 @@ const ACT = {
   fat(v){ ACT.eat(v); },
   bcs(n){ if(n<1||n>9) return; S.pet.bcs = +n; save(); outputs(); },
   adjset(n){ S.pet.adj = +n; S.pet.adjOn = ''; save(); outputs(); },
-  adjstep(n){ const a = (+S.pet.adj||0)+ +n; if(a<-20) return toast('20%보다 더 줄이려면 수의사와 상의하세요.'); S.pet.adj = Math.min(30,a); save(); outputs(); },
+  adjstep(n){ const c = petCalc(), a = c.adj+ +n; if(a<-20) return toast('20%보다 더 줄이려면 수의사와 상의하세요.'); S.pet.adj = Math.min(30,a); if(c.stay) S.pet.adjOn = ''; save(); outputs(); },
   adjmul(m){ const c = petCalc(), a = Math.round(((1+c.adj/100)*m-1)*100); change(m<1?'하루 칼로리를 10% 줄였어요.':'하루 칼로리를 10% 늘렸어요.',()=>{ S.pet.adj = a; S.pet.adjOn = sorted(S).pop().d; }); },
   keep(){ change('유지 칼로리로 바꿨어요.',()=>{ pin(petCalc()); S.pet.goal = 'maintain'; S.pet.adj = 0; }); },
   retarget(){ const c = petCalc(); change(`목표 체중을 ${fmt(c.ideal,1)}kg로 바꿨어요.`,()=>{ S.pet.target = String(+c.ideal.toFixed(c.ideal<5?2:1)); }); },
