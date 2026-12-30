@@ -40,6 +40,11 @@ svg text{font-family:inherit;font-weight:600;paint-order:stroke;stroke:#fff;stro
 .pin:hover span{transform:scale(1.12)}
 .pin.park span{border-radius:10px;font-size:18px}
 .pin.end{width:64px;height:64px;margin:-32px}.pin.end span{width:60px;height:60px;overflow:hidden;background:#fff}.pin.end img{width:100%;height:100%;object-fit:cover}
+#mw{position:relative}#mini{position:absolute;inset:0;pointer-events:none}
+.mn{position:absolute;pointer-events:auto;padding:3px;border-radius:14px;background:#fff;box-shadow:0 4px 16px #00000040;overflow:hidden;transition:transform .2s var(--ease)}.mn[hidden]{display:none}.mn:hover,.mn:active{transform:scale(1.04)}
+.mp{position:relative;display:block;border-radius:11px;overflow:hidden;background:#dde4ed}.mp>svg{position:absolute;inset:0;width:100%;height:100%}.mr{position:absolute;left:0;top:0;width:480px;height:320px;transform-origin:0 0;transform:scale(var(--k));opacity:0;transition:opacity .3s}.mr.on{opacity:1}
+.mc{display:flex;align-items:center;justify-content:center;gap:5px;height:25px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}.mc i{width:17px;height:17px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:11px;line-height:17px;text-align:center}
+.ms{width:104px;height:104px;border-radius:50%;background:#1f6cba;border:7px solid #fff;display:grid;place-items:center;box-shadow:0 8px 24px #00000059}.ms svg{width:66px;height:66px}
 .key{display:flex;gap:18px;justify-content:center;margin:12px 0 0;font-size:15px;color:var(--mute)}.key span{display:flex;align-items:center;gap:7px}.key i{width:26px;border:solid;border-width:1.5px 0;box-sizing:content-box}
 #lot{margin:0 0 28px;padding:18px;background:#fff;border-radius:20px;margin-top:14px}#lot[hidden]{display:none}#lot svg{display:block;width:100%}figcaption{font-weight:700;margin:0 0 12px}
 .note{grid-column:1/-1;margin:26px 4px 0;color:var(--mute);font-size:15px}
@@ -71,7 +76,7 @@ dialog{width:100vw;max-width:none;margin:auto 0 0;border-radius:28px 28px 0 0;ma
 <div id="seg" role="group" aria-label="오시는 방법"></div><div id="from" role="group" aria-label="출발하는 쪽"></div></div>
 <div class="list"><h2 id="rt"></h2><p id="rd"></p><ol id="steps"></ol>
 <div class="go"><a target="_top" href="https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%EB%B0%94%EB%A1%9C%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90"><svg viewBox="0 0 26 26" fill="currentColor"><path d="M23 3L3 11.5l8.5 3L14.500 23z"/></svg>네이버 지도</a><a target="_top" href="https://map.kakao.com/?q=%EC%86%A1%ED%8C%8C%EB%B0%94%EB%A1%9C%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90"><svg viewBox="0 0 26 26" fill="currentColor"><path fill-rule="evenodd" d="M13 2a8.500 8.500 0 0 1 8.500 8.500C21.500 16.500 13 24 13 24S4.500 16.500 4.500 10.500A8.500 8.500 0 0 1 13 2zm0 5.200a3.300 3.300 0 1 0 0 6.600 3.300 3.300 0 0 0 0-6.600z"/></svg>카카오맵</a><a href="tel:02-400-8575"><svg viewBox="0 0 26 26" fill="currentColor"><path d="M8.300 3.500l2.600 5-2 2.300c1.300 2.700 3.200 4.700 6 6.100l2.300-2.100 5 2.700c0 3-2 5-4.700 5C10.500 22.500 3.500 15.300 3.500 8.300c0-2.700 1.900-4.800 4.800-4.800z"/></svg>전화</a></div></div></div>
-<div class="view"><div id="map"></div><p class="key"><span><i style="height:12px;background:#ffdf85;border-color:#e2ad38"></i>대로</span><span><i style="height:9px;background:#fff;border-color:#aab3c0"></i>일반 도로</span><span><i style="height:4px;background:#fbf8f0;border-color:#bfc3bb"></i>골목길</span></p>
+<div class="view"><div id="mw"><div id="map"></div><div id="mini"></div></div><p class="key"><span><i style="height:12px;background:#ffdf85;border-color:#e2ad38"></i>대로</span><span><i style="height:9px;background:#fff;border-color:#aab3c0"></i>일반 도로</span><span><i style="height:4px;background:#fbf8f0;border-color:#bfc3bb"></i>골목길</span></p>
 <figure id="lot" hidden><figcaption>주차하고 병원으로 들어오는 두 길</figcaption><svg viewBox="0 0 400 246" role="img" aria-label="지상 주차장에서 건물 앞쪽 길과 뒤쪽 길로 병원에 걸어 들어오는 그림"><rect width="400" height="246" rx="12" fill="#eef1ec"/><path d="M0 206H400V240H0z" fill="#fff" stroke="#c3c9d2" stroke-width="2"/><path d="M0 223H400" stroke="#b4c0cc" stroke-width="1.5" stroke-dasharray="9 8"/><path d="M366 0h28v206h-28z" fill="#f6f3ea" stroke="#c2c9bd" stroke-width="2"/><rect x="20" y="64" width="160" height="92" rx="6" fill="#dbeafd" stroke="#1f6cba" stroke-width="2"/><rect x="200" y="58" width="152" height="104" rx="6" fill="#fff" stroke="#c3c9d2" stroke-width="2"/><rect x="262" y="96" width="28" height="28" rx="6" fill="#1f6cba"/><path d="M272 119v-17h6a5 5 0 0 1 0 10h-6" fill="none" stroke="#fff" stroke-width="4"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"><path id="a1" d="M226 84V44H100V60"/><path d="M226 136V180H100V161"/></g><g fill="none" stroke="#1e8e3e" stroke-width="4.5" stroke-linejoin="round"><path d="M226 84V44H100V54M226 136V180H100V167" stroke-dasharray="8 6"/><path d="M93 53l7 8 7-8M93 168l7-8 7 8"/></g><g fill="#1e8e3e"><circle cx="226" cy="84" r="5"/><circle cx="226" cy="136" r="5"/></g><g fill="none" stroke="#1f6cba" stroke-width="6" stroke-linejoin="round"><path d="M276 223V160M267 168l9-9 9 9M344 82h32M368 73l9 9-9 9"/></g><g font-size="15" fill="#14223a"><text x="100" y="104" text-anchor="middle">송파바로동물병원</text><text x="100" y="124" text-anchor="middle" font-size="14">1층</text><text x="60" y="229">새말로</text><g fill="#1e8e3e"><text x="163" y="33" text-anchor="middle">건물 뒤쪽 길</text><text x="163" y="199" text-anchor="middle">건물 앞쪽 길</text></g><g fill="#14223a"><text x="290" y="187">주차장 입구</text><text x="340" y="78" text-anchor="end">주차장 출구</text></g></g></svg></figure></div>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div id="pic"><div id="base"></div><div id="rv"></div><span id="tag"></span><button id="pk" hidden><i>P</i>주차장 길 크게 보기</button><button id="x" aria-label="닫기"><svg viewBox="0 0 18 18" stroke="#14223a" stroke-width="2.600" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div><div class="txt"><div class="nav"><button id="prev">이전</button><span id="pos"></span><button id="next">다음</button></div><div id="say" aria-live="polite"><h3 id="dt"></h3><p id="dd"></p></div><div id="ex"></div></div><div id="big" hidden><div id="card" role="group" aria-label="주차장 들어오는 길 지도"><header>주차장 들어오는 길<button id="bx" aria-label="지도 닫기"><svg viewBox="0 0 18 18" stroke="#14223a" stroke-width="2.600" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></header><div id="bmap"></div><p>신호 받고 왼쪽, 첫 골목에서 오른쪽, 갈림길에서 오른쪽, 새말로로 나와 오른쪽입니다.</p></div></div></dialog>
@@ -162,16 +167,51 @@ const kakaoReady=()=>sdk||=new Promise((ok,no)=>{const e=document.createElement(
 let rv,ov,job=0;const ids={};
 const ask=p=>new Promise(ok=>new kakao.maps.RoadviewClient().getNearestPanoId(new kakao.maps.LatLng(...geo(p)),50,ok));
 const pano=p=>ids[p]||=(async()=>{for(let n=0;n<4;n++){const id=await ask(p);if(id)return id;await new Promise(k=>setTimeout(k,400))}delete ids[p]})(); // 가끔 빈 답이 와서 다시 묻는다
-async function roadview(r,i){const s=r.s[i],me=++job,now=()=>me===job&&$('dlg').open,end=s.t==='end';
+// 사진은 한 장씩 차례로 부른다. 겹쳐 부르면 카카오 쪽에서 순서가 뒤바뀌어 다른 자리 사진이 남는다. 가끔 요청이 사라져 답이 없으면 다시 부른다.
+let bad=0;addEventListener('unhandledrejection',e=>{bad++;e.preventDefault()}); // 카카오가 사진 요청을 거절한 횟수. 거절당한 로드뷰는 새로 만든다
+const Q=new Map(); // 로드뷰마다 지금 부르는 중인 사진과 다음에 부를 사진
+function newRv(el){const v=new kakao.maps.Roadview(el),q={turn:0};Q.set(v,q);for(const n of['init','panoid_changed'])kakao.maps.event.addListener(v,n,()=>{if(!Q.has(v))return;q.got=v.getPanoId();const l=q.last;if(!q.want&&l&&l.id==q.got&&Date.now()<l.till)l.look(); // 다시 부른 사진이 늦게 또 오면 방향이 풀리므로 바로잡는다
+ if(!q.rest&&q.sent&&q.got==q.sent){q.turn++;q.rest=1;pump(v,q);setTimeout(()=>{q.rest=q.sent=0;pump(v,q)},1300)}});return v}
+function load(v,id,pos,ok,look){const q=Q.get(v);q.want={id,pos,ok,look,left:5};pump(v,q)}
+function pump(v,q){const w=q.want;if(!w||q.sent&&!q.rest)return;if(q.got==w.id&&v.getPanoId()==w.id){q.want=null;q.last=w;w.till=Date.now()+6000;w.ok();return w.look()}if(q.rest||!w.left--)return; // 도착 뒤 화면이 넘어가는 동안은 다음 사진을 부르지 않는다
+
+ const id=q.sent=w.id,turn=++q.turn,again=()=>{if(q.sent&&q.turn===turn){q.sent=0;pump(v,q)}};
+ try{Promise.resolve(v.setPanoId(id,w.pos)).catch(()=>{})}catch{}
+ setTimeout(()=>q.want?.id===id?again():setTimeout(again,2800),2200)}
+async function roadview(r,i,left=2){const s=r.s[i],me=++job,was=bad,now=()=>me===job&&$('dlg').open,end=s.t==='end';
  if(ov){ov.setMap(null);ov=null}if(end||!KAKAO_KEY){$('rv').className='';if(!KAKAO_KEY)return}
- const miss=()=>{if(now()){$('rv').className='';$('tag').textContent='방향 안내 그림'}},late=end?0:setTimeout(()=>{rv&&(rv.id=0);miss()},10000);
+ const miss=()=>{if(now()){$('rv').className='';$('tag').textContent='방향 안내 그림'}},late=end?0:setTimeout(miss,left===2?10000:5000);
  try{await kakaoReady();const n=r.s[i+1];if(n&&n.t!=='end')pano(view(r,n).p);if(end||!now())return;
   const w=view(r,s),id=await pano(w.p);if(!now())return;if(!id)return miss();
   const LL=p=>new kakao.maps.LatLng(...geo(p)),ready=()=>{if(!now()||ov)return;clearTimeout(late);
    ov=new kakao.maps.CustomOverlay({position:LL(spot(r,s)),content:sign(s),xAnchor:.5,yAnchor:1});ov.setAltitude(s.t==='park'?1.2:3);ov.setRange(300);ov.setMap(rv);
-   rv.setViewpoint({pan:w.pan,tilt:0,zoom:-3});$('rv').className='on';$('tag').textContent=''};
-  if(!rv){rv=new kakao.maps.Roadview($('rv'));for(const n of['init','panoid_changed'])kakao.maps.event.addListener(rv,n,()=>{rv.ready?.()})}else rv.relayout();
-  rv.ready=ready;if(rv.id===id)ready();else{const go=n=>{if(!now()||ov||!n)return;rv.id=id;try{Promise.resolve(rv.setPanoId(id,LL(w.p))).catch(()=>{})}catch{}setTimeout(go,2200,n-1)};go(4)}}catch{miss()}}
+   $('rv').className='on';$('tag').textContent=''};
+  if(!rv)rv=newRv($('rv'));else rv.relayout();
+  setTimeout(()=>{if(now()&&!ov&&left&&bad>was){Q.delete(rv);$('rv').replaceChildren();$('rv').className='';rv=null;roadview(r,i,left-1)}},4000);
+  load(rv,id,LL(w.p),ready,()=>now()&&rv.setViewpoint({pan:w.pan,tilt:0,zoom:-3}))}catch{miss()}}
+// 미니 창 자리: 꺾는 번호부터, 길과 번호와 역 이름을 가리지 않는 가장 가까운 빈자리에 놓는다.
+function place(r,pins,used,W,HH){const small=W<520,w=small?98:190,ih=small?64:116,H1=ih+31,max=small?2:3,far=small?135:200,o=[];
+ const rank=s=>s.t==='left'||s.t==='right'?0:s.t==='park'?1:2;
+ for(const i of r.s.map((s,i)=>i).filter(i=>r.s[i].t!=='end').sort((a,b)=>rank(r.s[a])-rank(r.s[b])||a-b)){if(o.length===max)break;const c=[pins[i].x,pins[i].y];let b;
+  for(let y=6;y+H1<=HH-6;y+=5)for(let x=6;x+w<=W-6;x+=5){const q=[Math.max(x+12,Math.min(x+w-12,c[0])),Math.max(y+12,Math.min(y+H1-12,c[1]))],d=Math.hypot(q[0]-c[0],q[1]-c[1]);
+   if(d<far&&(!b||d<b.d)&&!used.some(u=>u[0]<x+w+4&&u[2]>x-4&&u[1]<y+H1+4&&u[3]>y-4))b={i,x,y,w,ih,H1,d,q,c}}
+  if(b){o.push(b);used.push([b.x-4,b.y-4,b.x+w+4,b.y+H1+4])}}
+ return o}
+// 미니 창마다 실제 로드뷰를 하나씩 띄운다. 불러오는 동안과 못 불러올 때는 방향 그림이 보인다.
+const M=[];
+// 길을 바꾸면 앞 로드뷰는 버리고 새로 만든다. 돌려 쓰면 앞 자리 사진이 남을 수 있다.
+function wipe(m){m.v?.querySelectorAll('canvas').forEach(c=>{const g=c.getContext('webgl')||c.getContext('webgl2')||c.getContext('experimental-webgl');g?.getExtension('WEBGL_lose_context')?.loseContext()});m.v?.remove();if(m.rv)Q.delete(m.rv);m.v=m.rv=m.ov=null}
+function minis(r,spots){while(M.length<spots.length){const b=document.createElement('button');b.className='mn';b.innerHTML='<span class="mp"></span><span class="mc"></span>';$('mini').append(b);M.push({b})}
+ M.forEach((m,n)=>{const o=spots[n];m.b.hidden=!o;if(!o){m.key='';wipe(m);return}const s=r.s[o.i],key=cur+'/'+o.i,mp=m.b.firstChild;
+  m.b.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.H1}px`;mp.style.height=o.ih+'px';mp.style.setProperty('--k',Math.max((o.w-6)/480,o.ih/320));
+  if(m.key===key)return;wipe(m);m.key=key;m.b.dataset.i=o.i;m.b.setAttribute('aria-label',`${o.i+1}번 자리 로드뷰 크게 보기`);
+  m.b.lastChild.innerHTML=`<i>${s.t==='park'?'P':o.i+1}</i>크게 보기`;mp.innerHTML=scene(s.t==='park'?'right':s.t);mini(m,r,s,key)})}
+async function mini(m,r,s,key,left=3){if(!KAKAO_KEY)return;const now=()=>m.key===key;
+ try{await new Promise(k=>setTimeout(k,250));if(!now())return;await kakaoReady();const w=view(r,s),id=await pano(w.p);if(!now()||!id)return;const LL=p=>new kakao.maps.LatLng(...geo(p));
+  wipe(m);m.v=document.createElement('div');m.v.className='mr';m.v.inert=true;m.b.firstChild.append(m.v);m.rv=newRv(m.v);
+  const was=bad,redo=()=>{if(now()&&!m.ov&&left)mini(m,r,s,key,left-1)};setTimeout(()=>{if(bad>was)redo();else setTimeout(redo,8000)},4500);
+  load(m.rv,id,LL(w.p),()=>{if(!now()||m.ov)return;m.ov=new kakao.maps.CustomOverlay({position:LL(spot(r,s)),content:`<div class="ms"><svg viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"><path d="${AR[s.t]}"/></svg></div>`,xAnchor:.5,yAnchor:1});
+   m.ov.setAltitude(s.t==='park'?1.2:3);m.ov.setRange(300);m.ov.setMap(m.rv);m.v.className='mr on'},()=>now()&&m.rv.setViewpoint({pan:w.pan,tilt:0,zoom:-3}))}catch{}}
 function draw(m=$('map'),ri=cur){m.style.height='';const W=m.clientWidth,MAX=m.clientHeight,r=R[ri],small=W<520,g0=small?24:44;
  // 길, 번호, 병원 사진이 모두 들어가는 가장 큰 배율을 찾고, 남는 높이는 줄인다.
  const box=r.path.map(p=>[p,g0,g0,g0,g0]);r.s.forEach(s=>{const e=s.t==='end',o=e?s.o:[0,0],z=e?34:18,q=small?8:22;box.push([s.p,z-o[0]+q,z+o[0]+q,Math.max(g0,z-o[1]+q),Math.max(g0,z+o[1]+q)])});
@@ -195,10 +235,12 @@ function draw(m=$('map'),ri=cur){m.style.height='';const W=m.clientWidth,MAX=m.c
  if(r.z){const q=[[680,525],[701,521.5],[702,530],[681,533]];h+=`<path d="${D(q)}Z" fill="#1f6cba" opacity=".18"/>`;const c=P(H);h+=`<text x="${c[0]-12}" y="${c[1]+5}" text-anchor="end" font-size="15" fill="#14223a">우리 병원</text>`;used.push([c[0]-80,c[1]-14,c[0]+8,c[1]+12])}
  if(r.z)[['주차장 입구',PK,16,-22],['주차장 출구',[736,512.5],-11,4]].slice(0,small?1:2).forEach((e,i)=>{const c=P(e[1]);if(i)h+=`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="#fff" stroke="#b3104f" stroke-width="3"/>`;const x=c[0]+e[2],y=c[1]+e[3];h+=`<text x="${x}" y="${y}" text-anchor="end" font-size="15" fill="#b3104f">${e[0]}</text>`;used.push([x-82,y-16,x,y+6])});
  ST.forEach(s=>{const p=P(s);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#e6186c" stroke="#fff" stroke-width="3"/>`;put(p[0]+(s[2]==='문정역'?48:-48),p[1]+5,s[2],'#b3104f',1)});
+ const spots=m===$('map')?place(r,pins,used,W,HH):[];spots.forEach(o=>h+=`<path d="M${o.c}L${o.q}" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M${o.c}L${o.q}" stroke="#1f6cba" stroke-width="3"/>`);
  LAB.forEach(l=>{const p=P(l);put(p[0],p[1],l[2],l[3]||'#14223a')});
  {const c=P(r.path[0]);if(Math.hypot(c[0]-pins[0].x,c[1]-pins[0].y)>30)h+=`<circle cx="${c[0]}" cy="${c[1]}" r="8" fill="#fff" stroke="#1f6cba" stroke-width="4"/>`}
  pins.forEach((q,i)=>{if(r.s[i].t==='end')h+=`<path d="M${q.p}L${q.x} ${q.y}" stroke="#fff" stroke-width="6"/><path d="M${q.p}L${q.x} ${q.y}" stroke="#1f6cba" stroke-width="3"/><circle cx="${q.p[0]}" cy="${q.p[1]}" r="6" fill="#1f6cba" stroke="#fff" stroke-width="3"/>`});
  m.innerHTML=h+'</svg>'+r.s.map((s,i)=>`<button class="pin ${s.t}" data-i="${i}" style="left:${pins[i].x}px;top:${pins[i].y}px" aria-label="${i+1}번, ${s.n}"><span>${s.t==='end'?PHOTO:s.t==='park'?'P':i+1}</span></button>`).join('');
+ if(m===$('map'))minis(r,spots);
  cancelAnimationFrame(raf);const way=$('way'),len=way.getTotalLength(),gap=46,n=Math.floor(len/gap),g=$('ar');
  g.innerHTML=Array(n).fill('<path d="M-5-5L3 0L-5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>').join('');
  const go=t=>{const sh=still?20:t/28%gap;[...g.children].forEach((c,i)=>{const d=i*gap+sh,a=way.getPointAtLength(d),b=way.getPointAtLength(Math.min(d+2,len)),z=way.getPointAtLength(Math.max(d-2,0));c.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-z.y,b.x-z.x)*57.296})`)});if(!still)raf=requestAnimationFrame(go)};go(0)}
